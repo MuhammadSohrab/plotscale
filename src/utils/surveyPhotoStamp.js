@@ -158,3 +158,58 @@ export function canvasToJpeg(canvas, quality = 0.9) {
     );
   });
 }
+
+export function drawSelfieStamp(canvas, selfie, photo) {
+  const ctx = canvas.getContext("2d");
+  const { width, height } = canvas;
+  const unit = Math.min(width, height) / 1000;
+  const margin = 26 * unit;
+  const w = 255 * unit;
+  const h = 310 * unit;
+  const x = width - w - margin;
+  const y = height - h - margin;
+  const scale = Math.max(w / selfie.width, h / selfie.height);
+
+  ctx.save();
+  roundedRect(ctx, x, y, w, h, 22 * unit);
+  ctx.clip();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.scale(-scale, scale);
+  ctx.filter = "brightness(1.025) contrast(1.015)";
+  ctx.drawImage(selfie, -selfie.width / 2, -selfie.height / 2);
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = "white";
+  ctx.lineWidth = 4 * unit;
+  ctx.stroke();
+
+  const font = Math.min(24 * unit, width / 46);
+  const pad = font * .85;
+  const maxWidth = Math.min(x - 2 * margin, 38 * font) - 2 * pad;
+  const body = `500 ${font}px Arial, sans-serif`;
+  const heading = `700 ${font * 1.15}px Arial, sans-serif`;
+  ctx.font = body;
+  const rows = [
+    `Lat ${photo.latitude.toFixed(6)}, Long ${photo.longitude.toFixed(6)} · ±${Math.round(photo.accuracyM)} m`,
+    ...fitLines(ctx, photo.address, maxWidth, 3),
+    formatCaptureTime(photo.capturedAt),
+  ];
+  ctx.font = heading;
+  const titles = ["PlotScale", ...fitLines(ctx, photo.siteName, maxWidth, 1)];
+  const titleWidth = Math.max(...titles.map(line => ctx.measureText(line).width));
+  ctx.font = body;
+  const textWidth = Math.min(maxWidth, Math.max(titleWidth, ...rows.map(line => ctx.measureText(line).width)));
+  const lineHeight = font * 1.4;
+  const cardHeight = (titles.length + rows.length) * lineHeight + 2 * pad;
+  const top = height - margin - cardHeight;
+  roundedRect(ctx, margin, top, textWidth + 2 * pad, cardHeight, pad);
+  ctx.fillStyle = "rgba(7, 17, 37, .79)";
+  ctx.fill();
+  ctx.textBaseline = "middle";
+  [...titles, ...rows].forEach((line, i) => {
+    ctx.font = i < titles.length ? heading : body;
+    ctx.fillStyle = i === 0 ? "#facc15" : "white";
+    ctx.fillText(line, margin + pad, top + pad + (i + .5) * lineHeight, textWidth);
+  });
+  ctx.restore();
+}

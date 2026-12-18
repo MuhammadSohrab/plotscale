@@ -164,3 +164,15 @@
   .survey-shutter span { transition: none; }
   .is-spinning { animation: none; }
 }
+
+.survey-mode { width: fit-content; margin: 0 auto 16px; font-size: 14px; }
+.survey-mode button { padding: 10px; }
+.survey-pair video { object-fit: contain; }
+.survey-pair .survey-viewfinder__empty { justify-items: center; overflow: auto; }
+.survey-pair .survey-viewfinder__empty input { width: min(100%, 300px); min-width: 0; padding: 12px; border-radius: 10px; color: #122041; font-size: 16px; }
+.survey-camera-page--camera:not(.is-immersive) .survey-pair .survey-viewfinder__empty { padding: 24px; }
+.survey-pair-controls { position: absolute; inset: auto 0 0; padding: 25px 10px calc(20px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(transparent, #020617 36%); color: white; }
+.survey-pair-controls > div { display: flex; justify-content: center; gap: 16px; margin-top: 14px; }
+.survey-pair-controls button { display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 32px; border: 0; font-weight: 750; color: #172554; background: white; }
+.survey-pair-controls button + button { background: #facc15; }
+.survey-capture-review__actions [role=alert] { color: #991b1b; }

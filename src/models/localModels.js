@@ -74,6 +74,10 @@ export function createSurveyPhoto(input = {}) {
     mimeType: input.mimeType ?? input.blob.type ?? "image/jpeg",
     blob: input.blob,
     capturedAt,
+    ...(input.captureMode === "survey-selfie" && {
+      captureMode: input.captureMode,
+      siteName: input.siteName?.trim() || "",
+    }),
     facingMode: input.facingMode === "user" ? "user" : "environment",
     filterId: input.filterId?.trim() || "none",
     latitude: Number.isFinite(input.latitude) ? input.latitude : null,

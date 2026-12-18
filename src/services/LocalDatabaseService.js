@@ -948,16 +948,25 @@ class LocalDatabaseService {
 
   async saveSurveyPhoto(input) {
     const photo = createSurveyPhoto(input);
-    await this.db.surveyPhotos.put(photo);
+    try {
+      await this.db.surveyPhotos.put(photo);
+    } catch (error) {
+      // Some WebKit private sessions reject Blob values in IndexedDB.
+      if (!["UnknownError", "DataCloneError"].includes(error.name)) throw error;
+      await this.db.surveyPhotos.put({ ...photo, blob: await photo.blob.arrayBuffer() });
+    }
     return photo;
   }
 
   async listSurveyPhotos(ownerKey = "guest") {
-    return this.db.surveyPhotos
+    const records = await this.db.surveyPhotos
       .where("ownerKey")
       .equals(ownerKey)
       .reverse()
       .sortBy("capturedAt");
+    return records.map(photo => photo.blob instanceof ArrayBuffer
+      ? { ...photo, blob: new Blob([photo.blob], { type: photo.mimeType }) }
+      : photo);
   }
 
   async deleteSurveyPhoto(id) {

@@ -24,6 +24,7 @@ import { localDatabaseService } from "../services/LocalDatabaseService";
 import { useAppStore } from "../store/useAppStore";
 import { canvasToJpeg, drawSurveyStamp, formatCaptureTime } from "../utils/surveyPhotoStamp";
 import { createSatelliteSnapshot, satelliteImageryAttribution } from "../utils/satelliteSnapshot";
+import { SurveySelfie } from "./SurveySelfie";
 import "./surveyCamera.css";
 
 const CAMERA_CONSTRAINTS = {
@@ -39,7 +40,7 @@ const CAMERA_FILTERS = [
   { id: "mono", label: "Mono", css: "grayscale(1) contrast(1.12)" },
 ];
 
-function getPosition() {
+function getPosition(maximumAge = 15_000) {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject(new Error("Location is not supported on this device."));
@@ -48,7 +49,7 @@ function getPosition() {
     navigator.geolocation.getCurrentPosition(resolve, reject, {
       enableHighAccuracy: true,
       timeout: 15_000,
-      maximumAge: 15_000,
+      maximumAge,
     });
   });
 }
@@ -70,7 +71,7 @@ async function resolveAddress(latitude, longitude) {
       locality: localityComponent?.long_name ?? "Survey location",
     };
   } catch {
-    return { address: "GPS coordinates captured", locality: "Survey location" };
+    return { address: "", locality: "Survey location" };
   }
 }
 
@@ -109,7 +110,7 @@ function PhotoThumbnail({ photo, onDelete, onOpen, onShare }) {
         <img src={url} alt={`Survey captured ${formatCaptureTime(photo.capturedAt)}`} />
       </button>
       <div className="survey-gallery-card__body">
-        <strong>{photo.locality || "Survey location"}</strong>
+        <strong>{photo.siteName || photo.locality || "Survey location"}</strong>
         <small>{formatCaptureTime(photo.capturedAt)}</small>
         <small>{photo.latitude === null ? "Without GPS" : `${photo.latitude.toFixed(6)}, ${photo.longitude.toFixed(6)}`}</small>
         <div className="survey-gallery-card__actions">
@@ -122,7 +123,7 @@ function PhotoThumbnail({ photo, onDelete, onOpen, onShare }) {
   );
 }
 
-function CaptureReview({ photo, onClose, onDownload, onShare }) {
+function CaptureReview({ photo, onClose, onDownload, onShare, onAnother }) {
   const url = useMemo(() => URL.createObjectURL(photo.blob), [photo.blob]);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
   return (
@@ -133,7 +134,7 @@ function CaptureReview({ photo, onClose, onDownload, onShare }) {
         <div className="survey-capture-review__actions">
           <button type="button" className="is-primary" onClick={() => onShare(photo)}><Share2 size={18} /> Share to WhatsApp / apps</button>
           <button type="button" onClick={() => onDownload(photo)}><Download size={18} /> Save to device</button>
-          <button type="button" onClick={onClose}><Camera size={18} /> Take another</button>
+          <button type="button" onClick={onAnother}><Camera size={18} /> Take another</button>
         </div>
       </div>
     </div>
@@ -141,6 +142,8 @@ function CaptureReview({ photo, onClose, onDownload, onShare }) {
 }
 
 export function SurveyCameraPage() {
+  const [paired, setPaired] = useState(false);
+  const generation = useRef(0);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const satelliteImageRef = useRef(null);
@@ -167,6 +170,7 @@ export function SurveyCameraPage() {
   const activeFilter = CAMERA_FILTERS.find((filter) => filter.id === filterId) ?? CAMERA_FILTERS[0];
 
   const stopCamera = useCallback(() => {
+    generation.current++;
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
@@ -180,6 +184,7 @@ export function SurveyCameraPage() {
     }
     setError("");
     setNotice("");
+    const request = ++generation.current;
     setCameraState("starting");
     streamRef.current?.getTracks().forEach((track) => track.stop());
     try {
@@ -193,15 +198,22 @@ export function SurveyCameraPage() {
         if (!["OverconstrainedError", "NotFoundError"].includes(caught.name)) throw caught;
         stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
       }
+      if (request !== generation.current) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
       }
+      if (request !== generation.current) return;
       const actualFacing = stream.getVideoTracks()[0]?.getSettings?.().facingMode;
       setFacingMode(actualFacing === "user" ? "user" : requestedFacingMode);
       setCameraState("ready");
     } catch (caught) {
+      if (request !== generation.current) return;
+      stopCamera();
       setCameraState("error");
       if (caught.name === "NotAllowedError" || caught.name === "SecurityError") {
         setError("Camera permission was blocked. Allow camera access in browser settings, then try again.");
@@ -209,7 +221,7 @@ export function SurveyCameraPage() {
         setError(caught.message || "The camera could not be opened.");
       }
     }
-  }, [facingMode]);
+  }, [facingMode, stopCamera]);
 
   const refreshGallery = useCallback(async () => {
     try {
@@ -229,6 +241,7 @@ export function SurveyCameraPage() {
   }, []);
 
   useEffect(() => () => {
+    generation.current++;
     streamRef.current?.getTracks().forEach((track) => track.stop());
   }, []);
 
@@ -280,6 +293,7 @@ export function SurveyCameraPage() {
   const capturePhoto = async () => {
     const video = videoRef.current;
     if (!video || cameraState !== "ready" || !video.videoWidth || !video.videoHeight) return;
+    const request = generation.current;
     setCameraState("capturing");
     setError("");
     try {
@@ -306,6 +320,7 @@ export function SurveyCameraPage() {
         satelliteImage: satelliteImageRef.current,
       });
       const blob = await canvasToJpeg(canvas);
+      if (request !== generation.current) return;
       const photo = await localDatabaseService.saveSurveyPhoto({
         ownerKey,
         blob,
@@ -314,6 +329,7 @@ export function SurveyCameraPage() {
         filterId,
         ...location,
       });
+      if (request !== generation.current) return;
       setLatestPhoto(photo);
       setCaptureReview(photo);
       setPhotos((current) => [photo, ...current]);
@@ -321,7 +337,7 @@ export function SurveyCameraPage() {
     } catch (caught) {
       setError(caught.message || "Photo could not be saved.");
     } finally {
-      setCameraState("ready");
+      if (request === generation.current) stopCamera();
     }
   };
 
@@ -402,10 +418,36 @@ export function SurveyCameraPage() {
         </nav>
       </section>
 
+      {view === "camera" && !isImmersive && (
+        <nav className="survey-camera-tabs survey-mode" aria-label="Capture mode">
+          {[false, true].map(pair => (
+            <button type="button" key={String(pair)} aria-pressed={paired === pair}
+              className={paired === pair ? "is-active" : ""}
+              onClick={() => {
+                if (paired === pair) return;
+                stopCamera();
+                setError("");
+                setNotice("");
+                setPaired(pair);
+              }}>
+              {pair ? "Survey photo + Selfie" : "Single photo"}
+            </button>
+          ))}
+        </nav>
+      )}
       {error && <div className="survey-camera-message is-error"><X size={17} /> <span>{error}</span></div>}
       {notice && <div className="survey-camera-message is-success"><Check size={17} /> <span>{notice}</span></div>}
 
-      {view === "camera" ? (
+      {view === "camera" && paired ? (
+        <SurveySelfie key={ownerKey} ownerKey={ownerKey} getPosition={getPosition}
+          resolveAddress={resolveAddress} sharePhoto={sharePhoto}
+          onSaved={(photo, submitted) => {
+            setLatestPhoto(photo);
+            setPhotos(current => [photo, ...current]);
+            setNotice(submitted ? "Submitted and saved to Gallery." : "Saved to offline Gallery.");
+            setIsImmersive(false);
+          }} />
+      ) : view === "camera" ? (
         <section className="survey-camera-workspace">
           <div className={`survey-viewfinder ${facingMode === "user" ? "is-front" : ""}`}>
             <video ref={videoRef} muted playsInline autoPlay aria-label="Live camera preview" style={{ filter: activeFilter.css }} />
@@ -511,6 +553,7 @@ export function SurveyCameraPage() {
         <CaptureReview
           photo={captureReview}
           onClose={() => setCaptureReview(null)}
+          onAnother={() => { setCaptureReview(null); startCamera(); }}
           onDownload={downloadPhoto}
           onShare={handleShare}
         />
