@@ -6,14 +6,14 @@ export function releaseVideo(video) {
   video.srcObject = null;
 }
 
-export async function openLens(video, facing, signal, previousId) {
+export async function openLens(video, facing, signal, previousId, strict = true) {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera unavailable. Open PlotScale over HTTPS.");
   const label = facing === "user" ? "front" : "rear";
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: { exact: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } },
+      video: { facingMode: strict ? { exact: facing } : { ideal: facing }, width: { ideal: strict ? 1920 : 2560 }, height: { ideal: 1440 } },
     });
   } catch (error) {
     if (["NotAllowedError", "SecurityError"].includes(error.name)) {
@@ -28,7 +28,7 @@ export async function openLens(video, facing, signal, previousId) {
   video.srcObject = stream;
   const track = stream.getVideoTracks()[0];
   const settings = track?.getSettings();
-  if (!track || (settings.facingMode && settings.facingMode !== facing) ||
+  if (!track || (strict && settings.facingMode && settings.facingMode !== facing) ||
       (previousId && settings.deviceId === previousId)) {
     throw new Error(`Could not switch to the ${label} camera. Retry with a two-camera device.`);
   }
@@ -40,7 +40,7 @@ export async function openLens(video, facing, signal, previousId) {
   return settings.deviceId;
 }
 
-export function readFrame(video, maxEdge) {
+export function readFrame(video, maxEdge, mirror = false, filter = "none") {
   const track = video.srcObject?.getVideoTracks()[0];
   if (!video.videoWidth || !video.videoHeight || video.readyState < 2 ||
       track?.readyState !== "live" || track.muted || !track.enabled) {
@@ -52,6 +52,13 @@ export function readFrame(video, maxEdge) {
   canvas.height = Math.round(video.videoHeight * scale);
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Could not prepare the photo. Free some memory and retry.");
+  ctx.save();
+  if (mirror) {
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+  }
+  ctx.filter = filter;
   ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  ctx.restore();
   return canvas;
 }

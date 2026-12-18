@@ -35,13 +35,16 @@ try {
       await page.route("https://**", route => route.abort());
       await page.addInitScript(portrait => {
         window.events = [];
+        window.deny = true;
+        window.shared = [];
+        Object.defineProperty(navigator, "share", {value: async ({files})=>shared.push(files[0].type)});
+        Object.defineProperty(navigator, "canShare", {value: ()=>true});
         window.uploads = [];
         const original = window.fetch;
         window.fetch = async (url, opts) => {
           if (!String(url).startsWith("https://test.invalid")) return original(url, opts);
-          const files = [...opts.body.values()].filter(v => v instanceof Blob);
-          uploads.push([files.length, files[0].type, files[0].size, JSON.parse(opts.body.get("metadata"))]);
-          return Response.json({ Key: "tester/test.jpg" });
+          uploads.push(String(url));
+          throw new Error("Unexpected cloud request");
         };
         window.google = { maps: { geometry:{spherical:{}}, Map:class {}, Geocoder: class {
           geocode(_, cb) { cb([{formatted_address:"Survey Road, Gorakhpur, Uttar Pradesh, India"}], "OK"); }
@@ -69,7 +72,7 @@ try {
         }
         Object.defineProperty(navigator, "mediaDevices", { value: {
           async getUserMedia({video}) {
-            const lens = video.facingMode.exact;
+            const lens = video === true ? "permission" : video.facingMode.exact ?? video.facingMode.ideal;
             events.push([lens, Date.now()]);
             const canvas = document.createElement("canvas");
             canvas.width = portrait ? 720 : 1280;
@@ -93,14 +96,17 @@ try {
       }, engine === webkit);
       await page.goto(server.resolvedUrls.local[0], {timeout:60000, waitUntil:'domcontentloaded'});
       const click = name => page.getByRole("button", {name, exact:true}).click();
-      await click("Survey photo + Selfie");
-      await page.getByLabel("Site name").fill("Test field");
-      await page.evaluate(() => { window.deny = true; });
-      await page.getByText("Start camera").scrollIntoViewIfNeeded();
-      await click("Start camera");
       await page.getByText(/Allow location/).waitFor();
+      await page.getByText("Camera ready").waitFor();
+      await page.getByLabel("Site name").fill("Test field");
       await page.evaluate(() => { window.deny = false; window.same = true; });
-      await click("Retry");
+      await click("Retry permissions");
+      await page.getByText(/GPS ready/).waitFor();
+      const snapshot = async name => {
+        if (process.env.CAMERA_SCREENSHOTS) await page.screenshot({path:`tmp/${profile}-${name}.png`,scale:"css"});
+      };
+      await snapshot("menu");
+      await click("Photo with Selfie");
       await click("Capture");
       await page.getByText(/Could not switch/).waitFor();
       await page.evaluate(() => { window.same = false; events.length = 0; });
@@ -114,8 +120,11 @@ try {
       await click("Retake");
       await click("Capture");
       await page.getByRole("dialog").waitFor();
-      await click("Submit to private storage + save");
-      await page.getByText("Submitted and saved to Gallery.").waitFor();
+      await snapshot("preview");
+      await click("WhatsApp");
+      await click("Other share");
+      await click("Save to Gallery");
+      await page.getByText("Saved to Gallery on this device.").waitFor();
       const result = await page.evaluate(async () => {
         const [photo] = await photos();
         const img = new Image();
@@ -127,14 +136,33 @@ try {
         const ctx = c.getContext("2d");
         ctx.drawImage(img,0,0);
         const pixel = (x,y) => [...ctx.getImageData(x,y,1,1).data];
-        return {uploads, size:photo.blob.size, at:photo.capturedAt, rear:pixel(40,40),
+        return {uploads, shared, type:photo.blob.type, meta:{...photo,blob:null}, rear:pixel(40,40),
           selfie:pixel(c.width-100,c.height-100), stamp:pixel(30,c.height-40)};
       });
-      assert.equal(result.uploads.length, 1);
-      const [count,type,size,meta] = result.uploads[0];
-      assert.deepEqual([count,type,size,meta.capturedAt,meta.latitude,meta.accuracyM,meta.siteName,meta.address],
-        [1,"image/jpeg",result.size,result.at,26.75,12,"Test field","Survey Road, Gorakhpur, Uttar Pradesh, India"]);
+      assert.deepEqual(result.uploads, []);
+      assert.deepEqual(result.shared, ["image/jpeg","image/jpeg"]);
+      const {type,meta} = result;
+      assert.deepEqual([type,meta.latitude,meta.accuracyM,meta.siteName,meta.address],
+        ["image/jpeg",26.75,12,"Test field","Survey Road, Gorakhpur, Uttar Pradesh, India"]);
       assert.ok(result.rear[2]>200 && result.selfie[0]>180 && result.stamp[2]<150);
+      await click("Single mode");
+      await page.locator(".survey-coordinates").waitFor();
+      await snapshot("single");
+      await click("Full screen");
+      await page.getByRole("button",{name:"Exit full screen"}).waitFor();
+      await click("Exit full screen");
+      await click("Switch camera");
+      await click("Capture");
+      await click("Save to Gallery");
+      await click("Gallery");
+      await page.getByText("2 photos on this device").waitFor();
+      assert.deepEqual(await page.evaluate(()=>window.uploads), []);
+      await click("Back");
+      await click("Photo with Selfie");
+      await click("Capture");
+      await click("Close camera");
+      await page.waitForTimeout(1100);
+      assert.equal(await page.evaluate(()=>events.at(-1)[0]), "stop");
       console.log(profile, "passed");
     } catch (error) {
       for (const context of browser.contexts()) for (const page of context.pages()) console.error((await page.locator("body").innerText()).slice(-400));

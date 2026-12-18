@@ -4,26 +4,31 @@ import { useEffect, useRef, useState } from "react";
 // Keep the one-shot browser event across route changes and auth redirects.
 const standalone = window.matchMedia("(display-mode: standalone)");
 let installed = navigator.standalone || standalone.matches;
+const android = /Android/.test(navigator.userAgent);
 let pendingPrompt;
+const changed = () => window.dispatchEvent(new Event("plotscale-install-change"));
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
   pendingPrompt = event;
+  changed();
 });
 window.addEventListener("appinstalled", () => {
   installed = true;
   pendingPrompt = null;
+  changed();
 });
 
 export function InstallApp() {
-  const [hidden, setHidden] = useState(installed);
+  const [hidden, setHidden] = useState(() => installed || (android && !pendingPrompt));
   const dialog = useRef(null);
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   useEffect(() => {
-    const hide = () => setHidden(true);
-    window.addEventListener("appinstalled", hide);
-    return () => window.removeEventListener("appinstalled", hide);
+    const sync = () => setHidden(installed || (android && !pendingPrompt));
+    sync();
+    window.addEventListener("plotscale-install-change", sync);
+    return () => window.removeEventListener("plotscale-install-change", sync);
   }, []);
 
   async function install() {
@@ -31,13 +36,15 @@ export function InstallApp() {
       const event = pendingPrompt;
       pendingPrompt = null;
       try {
-        await event.prompt();
+        const choice = event.prompt();
+        changed();
+        await choice;
         return;
       } catch {
-        // Some in-app browsers expose the event but reject the prompt.
+        changed();
       }
     }
-    dialog.current?.showModal();
+    if (!android) dialog.current?.showModal();
   }
 
   if (hidden) return null;
@@ -56,12 +63,6 @@ export function InstallApp() {
               <li>Open this page in <b>Safari</b> and tap <b>Share</b>.</li>
               <li>Choose <b>Add to Home Screen</b>.</li>
               <li>Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li>
-            </ol>
-          ) : /Android/.test(navigator.userAgent) ? (
-            <ol>
-              <li>Open this page in <b>Chrome</b>.</li>
-              <li>Tap <b>⋮</b> and choose <b>Add to Home screen</b> or <b>Install app</b>.</li>
-              <li>Choose <b>Install</b> and confirm.</li>
             </ol>
           ) : (
             <p>Open this page in Chrome or Edge. Select the install icon in the address bar or choose <b>Install PlotScale</b> from the browser menu.</p>

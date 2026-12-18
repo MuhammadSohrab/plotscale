@@ -74,7 +74,7 @@ export function createSurveyPhoto(input = {}) {
     mimeType: input.mimeType ?? input.blob.type ?? "image/jpeg",
     blob: input.blob,
     capturedAt,
-    ...(input.captureMode === "survey-selfie" && {
+    ...(["single", "survey-selfie"].includes(input.captureMode) && {
       captureMode: input.captureMode,
       siteName: input.siteName?.trim() || "",
     }),
