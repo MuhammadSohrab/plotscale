@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Brand } from "../components/Brand";
+import { InstallApp } from "../components/InstallApp";
 import { FeatureCard } from "../components/FeatureCard";
 import { ScreenShell } from "../components/ScreenShell";
 
@@ -59,7 +60,7 @@ export function WelcomePage() {
   const navigate = useNavigate();
   return (
     <ScreenShell showBrand={false} className="welcome-screen">
-      <div className="welcome-brand"><Brand /></div>
+      <div className="welcome-brand"><Brand /><InstallApp /></div>
       <section className="welcome-copy">
         <span className="eyebrow">Survey tools, simplified</span>
         <h1>Measure any plot,<br />in any unit.</h1>

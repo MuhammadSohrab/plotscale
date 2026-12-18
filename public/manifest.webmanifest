@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "PlotScale",
+  "short_name": "PlotScale",
+  "description": "Measure plots, convert land units and capture GPS survey photos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1e3a8a",
+  "background_color": "#f3f6fb",
+  "icons": [
+    { "src": "/assets/plotscale-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/plotscale-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

@@ -18,6 +18,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AccessDialog } from "../components/AccessDialog";
 import { Brand } from "../components/Brand";
+import { InstallApp } from "../components/InstallApp";
 import { FeatureCard } from "../components/FeatureCard";
 import { cloudSyncService } from "../services/CloudSyncService";
 import { useAppStore } from "../store/useAppStore";
@@ -134,6 +135,7 @@ export function DashboardPage() {
     <main className="dashboard">
       <header className="dashboard__header">
         <Brand compact />
+        <InstallApp />
         <button className="icon-button" type="button" onClick={leave} aria-label="Sign out">
           <LogOut size={19} />
         </button>

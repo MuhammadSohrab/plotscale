@@ -190,7 +190,27 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 }
 
 .welcome-screen .screen-shell__content { overflow-y: auto; }
-.welcome-brand { margin-top: 12px; }
+.welcome-brand { margin-top: 12px; display: flex; align-items: center; }
+.install-app {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  min-height: 42px; padding: 0 13px; color: #1744a3; border: 1px solid #bdd2fb;
+  background: #fff; border-radius: 13px; font-size: 14px; font-weight: 700;
+}
+.dashboard__header .install-app { margin-right: 9px; }
+.install-help {
+  margin: auto; padding: 22px; width: min(360px, 92vw); color: #172554;
+  border: none; border-radius: 22px; box-shadow: 0 18px 65px #07193740;
+}
+.install-help::backdrop { background: #08173399; }
+.install-help .icon-button { float: right; }
+.install-help h2 { margin: 10px 0; font-size: 22px; }
+.install-help ol, .install-help p { line-height: 1.55; margin: 14px 0 22px; }
+.install-help ol { list-style: decimal; padding-left: 20px; }
+.install-help li + li { margin-top: 8px; }
+@media (max-width: 370px) {
+  .dashboard__header .brand__name, .welcome-brand .brand__name { font-size: 18px; }
+  .install-app { padding: 0 9px; }
+}
 .welcome-copy { margin-top: 42px; }
 .eyebrow {
   display: inline-block;
