@@ -80,7 +80,12 @@
 .survey-share button, .survey-keep button { padding: 10px 2px; border-radius: 14px; flex: 1; font-size: 12px; background: #1c2537; }
 .survey-share button { flex-direction: column; }
 .survey-share button:first-child { background: #116943; }
-.survey-review small { display: block; font-size: 11px; color: #becde2; margin: 9px 0; }
+.survey-review small { display: block; font-size: 11px; color: #becde2; margin: 9px 0; overflow-wrap: anywhere; }
+.survey-map-share, .survey-map-share label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.survey-map-share { justify-content: space-between; margin-bottom: 6px; }
+.survey-map-share label { cursor: pointer; min-height: 44px; text-align: left; }
+.survey-map-share input { width: 18px; height: 18px; flex: none; accent-color: #397afb; }
+.survey-map-share button { background: none; color: #9cc3ff; white-space: nowrap; padding: 0 6px; }
 .survey-keep button { font-size: 14px; }
 .survey-keep button:last-child { background: #245adc; }
 @media (orientation: landscape) and (max-height: 550px) {
@@ -90,5 +95,5 @@
   .survey-filters { position: absolute; top: 0; max-width: 70%; }
   .survey-review { grid-template-columns: 1fr min(42%,350px); grid-template-rows: 1fr; }
   .survey-review header { position: absolute; top: 0; left: 0; right: 0; }
-  .survey-review footer { padding-top: 52px; }
+  .survey-review footer { padding-top: 52px; max-height: 100dvh; overflow-y: auto; }
 }

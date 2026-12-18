@@ -7,7 +7,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Brand } from "../components/Brand";
 import { localDatabaseService } from "../services/LocalDatabaseService";
 import { useAppStore } from "../store/useAppStore";
-import { formatCaptureTime } from "../utils/surveyPhotoStamp";
+import { formatCaptureTime, surveyLocation } from "../utils/surveyPhotoStamp";
 import { useSurveyAccess } from "./useSurveyAccess";
 import { SurveyViewfinder } from "./SurveyViewfinder";
 import "./surveyCamera.css";
@@ -36,15 +36,29 @@ function PhotoImage({ photo }) {
 function PhotoReview({ photo, onClose, onRetake, onKeep }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [includeMap, setIncludeMap] = useState(false);
+  const location = surveyLocation(photo);
+
+  async function copyMap() {
+    try {
+      await navigator.clipboard.writeText(location.link);
+      setMessage("Google Maps link copied.");
+    } catch {
+      setMessage(location.link);
+    }
+  }
+
   async function share(whatsapp) {
     const file = new File([photo.blob], photo.fileName, { type: photo.mimeType });
-    if (!navigator.share || !navigator.canShare?.({ files: [file] })) {
+    const payload = { files: [file], title: "PlotScale survey photo" };
+    if (includeMap && location) payload.text = location.text;
+    if (!navigator.share || !navigator.canShare?.(payload)) {
       setMessage("File sharing is unavailable here. Save to device and attach the JPEG in your app.");
       return;
     }
     setMessage(whatsapp ? "Choose WhatsApp in the share sheet." : "");
     try {
-      await navigator.share({ files: [file], title: "PlotScale survey photo" });
+      await navigator.share(payload);
     } catch (error) {
       if (error.name !== "AbortError") setMessage("Sharing failed. Try Save to device.");
     }
@@ -67,6 +81,13 @@ function PhotoReview({ photo, onClose, onRetake, onKeep }) {
       </header>
       <PhotoImage photo={photo} />
       <footer>
+        {location && <div className="survey-map-share">
+          <label><input type="checkbox" checked={includeMap} onChange={event => {
+            setIncludeMap(event.target.checked);
+            setMessage("");
+          }} /> Include Google Maps location</label>
+          {includeMap && <button onClick={copyMap}>Copy link</button>}
+        </div>}
         <div className="survey-share">
           <button onClick={() => share(true)}><MessageCircle />WhatsApp</button>
           <button onClick={() => share(false)}><Share2 />Other share</button>

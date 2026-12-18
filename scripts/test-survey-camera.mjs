@@ -37,7 +37,7 @@ try {
         window.events = [];
         window.deny = true;
         window.shared = [];
-        Object.defineProperty(navigator, "share", {value: async ({files})=>shared.push(files[0].type)});
+        Object.defineProperty(navigator, "share", {value: async ({files,text})=>shared.push([files[0].type,text ?? null])});
         Object.defineProperty(navigator, "canShare", {value: ()=>true});
         window.uploads = [];
         const original = window.fetch;
@@ -120,8 +120,9 @@ try {
       await click("Retake");
       await click("Capture");
       await page.getByRole("dialog").waitFor();
-      await snapshot("preview");
       await click("WhatsApp");
+      await page.getByLabel("Include Google Maps location").check();
+      await snapshot("preview");
       await click("Other share");
       await click("Save to Gallery");
       await page.getByText("Saved to Gallery on this device.").waitFor();
@@ -140,7 +141,10 @@ try {
           selfie:pixel(c.width-100,c.height-100), stamp:pixel(30,c.height-40)};
       });
       assert.deepEqual(result.uploads, []);
-      assert.deepEqual(result.shared, ["image/jpeg","image/jpeg"]);
+      assert.deepEqual(result.shared[0], ["image/jpeg",null]);
+      assert.equal(result.shared[1][0], "image/jpeg");
+      assert.ok(result.shared[1][1].includes("Test field\nSurvey Road"));
+      assert.ok(result.shared[1][1].endsWith("https://www.google.com/maps/search/?api=1&query=26.750000%2C83.340000"));
       const {type,meta} = result;
       assert.deepEqual([type,meta.latitude,meta.accuracyM,meta.siteName,meta.address],
         ["image/jpeg",26.75,12,"Test field","Survey Road, Gorakhpur, Uttar Pradesh, India"]);
@@ -156,6 +160,13 @@ try {
       await click("Save to Gallery");
       await click("Gallery");
       await page.getByText("2 photos on this device").waitFor();
+      await page.getByRole("button",{name:"Preview photo"}).first().click();
+      const shareMap = page.getByLabel("Include Google Maps location");
+      assert.equal(await shareMap.isChecked(), false);
+      await shareMap.check();
+      await click("WhatsApp");
+      assert.equal(await page.evaluate(()=>shared[2][1]),result.shared[1][1]);
+      await click("Close preview");
       assert.deepEqual(await page.evaluate(()=>window.uploads), []);
       await click("Back");
       await click("Photo with Selfie");

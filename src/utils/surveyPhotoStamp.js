@@ -53,7 +53,30 @@ export function canvasToJpeg(canvas, quality = 0.9) {
   });
 }
 
-export function drawSurveyStamp(canvas, photo, selfie = null) {
+export function surveyLocation(photo) {
+  const { latitude, longitude } = photo;
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+      Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
+  const coordinates = `${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+  const link = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordinates)}`;
+  const text = [photo.siteName, photo.address, coordinates, link].filter(Boolean).join("\n");
+  return { link, text };
+}
+
+let logo;
+export function loadStampLogo() {
+  if (!logo) {
+    const icon = new Image();
+    icon.src = "/assets/plotscale-192.png";
+    logo = icon.decode().then(() => icon).catch(() => {
+      logo = null;
+      return null;
+    });
+  }
+  return logo;
+}
+
+export function drawSurveyStamp(canvas, photo, selfie = null, icon = null) {
   const ctx = canvas.getContext("2d");
   const { width, height } = canvas;
   const unit = Math.min(width, height) / 1000;
@@ -92,7 +115,9 @@ export function drawSurveyStamp(canvas, photo, selfie = null) {
   ];
   ctx.font = heading;
   const titles = ["PlotScale", ...fitLines(ctx, photo.siteName || photo.locality, maxWidth, 1)];
-  const titleWidth = Math.max(...titles.map(line => ctx.measureText(line).width));
+  const iconSize = font * 1.3;
+  const indent = icon ? iconSize + font * .35 : 0;
+  const titleWidth = Math.max(...titles.map((line, i) => ctx.measureText(line).width + (i === 0 ? indent : 0)));
   ctx.font = body;
   const textWidth = Math.min(maxWidth, Math.max(titleWidth, ...rows.map(line => ctx.measureText(line).width)));
   const lineHeight = font * 1.4;
@@ -102,10 +127,19 @@ export function drawSurveyStamp(canvas, photo, selfie = null) {
   ctx.fillStyle = "rgba(7, 17, 37, .79)";
   ctx.fill();
   ctx.textBaseline = "middle";
+  if (icon) {
+    ctx.save();
+    const y = top + pad + (lineHeight - iconSize) / 2;
+    roundedRect(ctx, margin + pad, y, iconSize, iconSize, iconSize * .22);
+    ctx.clip();
+    ctx.drawImage(icon, margin + pad, y, iconSize, iconSize);
+    ctx.restore();
+  }
   [...titles, ...rows].forEach((line, i) => {
     ctx.font = i < titles.length ? heading : body;
     ctx.fillStyle = i === 0 ? "#facc15" : "white";
-    ctx.fillText(line, margin + pad, top + pad + (i + .5) * lineHeight, textWidth);
+    const offset = i === 0 ? indent : 0;
+    ctx.fillText(line, margin + pad + offset, top + pad + (i + .5) * lineHeight, textWidth - offset);
   });
   ctx.restore();
 }

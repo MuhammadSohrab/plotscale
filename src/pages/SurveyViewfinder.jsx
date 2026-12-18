@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LocateFixed, Maximize2, Minimize2, SwitchCamera, WandSparkles, X } from "lucide-react";
 import { createSurveyPhoto } from "../models/localModels";
 import { openLens, readFrame, releaseVideo, wait } from "../utils/surveyCamera";
-import { canvasToJpeg, drawSurveyStamp } from "../utils/surveyPhotoStamp";
+import { canvasToJpeg, drawSurveyStamp, loadStampLogo } from "../utils/surveyPhotoStamp";
 
 const CAMERA_FILTERS = [
   { id: "none", label: "Original", css: "none" },
@@ -61,6 +61,7 @@ export function SurveyViewfinder({ dual, installed, ownerKey, siteName, access, 
   }
 
   useEffect(() => {
+    loadStampLogo();
     const timer = setTimeout(() => start(), 0);
     const pause = () => {
       if (document.hidden && current.current) fail(new Error("Camera paused while the app was hidden."));
@@ -113,9 +114,10 @@ export function SurveyViewfinder({ dual, installed, ownerKey, siteName, access, 
       }
       setPhase("Preparing photo…");
       const address = gps && await Promise.race([gps.lookup, wait(2500).then(() => ({}))]);
+      const icon = await Promise.race([loadStampLogo(), wait(800)]);
       signal.throwIfAborted();
       const metadata = { ...gps?.point, ...address, capturedAt, siteName };
-      drawSurveyStamp(canvas, metadata, selfie);
+      drawSurveyStamp(canvas, metadata, selfie, icon);
       const blob = await canvasToJpeg(canvas);
       signal.throwIfAborted();
       onCapture(createSurveyPhoto({
