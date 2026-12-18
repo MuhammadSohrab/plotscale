@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { cloudSyncService } from "../services/CloudSyncService";
+import { checkOAuthProvider } from "../services/supabaseClient";
 
 const providers = [
   { id: "google", label: "Google", logo: "https://cdn.simpleicons.org/google" },
@@ -7,11 +9,17 @@ const providers = [
 ];
 
 export function OAuthButtons({ onError, disabled }) {
-  const authenticate = async (provider) => {
+  const [checking, setChecking] = useState(false);
+  const authenticate = async (provider, label) => {
+    setChecking(true);
+    onError("");
     try {
+      await checkOAuthProvider(provider, label);
       await cloudSyncService.signInWithOAuth(provider);
     } catch (error) {
       onError(error.message);
+    } finally {
+      setChecking(false);
     }
   };
 
@@ -30,8 +38,8 @@ export function OAuthButtons({ onError, disabled }) {
             key={id}
             aria-label={`Continue with ${label}`}
             title={`Continue with ${label}`}
-            disabled={disabled}
-            onClick={() => authenticate(id)}
+            disabled={disabled || checking}
+            onClick={() => authenticate(id, label)}
           >
             <img src={logo} alt="" width="21" height="21" aria-hidden="true" />
           </button>
