@@ -794,3 +794,20 @@
     text-align: center;
   }
 }
+
+.sketch-modal-footer .sketch-btn { min-height: 44px; padding: 8px 16px; border-radius: 10px; }
+.sketch-app .sketch-area-chip select { min-height: 32px; }
+.sketch-app .sketch-toast { bottom: 155px; pointer-events: none; }
+.sketch-app { min-height: 0; }
+@media(max-width:600px) {
+  .sketch-tutorial-header { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+  .sketch-tutorial-header-actions { justify-content: space-between; }
+  .sketch-tutorial-title-group h3 { font-size: 16px; }
+  .sketch-tutorial-title-group .sketch-tutorial-badge { display: none; }
+  .sketch-tutorial-nav-group { gap: 6px; }
+  .sketch-tutorial-nav-group button { height: auto; min-height: 42px; padding: 6px 10px; }
+}
+.sketch-tutorial-progress-dots .sketch-dot-btn { width: 28px; height: 32px; background: transparent; display: grid; place-items: center; }
+.sketch-dot-btn::before { content: ""; width: 10px; height: 10px; background: #94a3b8; border-radius: 8px; }
+.sketch-dot-btn.is-active::before { width: 24px; background: #2563eb; }
+.sketch-tutorial-progress-dots .sketch-dot-btn.is-active { background: transparent; }

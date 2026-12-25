@@ -61,6 +61,22 @@ export function getRequiredDiagonalsCount(vertexCount: number): number {
 /**
  * Calculates interior angle in degrees at vertex pCurr between pPrev and pNext.
  */
+export function signedArea(points: Point[]): number {
+  return points.reduce((sum, p, index) => {
+    const next = points[(index + 1) % points.length];
+    return sum + p.x * next.y - p.y * next.x;
+  }, 0) / 2;
+}
+
+export function interiorAngles(points: Point[]): number[] {
+  const reverse = signedArea(points) > 0;
+  return points.map((point, i) => {
+    const prev = points[(i + points.length - 1) % points.length];
+    const next = points[(i + 1) % points.length];
+    return reverse ? calculateInteriorAngle(next, point, prev) : calculateInteriorAngle(prev, point, next);
+  });
+}
+
 export function calculateInteriorAngle(pPrev: Point, pCurr: Point, pNext: Point): number {
   const v1 = { x: pPrev.x - pCurr.x, y: pPrev.y - pCurr.y };
   const v2 = { x: pNext.x - pCurr.x, y: pNext.y - pCurr.y };
@@ -242,7 +258,8 @@ export function solveCornerAngleEdit(
 
   // Vector angle from pCurr to pPrev
   const baseAngleRad = Math.atan2(pPrev.y - pCurr.y, pPrev.x - pCurr.x);
-  const targetRad = baseAngleRad + (targetDegree * Math.PI) / 180;
+  const direction = signedArea(points) > 0 ? -1 : 1;
+  const targetRad = baseAngleRad + direction * (targetDegree * Math.PI) / 180;
 
   // Set new position of nextIdx to form exact target angle
   nextPts[nextIdx] = {

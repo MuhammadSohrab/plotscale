@@ -1,3 +1,4 @@
+import { AppHeader } from "../components/AppHeader";
 import "./sketchPad.css";
 
 import {
@@ -10,11 +11,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
 } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
-  ArrowLeft,
-  BookOpen,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -30,8 +28,6 @@ import {
   Image,
   Maximize2,
   Minus,
-  PencilRuler,
-  PlayCircle,
   Plus,
   Redo2,
   RotateCcw,
@@ -45,7 +41,6 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { Brand } from "../components/Brand";
 import { exportPlotPdf } from "../services/PlotReportService";
 import { localDatabaseService } from "../services/LocalDatabaseService";
 import { CrosshairPointMarker } from "../components/common/PointMarker";
@@ -53,8 +48,8 @@ import { OffsetDragHandleOverlay } from "../components/common/OffsetDragHandle";
 import { SketchTutorialModal } from "../components/SketchTutorialModal";
 import {
   adjustSideCanvasLength,
-  calculateHeronArea,
-  calculateInteriorAngle,
+  signedArea,
+  interiorAngles,
   exportToCsv,
   exportToDxf,
   exportToSvg,
@@ -91,7 +86,6 @@ interface HistorySnapshot {
 }
 
 export default function SketchPadPage() {
-  const navigate = useNavigate();
   const viewerRef = useRef<HTMLDivElement>(null);
 
   // Tools: draw, pan, dimension, customDiagonal, angles, triangles
@@ -201,7 +195,6 @@ export default function SketchPadPage() {
     const translateY = topPadding + availableHeight / 2 - centerY * fitScale;
 
     setTransform({ x: translateX, y: translateY, scale: fitScale });
-    notify("Plot centered to clear canvas!");
   }, [points, notify]);
 
   // Auto-Center map when polygon closes
@@ -299,8 +292,8 @@ export default function SketchPadPage() {
 
   // Determine whether to display default automatic candidate diagonals from Vertex 0
   const hasCustomOrLockedDiags = useMemo(
-    () => activeTool === "customDiagonal" || diagonals.some((d) => d.isLocked),
-    [activeTool, diagonals]
+    () => diagonals.some((d) => d.isLocked),
+    [diagonals]
   );
 
   // Active Diagonals List with strict deduplication & unique keys
@@ -354,12 +347,7 @@ export default function SketchPadPage() {
   // Calculated Interior Angles at each vertex corner
   const cornerAngles = useMemo(() => {
     if (!closed || points.length < 3) return [];
-    const N = points.length;
-    return points.map((pCurr, i) => {
-      const pPrev = points[(i - 1 + N) % N];
-      const pNext = points[(i + 1) % N];
-      return calculateInteriorAngle(pPrev, pCurr, pNext);
-    });
+    return interiorAngles(points);
   }, [closed, points]);
 
   // $N-3$ Triangulation Counter
@@ -405,12 +393,11 @@ export default function SketchPadPage() {
             const p1 = points[j];
             const p2 = points[k];
 
-            const s1 = Math.round(Math.hypot(p1.x - p0.x, p1.y - p0.y) / activeScale);
-            const s2 = Math.round(Math.hypot(p2.x - p1.x, p2.y - p1.y) / activeScale);
-            const s3 = Math.round(Math.hypot(p2.x - p0.x, p2.y - p0.y) / activeScale);
+            const s1 = Math.hypot(p1.x - p0.x, p1.y - p0.y) / activeScale;
+            const s2 = Math.hypot(p2.x - p1.x, p2.y - p1.y) / activeScale;
+            const s3 = Math.hypot(p2.x - p0.x, p2.y - p0.y) / activeScale;
 
-            // Exact mathematical triangle area via Heron's Formula in user units (e.g. sq.ft)
-            const areaInUnits = calculateHeronArea(s1, s2, s3);
+            const areaInUnits = Math.abs(signedArea([p0, p1, p2])) / (activeScale ** 2);
             const areaSqM =
               unit === "ft"
                 ? areaInUnits / CONVERSIONS.sqft
@@ -433,7 +420,7 @@ export default function SketchPadPage() {
     }
 
     return trianglesList;
-  }, [closed, points, activeDiagonalsList, calibrationScale, hasCustomOrLockedDiags]);
+  }, [closed, points, activeDiagonalsList, calibrationScale, hasCustomOrLockedDiags, unit]);
 
   // Triangulation Solver for Mode A
   const triangulationResult = useMemo(() => {
@@ -454,14 +441,7 @@ export default function SketchPadPage() {
   // Area Calculations (100% Accurate Shoelace formula in Square Meters)
   const rawAreaInSqMeters = useMemo(() => {
     if (points.length < 3) return 0;
-    let areaPx = 0;
-    const N = points.length;
-    for (let i = 0; i < N; i++) {
-      const j = (i + 1) % N;
-      areaPx += points[i].x * points[j].y;
-      areaPx -= points[j].x * points[i].y;
-    }
-    const absAreaPx = Math.abs(areaPx) / 2;
+    const absAreaPx = Math.abs(signedArea(points));
     const activeScale = calibrationScale ?? DEFAULT_SCALE;
 
     const physicalAreaUnits = absAreaPx / (activeScale * activeScale);
@@ -491,7 +471,6 @@ export default function SketchPadPage() {
       setClosed(true);
       setActiveTool("dimension");
       pushHistory(points, true, outerSides, diagonals);
-      notify("Polygon closed by tapping starting point!");
     }
   };
 
@@ -1192,35 +1171,7 @@ export default function SketchPadPage() {
   return (
     <main className="sketch-app">
       {/* Standard PlotScale Header */}
-      <header className="calculator-header sketch-top-header">
-        <button type="button" className="icon-button" onClick={() => navigate("/dashboard")} aria-label="Back to dashboard">
-          <ArrowLeft size={19} />
-        </button>
-        <Brand compact />
-        <span className="calculator-header__chip">
-          <PencilRuler size={14} /> Sketch Pad
-        </span>
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px" }}>
-          <Link
-            to="/help"
-            className="sketch-tutorial-pill-btn"
-            title="Help Center & Documentation / सहायता केंद्र"
-            style={{ textDecoration: "none", background: "rgba(255,255,255,0.06)", color: "#cbd5e1", borderColor: "rgba(255,255,255,0.12)" }}
-          >
-            <BookOpen size={14} />
-            <span>Help (गाइड)</span>
-          </Link>
-          <button
-            type="button"
-            className="sketch-tutorial-pill-btn"
-            onClick={() => setTutorialOpen(true)}
-            title="Watch Interactive Video Tutorial / वीडियो ट्यूटोरियल देखें"
-          >
-            <PlayCircle size={15} />
-            <span>Video Guide</span>
-          </button>
-        </div>
-      </header>
+      <AppHeader onVideo={() => setTutorialOpen(true)} />
 
       {/* Main Workspace Shell */}
       <section className="sketch-shell">
@@ -1237,7 +1188,7 @@ export default function SketchPadPage() {
             <button type="button" className="sketch-icon-btn" onClick={() => setSaveModalOpen(true)} disabled={!closed || points.length < 3} title="Save Plot">
               <Save size={16} />
             </button>
-            <button type="button" className="sketch-icon-btn" onClick={() => setExportModalOpen(true)} disabled={!closed || points.length < 3} title="Export (PDF, GeoJSON, KML, DXF)">
+            <button type="button" className="sketch-icon-btn" onClick={() => setExportModalOpen(true)} disabled={!closed || points.length < 3} title="Export (DXF, PDF, SVG, CSV)">
               <Download size={16} />
             </button>
             <button type="button" className="sketch-icon-btn" onClick={handleClear} title="Clear Canvas" style={{ color: "#ef4444" }}>
@@ -1515,7 +1466,7 @@ export default function SketchPadPage() {
                   const p = points[idx];
                   if (!p) return null;
                   return (
-                    <g key={`angle-${idx}`} transform={`translate(${p.x + 14 / transform.scale}, ${p.y - 14 / transform.scale})`} onClick={(e) => { e.stopPropagation(); openPopoverForElement("angle", `angle-${idx}`, idx, idx, deg); }} style={{ cursor: "pointer" }}>
+                    <g key={`angle-${idx}`} transform={`translate(${p.x + (p.x > points.reduce((sum, point) => sum + point.x, 0) / points.length ? -14 : 14) / transform.scale}, ${p.y - 14 / transform.scale})`} onClick={(e) => { e.stopPropagation(); openPopoverForElement("angle", `angle-${idx}`, idx, idx, deg); }} style={{ cursor: "pointer" }}>
                       <rect x={-18 / transform.scale} y={-8 / transform.scale} width={36 / transform.scale} height={16 / transform.scale} rx={4 / transform.scale} fill="#fef3c7" stroke="#eab308" strokeWidth={1 / transform.scale} />
                       <text fontSize={9 / transform.scale} fontWeight="700" fill="#a16207" textAnchor="middle" dominantBaseline="middle">
                         {deg}°
@@ -1731,7 +1682,7 @@ export default function SketchPadPage() {
             </header>
 
             <div className="area-main">
-              {areaSummaries.sqft} <span style={{ fontSize: 12 }}>sq.ft</span>
+              {!isTriangulationComplete && "≈ "}{areaSummaries.sqft} <span style={{ fontSize: 12 }}>sq.ft</span>
             </div>
 
             {!isAreaCollapsed && (
@@ -1751,7 +1702,7 @@ export default function SketchPadPage() {
         {activeTool === "triangles" && closed && (
           <aside className="sketch-dock">
             <header className="sketch-dock-header">
-              <h3>Survey Triangles ({dynamicTrianglesList.length})</h3>
+              <h3>{isTriangulationComplete ? "Survey" : "Estimated"} triangles ({dynamicTrianglesList.length})</h3>
               <button type="button" className="sketch-icon-btn" onClick={() => setActiveTool("dimension")}>
                 <X size={16} />
               </button>
@@ -1787,7 +1738,7 @@ export default function SketchPadPage() {
                         <span>{displayArea} {unitLabel}</span>
                       </header>
                       <div style={{ fontSize: 11, color: "#64748b" }}>
-                        Sides: {t.a} {unit}, {t.b} {unit}, {t.c} {unit}
+                        Sides: {[t.a, t.b, t.c].map(value => Number(value.toFixed(2)) + " " + unit).join(", ")}
                       </div>
                     </div>
                   );
@@ -1821,7 +1772,7 @@ export default function SketchPadPage() {
                 <input type="text" value={plotName} onChange={(e) => setPlotName(e.target.value)} style={{ height: 40, border: "1px solid #cbd5e1", borderRadius: 10, padding: "0 12px", fontSize: 13 }} />
               </div>
               <div style={{ fontSize: 12, color: "#64748b" }}>
-                Total Area: <strong>{areaSummaries.sqft} sq.ft</strong> ({areaSummaries.bigha} Bigha)
+                {isTriangulationComplete ? "Total area" : "Estimated area"} <strong>{areaSummaries.sqft} sq.ft</strong> ({areaSummaries.bigha} Bigha)
               </div>
             </div>
             <footer className="sketch-modal-footer">

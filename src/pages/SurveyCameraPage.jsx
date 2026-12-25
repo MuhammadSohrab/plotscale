@@ -1,10 +1,10 @@
+import { AppHeader } from "../components/AppHeader";
 import {
-  ArrowLeft, Camera, ChevronRight, Download, Images, LocateFixed, MessageCircle,
+  Camera, ChevronRight, Download, Images, LocateFixed, MessageCircle,
   RefreshCw, ScanFace, Share2, ShieldCheck, Trash2, X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Brand } from "../components/Brand";
 import { localDatabaseService } from "../services/LocalDatabaseService";
 import { useAppStore } from "../store/useAppStore";
 import { formatCaptureTime, surveyLocation } from "../utils/surveyPhotoStamp";
@@ -176,10 +176,7 @@ function CameraModule({ ownerKey }) {
   return (
     <main className="survey-home">
       <div className="survey-content">
-        <header>
-          <button className="icon-button" aria-label="Back" onClick={gallery ? back : () => navigate("/dashboard")}><ArrowLeft size={20} /></button>
-          <Brand compact />
-        </header>
+        <AppHeader onBack={gallery ? back : () => navigate("/dashboard")} backLabel="Back" />
         <h1>{gallery ? "Gallery" : "GPS Survey Camera"}</h1>
         {notice && <p role="status">{notice}</p>}
         {gallery ? <>

@@ -1,3 +1,4 @@
+import { AppHeader } from "../components/AppHeader";
 import "./imageTrace.css";
 
 import {
@@ -14,9 +15,7 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
 import {
-  ArrowLeft,
   BoxSelect,
   Check,
   ChevronDown,
@@ -259,7 +258,6 @@ function ToolButton({ active, danger, label, icon, className = "", onClick }: { 
 }
 
 export default function Home() {
-  const navigate = useNavigate();
   const viewerRef = useRef<HTMLDivElement>(null);
   const mapCanvasRef = useRef<HTMLCanvasElement>(null);
   const processingCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -2268,19 +2266,8 @@ export default function Home() {
 
   return (
     <main className="cad-app theme-light">
-      <header className="cad-header">
-        <button type="button" className="cad-icon-button" onClick={() => navigate("/dashboard")} title="Back to Dashboard" style={{ marginRight: 4 }}>
-          <ArrowLeft size={18} />
-        </button>
-        <div className="cad-brand" style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 160 }}>
-          <img src="/assets/plotscale_logo_primary.svg" alt="PlotScale" style={{ width: 28, height: 28 }} />
-          <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.05 }}>
-            <strong style={{ fontFamily: "Montserrat, system-ui, sans-serif", fontSize: 16, fontWeight: 800, color: "#1e3a8a", letterSpacing: "-0.02em" }}>
-              Plot<span style={{ color: "#22c55e" }}>Scale</span>
-            </strong>
-            <small style={{ fontSize: 9, fontWeight: 700, color: "#2563eb", letterSpacing: "0.12em", marginTop: 2 }}>IMAGE TRACE</small>
-          </span>
-        </div>
+      <AppHeader />
+      <div className="cad-header">
         <div className="toolbar-rail">
           <button type="button" className="toolbar-scroll-button toolbar-scroll-left" onClick={() => scrollToolbar(-1)} disabled={!toolbarScroll.canLeft} aria-label="Show previous tools" title="Previous tools"><ChevronLeft size={17} /></button>
           <div ref={toolbarRef} className={`cad-toolbar ${mobileToolsOpen ? "is-mobile-expanded" : ""}`} role="toolbar" aria-label="Vector tools" tabIndex={0} onScroll={updateToolbarScroll} onWheel={handleToolbarWheel} onKeyDown={handleToolbarKeyDown}>
@@ -2293,7 +2280,7 @@ export default function Home() {
             </TopbarMenuPortal>}
           </div>
           <div className="detect-split topbar-popover">
-            <button type="button" className={`cad-tool detect-primary ${processing || tool === "roi" || tool === "pick" || tool === "line-pick" ? "is-active" : ""}`} onClick={() => runDetectAction(lastDetectAction)}><span>{detectIcon}</span><span>{processing ? "Detecting" : detectLabel}</span></button>
+            <button type="button" className={`cad-tool detect-primary ${processing || tool === "roi" || tool === "pick" || tool === "line-pick" ? "is-active" : ""}`} title={detectLabel} onClick={() => runDetectAction(lastDetectAction)}><span>{detectIcon}</span><span>{processing ? "Detecting" : detectLabel}</span></button>
             <button type="button" className="detect-toggle" aria-label="Choose detection mode" aria-expanded={detectMenuOpen} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); const next = !detectMenuOpen; closeTopbarMenus(); setDetectMenuOpen(next); }}><ChevronDown size={14} /></button>
             {detectMenuOpen && <TopbarMenuPortal className="detect-menu">
               <button onClick={() => runDetectAction("pick")}><Crosshair size={15} /><span><b>Plot Pick</b><small>Tap inside one parcel</small></span></button>
@@ -2307,10 +2294,6 @@ export default function Home() {
               </div>
             </TopbarMenuPortal>}
           </div>
-          <button type="button" className={`cad-tool mobile-secondary mobile-detect-action ${tool === "pick" ? "is-active" : ""}`} onClick={() => runDetectAction("pick")}><Crosshair size={15} /><span>Plot Pick</span></button>
-          <button type="button" className={`cad-tool mobile-secondary mobile-detect-action ${tool === "line-pick" ? "is-active" : ""}`} onClick={() => runDetectAction("line-pick")}><ScanLine size={15} /><span>Pick Line(s)</span></button>
-          <button type="button" className={`cad-tool mobile-secondary mobile-detect-action ${tool === "roi" ? "is-active" : ""}`} onClick={() => runDetectAction("roi")}><BoxSelect size={15} /><span>ROI Select</span></button>
-          <button type="button" className={`cad-tool mobile-secondary mobile-detect-action ${processing ? "is-active" : ""}`} onClick={() => runDetectAction("auto")}><Sparkles size={15} /><span>Auto-Vectorize</span></button>
           <button type="button" className="cad-tool mobile-map-tool mobile-secondary" onClick={() => fileRef.current?.click()} title="Upload Map"><FileUp size={15} /><span>Upload Map</span></button>
           {currentPdfInfo && currentPdfInfo.totalPages > 1 && (
             <button
@@ -2366,7 +2349,7 @@ export default function Home() {
           <ToolButton className="mobile-secondary" label="Scale Calibrate" active={tool === "calibrate"} icon={<Ruler size={15} />} onClick={() => setCalibrationLauncherOpen(true)} />
           <ToolButton className="mobile-secondary" label="Delete Mode" danger active={tool === "delete"} icon={<Trash2 size={15} />} onClick={() => setTool("delete")} />
           <ToolButton className="mobile-secondary" label="Clear All" danger icon={<Trash2 size={15} />} onClick={clearAll} />
-          <button type="button" className={`cad-tool mobile-more-tool ${mobileToolsOpen ? "is-active" : ""}`} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); setSelectMenuOpen(false); setDetectMenuOpen(false); setSnapMenuOpen(false); setLabelsMenuOpen(false); setMobileToolsOpen((open) => !open); }} aria-expanded={mobileToolsOpen} title="More tools"><Menu size={15} /><span>More</span></button>
+          <button type="button" className={`cad-tool mobile-more-tool ${mobileToolsOpen ? "is-active" : ""}`} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); setSelectMenuOpen(false); setDetectMenuOpen(false); setSnapMenuOpen(false); setLabelsMenuOpen(false); setMobileToolsOpen((open) => !open); }} aria-expanded={mobileToolsOpen} title="More tools"><Menu size={15} /><span>{mobileToolsOpen ? "Less" : "More"}</span></button>
           </div>
           <button type="button" className="toolbar-scroll-button toolbar-scroll-right" onClick={() => scrollToolbar(1)} disabled={!toolbarScroll.canRight} aria-label="Show more tools" title="More tools"><ChevronRight size={17} /></button>
         </div>
@@ -2376,9 +2359,9 @@ export default function Home() {
           <button className="cad-icon-button" onClick={() => fileRef.current?.click()} title="Upload map image or PDF"><FileUp size={17} /></button><input ref={fileRef} type="file" accept="image/*,application/pdf,.pdf" hidden onChange={loadImage} />
           <button className="cad-icon-button" onClick={() => setMapVisible((visible) => !visible)} disabled={mapSource === "none"} title={mapVisible ? "Hide background map" : "Show background map"}>{mapVisible ? <EyeOff size={17} /> : <Eye size={17} />}</button>
           <button className="cad-icon-button danger-icon" onClick={removeMap} disabled={mapSource === "none"} title="Clear background image from canvas and processing memory"><ImageOff size={17} /></button>
-          <button className="cad-icon-button sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}><Menu size={18} /></button>
+          <button aria-label="Toggle object log" className="cad-icon-button sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}><Menu size={18} /></button>
         </div>
-      </header>
+      </div>
 
       <section className="cad-shell">
         <div

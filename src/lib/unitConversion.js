@@ -1,3 +1,4 @@
+export const SQM_PER_SQFT = 0.09290304;
 /**
  * Unit Conversion Library
  * Base units: meter (length), sqm (area)
@@ -44,7 +45,7 @@ export const BUILTIN_LENGTH_UNITS = [
 
 export const BUILTIN_AREA_UNITS = [
   { unit_id: 'SQM',        unit_name: 'Square Meter',   unit_symbol: 'm²',    factor_to_base: 1,           unit_type: 'area', scope_level: 'global' },
-  { unit_id: 'SQFT',       unit_name: 'Square Foot',    unit_symbol: 'ft²',   factor_to_base: 0.092903,    unit_type: 'area', scope_level: 'global' },
+  { unit_id: 'SQFT',       unit_name: 'Square Foot',    unit_symbol: 'ft²',   factor_to_base: SQM_PER_SQFT,    unit_type: 'area', scope_level: 'global' },
   { unit_id: 'SQYD',       unit_name: 'Square Yard',    unit_symbol: 'yd²',   factor_to_base: 0.836127,    unit_type: 'area', scope_level: 'global' },
   { unit_id: 'ACRE',       unit_name: 'Acre',           unit_symbol: 'ac',    factor_to_base: 4046.856,    unit_type: 'area', scope_level: 'global' },
   { unit_id: 'HECTARE',    unit_name: 'Hectare',        unit_symbol: 'ha',    factor_to_base: 10000,       unit_type: 'area', scope_level: 'global' },

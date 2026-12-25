@@ -1,5 +1,5 @@
-import { ArrowLeft, Check, WifiOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Check } from "lucide-react";
+import { AppHeader } from "./AppHeader";
 
 export function UnitScreen({
   title,
@@ -12,33 +12,8 @@ export function UnitScreen({
   return (
     <main className="unit-page">
       <section className="unit-phone">
-        <header className="unit-header">
-          <Link className="unit-back" to={backTo} aria-label="Go back">
-            <ArrowLeft size={20} />
-          </Link>
-          <div className="unit-header__copy">
-            {headerBrand ? (
-              <span className="unit-wordmark">
-                <img src="/assets/plotscale_logo_primary.svg" alt="" />
-                <strong><span>Plot</span><span>Scale</span></strong>
-              </span>
-            ) : (
-              <>
-                <strong>{title}</strong>
-                {subtitle && <small>{subtitle}</small>}
-              </>
-            )}
-          </div>
-          {headerBrand ? (
-            <span className="unit-offline"><WifiOff size={13} /> Offline</span>
-          ) : (
-            <img
-              className="unit-header__logo"
-              src="/assets/plotscale_logo_primary.svg"
-              alt="PlotScale"
-            />
-          )}
-        </header>
+        <AppHeader backTo={backTo} backLabel="Go back" />
+        {!headerBrand && title && <div className="unit-header__copy unit-heading"><strong>{title}</strong>{subtitle && <small>{subtitle}</small>}</div>}
         {step && (
           <div className="unit-progress" aria-label={`Step ${step.current} of ${step.total}`}>
             <span>{step.label}</span>

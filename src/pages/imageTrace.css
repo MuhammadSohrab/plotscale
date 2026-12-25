@@ -1303,3 +1303,30 @@ button { cursor: pointer; }
 
 
 
+
+.cad-app .cad-header { justify-content: center; }
+.cad-app .cad-header-actions { display: flex; align-items: center; gap: 6px; margin: 0; }
+.cad-app .cad-header-actions .cad-icon-button { width: 40px; height: 40px; }
+@media(min-width:761px) {
+  .cad-app .toolbar-rail { top: 118px; }
+}
+@media(max-width:760px) {
+  .cad-app .cad-toolbar:not(.is-mobile-expanded) {
+    display: grid !important;
+    grid-template-columns: minmax(82px,1fr) minmax(121px,1.6fr) minmax(64px,.8fr);
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .cad-app .cad-toolbar:not(.is-mobile-expanded) > :not(.select-split,.detect-split,.mobile-more-tool) { display: none !important; }
+  .cad-app .cad-toolbar:not(.is-mobile-expanded) > :is(.select-split,.detect-split,.mobile-more-tool) {
+    width: 100% !important; min-width: 0; max-width: none;
+  }
+  .cad-app .cad-toolbar .detect-primary { width: 100%; padding-left: 3px; padding-right: 36px; }
+  .cad-app .cad-toolbar .detect-toggle { width: 34px; }
+  .cad-app .cad-toolbar.is-mobile-expanded { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+  .cad-app .cad-toolbar.is-mobile-expanded .mobile-more-tool { order: -1; }
+  .cad-app .cad-toolbar.is-mobile-expanded .cad-tool span:last-child { white-space: normal; }
+  .cad-app .cad-toolbar.is-mobile-expanded .cad-tool { min-width: 0; }
+  .cad-app .cad-toolbar.is-mobile-expanded .mobile-map-tool { display: none !important; }
+  .cad-app .cad-toolbar.is-mobile-expanded [title="Switch to another PDF page"] { display: inline-flex !important; }
+}

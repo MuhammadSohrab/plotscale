@@ -86,6 +86,10 @@ export function CompoundRecipePage() {
     .sort((a, b) => new Decimal(b.factorToBase ?? runtimeFactors[b.id])
       .cmp(new Decimal(a.factorToBase ?? runtimeFactors[a.id]))),
   [dimension, preferences.advancedUnitsEnabled, units, runtimeFactors]);
+  const lastUnit = compatibleUnits.find(unit => unit.id === unitIds.at(-1));
+  const nextUnit = lastUnit && compatibleUnits.find(unit =>
+    !unitIds.includes(unit.id) && new Decimal(unit.factorToBase ?? runtimeFactors[unit.id])
+      .lt(lastUnit.factorToBase ?? runtimeFactors[lastUnit.id]));
   const switchDimension = (next) => {
     setDimension(next);
     setName(`My mixed ${next} output`);
@@ -138,11 +142,7 @@ export function CompoundRecipePage() {
   };
 
   return (
-    <UnitScreen
-      title={editId ? "Edit Compound Unit Setup" : "Add Compound Unit Setup"}
-      subtitle="Mixed display only — no new conversion factor"
-      backTo="/units"
-    >
+    <UnitScreen backTo="/units">
       <div className="unit-content">
         <section className="unit-intro">
           <span><ListPlus size={21} /></span>
@@ -160,7 +160,8 @@ export function CompoundRecipePage() {
           {unitIds.map((unitId, index) => (
             <div key={`${index}-${unitId}`}>
               <span>{index + 1}</span>
-              <select aria-label={`Component ${index + 1}`} value={unitId} onChange={(event) => updateUnit(index, event.target.value)}>
+              <select disabled={!compatibleUnits.length} aria-label={`Component ${index + 1}`} value={unitId} onChange={(event) => updateUnit(index, event.target.value)}>
+                {!compatibleUnits.length && <option value="">{hydrationAttempted ? "No units" : "Loading…"}</option>}
                 {compatibleUnits.map((unit) => (
                   <option
                     key={unit.id}
@@ -176,21 +177,22 @@ export function CompoundRecipePage() {
             </div>
           ))}
         </div>
-        <button className="unit-secondary" type="button" onClick={() => setUnitIds((current) => [...current, compatibleUnits.find((unit) => !current.includes(unit.id))?.id ?? compatibleUnits.at(-1)?.id])}><Plus size={16} /> Add component</button>
+        <button className="unit-secondary" type="button" disabled={!nextUnit} onClick={() => setUnitIds([...unitIds, nextUnit.id])}><Plus size={16} /> Add component</button>
         <label className="unit-field"><span>Final component precision</span><input type="number" min="0" max="10" value={precision} onChange={(event) => setPrecision(Number(event.target.value))} /></label>
         <label className="unit-field">
-          <span>Sample canonical {dimension === "length" ? "metres" : "square metres"}</span>
+          <span>Sample {dimension === "length" ? "metres" : "square metres"}</span>
           <input type="text" inputMode="decimal" value={sampleValue} onChange={(event) => setSampleValue(event.target.value)} />
         </label>
         <section className="derived-card">
           <header><ListPlus size={17} /><strong>Live display preview</strong><small>DISPLAY ONLY</small></header>
           <div><span>Output</span><strong>{preview}</strong></div>
         </section>
+        {hydrationAttempted && !compatibleUnits.length && <p role="alert" className="unit-error">No units available. Reopen Unit Setup to try again.</p>}
         {error && <p className="unit-error">{error}</p>}
         <UnitSaveNotice visible={saved}>
           {editId ? "Compound setup updated" : "Compound setup saved"}
         </UnitSaveNotice>
-        <button className="unit-primary" type="button" onClick={save}>
+        <button className="unit-primary" type="button" onClick={save} disabled={!compatibleUnits.length}>
           {editId ? "Update Compound Setup" : "Save Compound Setup"}
         </button>
       </div>

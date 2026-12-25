@@ -24,7 +24,7 @@ export default function AreaConversionList({ areaSqm, primaryUnitId }) {
     try {
       const cached = JSON.parse(localStorage.getItem('plotscale_settings') || localStorage.getItem('plotscale_region') || '{}');
       setUserRegion({ country: cached.country || '', state: cached.state || '', district: cached.district || '' });
-    } catch {}
+    } catch { /* Ignore invalid cached preferences. */ }
   }, []);
 
   const toggleFav = (unitId) => {
@@ -91,13 +91,13 @@ export default function AreaConversionList({ areaSqm, primaryUnitId }) {
   const UnitCard = ({ u }) => (
     <div key={u.unit_id} className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 gap-1">
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-semibold text-slate-800 leading-tight truncate">{u.unit_name}</p>
-        <p className="text-xs text-slate-500">{u.unit_symbol}</p>
+        <p className="text-xs font-semibold text-slate-800 leading-tight break-words">{u.unit_name}</p>
+        <p className="text-xs break-words text-slate-500">{u.unit_symbol}</p>
       </div>
-      <p className="text-sm font-black text-blue-600 shrink-0 mx-1">{formatValue(u.converted)}</p>
+      <p className="text-sm font-black text-blue-600 max-w-[46%] break-all mx-1">{formatValue(u.converted)}</p>
       <button
         onClick={() => toggleFav(u.unit_id)}
-        className="shrink-0 p-1 rounded-lg hover:bg-slate-200 transition-colors"
+        className="shrink-0 p-2 rounded-lg hover:bg-slate-200 transition-colors"
         title={favorites.includes(u.unit_id) ? 'Remove from favorites' : 'Add to favorites'}
       >
         <Star className={`w-3.5 h-3.5 ${favorites.includes(u.unit_id) ? 'fill-amber-400 text-amber-400' : 'text-slate-400'}`} />
@@ -107,7 +107,6 @@ export default function AreaConversionList({ areaSqm, primaryUnitId }) {
 
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-black text-slate-900">All Unit Conversions</h3>
 
       {grouped.favUnits.length > 0 && (
         <div className="space-y-1.5">
@@ -115,7 +114,7 @@ export default function AreaConversionList({ areaSqm, primaryUnitId }) {
             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
             <p className="text-xs font-black uppercase tracking-wide text-amber-500">Favorites</p>
           </div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 gap-1.5">
             {grouped.favUnits.map(u => <UnitCard key={u.unit_id} u={u} />)}
           </div>
         </div>
@@ -135,7 +134,7 @@ export default function AreaConversionList({ areaSqm, primaryUnitId }) {
                   <p className="text-xs font-semibold text-slate-500">{region.label}</p>
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-1 gap-1.5">
                 {region.units.map(u => <UnitCard key={u.unit_id} u={u} />)}
               </div>
             </div>

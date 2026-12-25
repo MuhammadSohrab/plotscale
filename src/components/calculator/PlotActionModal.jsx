@@ -1,3 +1,4 @@
+import { useAppStore } from '../../store/useAppStore';
 /**
  * PlotActionModal — Unified popup for Save Plot & Generate PDF flows.
  *
@@ -133,6 +134,7 @@ export default function PlotActionModal({
     diagGroups,
   };
 
+  const isGuest = useAppStore(state => state.isGuest);
   const handleSave = async () => {
     setSaving(true);
     setSaveError('');
@@ -296,7 +298,7 @@ export default function PlotActionModal({
                                   value={boundaryNames[i] || ''}
                                   onChange={e => setBoundaryNames(p => ({ ...p, [i]: e.target.value }))}
                                   placeholder="Boundary..."
-                                  className="h-7 text-xs w-28 px-2 rounded-md border border-border bg-background focus:outline-none focus:border-primary"
+                                  className="h-10 text-sm w-28 px-2 rounded-md border border-border bg-background focus:outline-none focus:border-primary"
                                 />
                               </div>
                             ))}
@@ -317,22 +319,22 @@ export default function PlotActionModal({
                           <button
                             onClick={handleSave}
                             disabled={saving}
-                            className="w-full py-4 bg-primary text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-60 transition-all shadow-lg shadow-primary/20"
+                            className="plot-next w-full py-4 bg-primary text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-60 transition-all shadow-lg shadow-primary/20"
                           >
                             {saving
                               ? <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                              : <><Save className="w-5 h-5" /> Save Plot</>
+                              : <><Save className="w-5 h-5" /> {isGuest ? "Sign in to save" : "Save Plot"}</>
                             }
                           </button>
                           {saveError && (
                             <p className="text-xs text-center text-destructive font-semibold bg-destructive/10 rounded-lg px-3 py-2">{saveError}</p>
                           )}
-                          <p className="text-xs text-center text-muted-foreground">Login is required to save plots.</p>
+
                         </>
                       ) : (
                         <button
                           onClick={() => setStep(2)}
-                          className="w-full py-4 bg-primary text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                          className="plot-next w-full py-4 bg-primary text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                         >
                           Next <ChevronRight className="w-5 h-5" />
                         </button>
@@ -412,7 +414,7 @@ export default function PlotActionModal({
 
                         <button
                           onClick={handleGeneratePDF}
-                          className="w-full py-4 bg-primary text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                          className="plot-next w-full py-4 bg-primary text-white rounded-2xl font-bold text-base flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                         >
                           <FileText className="w-5 h-5" /> Generate PDF
                         </button>

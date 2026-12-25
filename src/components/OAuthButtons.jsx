@@ -41,7 +41,8 @@ export function OAuthButtons({ onError, disabled }) {
             disabled={disabled || checking}
             onClick={() => authenticate(id, label)}
           >
-            <img src={logo} alt="" width="21" height="21" aria-hidden="true" />
+            <img onError={event => { event.currentTarget.hidden = true; }} src={logo} alt="" width="21" height="21" aria-hidden="true" />
+            {label}
           </button>
         ))}
       </div>

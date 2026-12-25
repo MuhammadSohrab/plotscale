@@ -6,8 +6,8 @@
  */
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { Trash2, Undo2, MapPin, Maximize2, Minimize2, Eye, EyeOff, Ruler, Square, BookMarked, FileDown, FileText, Upload, ChevronDown, ChevronUp, Layers, Satellite, Mountain, Map as MapIcon, Tag, ZoomIn, Lock, Unlock, Crosshair, Check, SlidersHorizontal, X, Eraser, Navigation } from 'lucide-react';
-import { BUILTIN_LENGTH_UNITS, BUILTIN_AREA_UNITS, mergeUnits, sortUnits, sqmToUnit, formatValue } from '../../lib/unitConversion';
-import { exportToGeoJSON, exportToKML, parseGeoJSON, parseKML, getGeoJSONBlob, getKMLBlob } from '../../lib/geoExport';
+import { SQM_PER_SQFT, BUILTIN_LENGTH_UNITS, BUILTIN_AREA_UNITS, mergeUnits, sortUnits, sqmToUnit, formatValue } from '../../lib/unitConversion';
+import { parseGeoJSON, parseKML, getGeoJSONBlob, getKMLBlob } from '../../lib/geoExport';
 import { exportMapModePDF } from '../../lib/mapPdfExport';
 import { getGoogleMapsApiKey } from '../../lib/secrets';
 import UnitDropdown from '../units/UnitDropdown';
@@ -44,9 +44,10 @@ function loadGoogleMaps(apiKey) {
   });
 }
 
-export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigationPointChange, onSave, areaOutputUnit: propAreaOutputUnit, onAreaOutputUnitChange, initialPoints, navigationPoint, initialNavigationPoint, initialEntrancePoint, onFullscreenChange, initialPlotInfo }) {
+export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigationPointChange, areaOutputUnit: propAreaOutputUnit, onAreaOutputUnitChange, initialPoints, navigationPoint, initialNavigationPoint, initialEntrancePoint, onFullscreenChange, initialPlotInfo }) {
   const [points, setPoints] = useState([]);
-  const [areaSqft, setAreaSqft] = useState(0);
+  const [areaSqm, setAreaSqm] = useState(0);
+  const [moreTools, setMoreTools] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [geoLoading, setGeoLoading] = useState(false);
@@ -58,7 +59,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
   const [mapType, setMapType] = useState('hybrid');
   const [showMapFeatures, setShowMapFeatures] = useState(true);
   const [showMapTypeMenu, setShowMapTypeMenu] = useState(false);
-  const [showMagnifier, setShowMagnifier] = useState(true);
+  const [showMagnifier, setShowMagnifier] = useState(() => window.matchMedia("(min-width: 640px) and (min-height: 600px)").matches);
   const [showMapControls, setShowMapControls] = useState(true);
   const [magnifierScale, setMagnifierScale] = useState(1);
   const [markerScale, setMarkerScale] = useState(7);
@@ -68,7 +69,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
   const [mapApiKey, setMapApiKey] = useState('');
   const [parsedPdfConfig, setParsedPdfConfig] = useState(null);
   const [livePlotInfo, setLivePlotInfo] = useState(initialPlotInfo);
-  const [dbUnits, setDbUnits] = useState([]);
+  const [dbUnits] = useState([]);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [locked, setLocked] = useState(false);
   const [baseDiagMode, setBaseDiagMode] = useState(false);
@@ -121,16 +122,16 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
   const allAreaUnits = useMemo(() => sortUnits(mergeUnits(dbUnits.filter((u) => u.unit_type === 'area'), BUILTIN_AREA_UNITS)), [dbUnits]);
   
   const areaOutputUnit = useMemo(() => {
+    if (internalAreaUnit) return internalAreaUnit;
     if (propAreaOutputUnit && typeof propAreaOutputUnit === 'object') return propAreaOutputUnit;
     if (propAreaOutputUnit && typeof propAreaOutputUnit === 'string') {
       const found = allAreaUnits.find(u => u.unit_id === propAreaOutputUnit || u.id === propAreaOutputUnit);
       if (found) return found;
     }
-    if (internalAreaUnit) return internalAreaUnit;
     return allAreaUnits.find(u => u.unit_id === 'SQFT') || allAreaUnits[0];
   }, [propAreaOutputUnit, internalAreaUnit, allAreaUnits]);
 
-  const areaSqm = areaSqft / 10.7639;
+  const areaSqft = areaSqm / SQM_PER_SQFT;
   const displayArea = areaSqft > 0 && areaOutputUnit ? sqmToUnit(areaSqm, areaOutputUnit) : 0;
 
   const computedSideLabels = useMemo(() => {
@@ -169,7 +170,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
         setDiagGroups(cfg.diagGroups);
         groupCounterRef.current = cfg.diagGroups.reduce((max, g) => Math.max(max, g.id || 0), 0);
       }
-    } catch {}
+    } catch { /* Old plots may have no usable PDF configuration. */ }
   }, [livePlotInfo]);
 
   useEffect(() => { lockedRef.current = locked; }, [locked]);
@@ -199,9 +200,9 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
       paths: pts, strokeColor: '#22c55e', strokeWeight: 3,
       fillColor: '#22c55e', fillOpacity: 0.18, map: mapInstanceRef.current
     });
-    const area = maps.geometry.spherical.computeArea(pts) * 10.7639;
-    setAreaSqft(area);
-    setTimeout(() => onAreaChange?.(area), 0);
+    const area = maps.geometry.spherical.computeArea(pts);
+    setAreaSqm(area);
+    setTimeout(() => onAreaChange?.(area / SQM_PER_SQFT), 0);
   }, [onAreaChange]);
 
   const createMarker = useCallback((maps, pt, map) => {
@@ -263,9 +264,10 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
       const mid = { lat: (p1.lat + p2.lat) / 2, lng: (p1.lng + p2.lng) / 2 };
       const distMeters = maps.geometry.spherical.computeDistanceBetween(p1, p2);
       const distInUnit = distMeters / lengthFactor;
+      const caption = formatValue(distInUnit, 2);
       labelMarkersRef.current.push(new maps.Marker({
         position: mid, map: mapInstanceRef.current, clickable: false,
-        label: { text: `${formatValue(distInUnit, 2)} ${lengthSymbol}`, className: 'map-side-label', fontSize: '10px' },
+        label: { text: lengthSymbol.length > 5 ? caption : `${caption} ${lengthSymbol}`, className: 'map-side-label', fontSize: '12px' },
         icon: { path: maps.SymbolPath.CIRCLE, scale: 0 }
       }));
     }
@@ -274,10 +276,10 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
       const centroid = points.reduce((acc, p) => ({
         lat: acc.lat + p.lat / points.length, lng: acc.lng + p.lng / points.length
       }), { lat: 0, lng: 0 });
-      const areaInUnit = areaSqm / (areaOutputUnit.factor_to_base || 0.092903);
+      const areaInUnit = sqmToUnit(areaSqm, areaOutputUnit);
       labelMarkersRef.current.push(new maps.Marker({
         position: centroid, map: mapInstanceRef.current, clickable: false,
-        label: { text: `${formatValue(areaInUnit, 2)} ${areaOutputUnit.unit_symbol || ''}`, className: 'map-area-label', fontSize: '12px' },
+        label: { text: `${formatValue(areaInUnit)} ${areaOutputUnit.unit_symbol || ''}`, className: 'map-area-label', fontSize: '12px' },
         icon: { path: maps.SymbolPath.CIRCLE, scale: 0 }
       }));
     }
@@ -343,8 +345,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
     if (origPixel) {
       dragStartPixelRef.current = { x: origPixel.x, y: origPixel.y };
     }
-    if (showMagnifier) setShowMagnifier(true);
-  }, [selectedPointIndex, points, showMagnifier]);
+  }, [selectedPointIndex, points]);
 
   const handleDragPoint = useCallback(({ dx, dy }) => {
     if (selectedPointIndex === null || !dragStartPixelRef.current || !overlayViewRef.current || !window.google) return;
@@ -466,7 +467,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
     then((maps) => {
       if (!maps || cancelled || !mapRef.current) return;
       const map = new maps.Map(mapRef.current, {
-        center: { lat: 26.8467, lng: 80.9462 }, zoom: 19, mapTypeId: 'hybrid',
+        center: { lat: 26.8467, lng: 80.9462 }, zoom: 19, clickableIcons: false, mapTypeId: 'hybrid',
         zoomControl: true,
         zoomControlOptions: { position: maps.ControlPosition.RIGHT_BOTTOM },
         mapTypeControl: false,
@@ -753,7 +754,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
       const next = prev.slice(0, -1);
       updatePolygon(next);
       onPointsChange?.(next);
-      if (next.length < 3) { setAreaSqft(0); onAreaChange?.(0); }
+      if (next.length < 3) { setAreaSqm(0); onAreaChange?.(0); }
       return next;
     });
     setDiagGroups([]);
@@ -768,7 +769,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
     if (polygonRef.current) { polygonRef.current.setMap(null); polygonRef.current = null; }
     if (polylineRef.current) { polylineRef.current.setMap(null); polylineRef.current = null; }
     if (entranceMarkerRef.current) { entranceMarkerRef.current.setMap(null); entranceMarkerRef.current = null; }
-    setPoints([]); setAreaSqft(0);
+    setPoints([]); setAreaSqm(0);
     onAreaChange?.(0); onPointsChange?.([]);
     updateEntrancePoint(null);
     setEntranceMode(false);
@@ -924,7 +925,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
   }
 
   return (
-    <div className={`w-full h-full flex flex-col gap-0 min-h-0 ${isFullscreen ? 'fixed inset-0 z-[9999] bg-slate-950 overflow-hidden' : 'relative flex-1 overflow-hidden'}`}>
+    <div className={`map-workspace w-full h-full flex flex-col gap-0 min-h-0 ${isFullscreen ? 'fixed inset-0 z-[9999] bg-slate-950 overflow-hidden' : 'relative flex-1 overflow-hidden'}`}>
       {/* ─── Map Container ─── */}
       <div ref={mapContainerRef} className="relative w-full flex-1 min-h-0 overflow-hidden">
         <div ref={mapRef} className="w-full h-full" />
@@ -953,14 +954,14 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
             )}
 
             {/* Control Buttons — Toggle + Point Size hide when search is focused */}
-            <div className="absolute top-3 right-3 flex flex-col gap-1.5 sm:gap-2 z-[1000] font-sans">
+            <div className="map-tools absolute top-3 right-3 flex flex-col gap-1.5 sm:gap-2 z-[1000] font-sans">
               {!isSearchFocused && !baseDiagMode && (
                 <>
                   <button onClick={toggleMapControls} className={`bg-white/95 backdrop-blur-md shadow-md rounded-xl p-2 sm:p-2.5 hover:bg-blue-50/80 transition-all duration-200 border border-slate-200/90 active:scale-95 ${showMapControls ? 'text-[#2563eb] border-[#2563eb]/40 bg-blue-50/50' : 'text-slate-600'}`} title="Toggle map tools (Map Type, Features, Magnifier, Location)">
                     <SlidersHorizontal className="w-4 h-4" />
                   </button>
                   <button onClick={cycleMarkerScale} className="bg-white/95 backdrop-blur-md shadow-md rounded-xl p-2 sm:p-2.5 hover:bg-blue-50/80 transition-all duration-200 border border-slate-200/90 flex items-center justify-center active:scale-95" title={`Point Size: ${markerScale <= 4 ? 'Small' : markerScale <= 7 ? 'Medium' : markerScale <= 10 ? 'Large' : 'X-Large'}`}>
-                    <span className="text-[10px] font-extrabold text-[#2563eb] font-mono">{markerScale <= 4 ? 'S' : markerScale <= 7 ? 'M' : markerScale <= 10 ? 'L' : 'XL'}</span>
+                    <span className="map-point-size text-[10px] font-extrabold text-[#2563eb] font-mono">{markerScale <= 4 ? 'S' : markerScale <= 7 ? 'M' : markerScale <= 10 ? 'L' : 'XL'}</span>
                   </button>
                 </>
               )}
@@ -975,7 +976,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
                   {showMapTypeMenu &&
                     <>
                       <div className="fixed inset-0 z-[1000]" onClick={() => setShowMapTypeMenu(false)} />
-                      <div className="absolute right-0 top-full mt-1 bg-white/98 backdrop-blur-md shadow-xl rounded-xl border border-slate-200/90 overflow-hidden w-36 sm:w-40 z-[1001] p-1 font-sans">
+                      <div className="absolute right-0 top-full mt-1 bg-white backdrop-blur-md shadow-xl rounded-xl border border-slate-200/90 overflow-hidden w-36 sm:w-40 z-[1001] p-1 font-sans">
                         {[
                           { id: 'hybrid', label: 'Hybrid', Icon: Layers },
                           { id: 'satellite', label: 'Satellite', Icon: Satellite },
@@ -994,7 +995,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
                 <button onClick={toggleMapFeatures} className={`shadow-md rounded-xl p-2 sm:p-2.5 border transition-all duration-200 active:scale-95 ${showMapFeatures ? 'bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white border-transparent shadow-blue-500/20' : 'bg-white/95 backdrop-blur-md text-slate-600 border-slate-200/90 hover:bg-blue-50/80'}`} title="Toggle All Map Features (Labels, Roads, Borders, POI)">
                   <Tag className="w-4 h-4" />
                 </button>
-                <button onClick={() => setShowMagnifier((v) => !v)} className={`shadow-md rounded-xl p-2 sm:p-2.5 border transition-all duration-200 active:scale-95 ${showMagnifier ? 'bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white border-transparent shadow-blue-500/20' : 'bg-white/95 backdrop-blur-md text-slate-600 border-slate-200/90 hover:bg-blue-50/80'}`} title="Toggle Magnifier">
+                <button onClick={() => setShowMagnifier((v) => !v)} className={`shadow-md rounded-xl p-2 sm:p-2.5 border transition-all duration-200 active:scale-95 ${showMagnifier ? 'bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white border-transparent shadow-blue-500/20' : 'bg-white/95 backdrop-blur-md text-slate-600 border-slate-200/90 hover:bg-blue-50/80'}`} title="Toggle Magnifier" aria-pressed={showMagnifier}>
                   <ZoomIn className="w-4 h-4" />
                 </button>
                 <button onClick={handleMyLocation} className="bg-white/95 backdrop-blur-md shadow-md rounded-xl p-2 sm:p-2.5 hover:bg-blue-50/80 transition-all duration-200 border border-slate-200/90 active:scale-95" title="My Location">
@@ -1005,7 +1006,7 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
 
             {/* Magnifier Window — zoomed inset for precise point placement */}
             {showMagnifier &&
-              <div className="absolute bottom-12 left-3 z-[1000] font-sans">
+              <div className="map-lens absolute bottom-12 left-3 z-[1000] font-sans">
                 <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-white/90 shadow-2xl bg-slate-950">
                   <div className="absolute inset-0 origin-center" style={{ transform: `scale(${magnifierScale})` }}>
                     <div ref={magnifierRef} className="w-full h-full" />
@@ -1032,10 +1033,10 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
 
             {/* Entrance Point Placement Banner — shown at top during entrance setup */}
             {entranceMode && (
-              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1001] flex items-center gap-2 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-white px-3.5 py-2 rounded-2xl shadow-xl border border-white/20 font-sans">
+              <div className="map-entrance absolute top-3 left-1/2 -translate-x-1/2 z-[1001] flex items-center gap-2 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-white px-3.5 py-2 rounded-2xl shadow-xl border border-white/20 font-sans">
                 <Navigation className="w-4 h-4 animate-bounce" />
                 <span className="text-[11px] font-bold whitespace-nowrap">
-                  Tap on the map to set vehicle entrance / navigation point
+                  Tap to set entrance
                 </span>
                 {entrancePoint && (
                   <button onClick={() => { updateEntrancePoint(null); setEntranceMode(false); }} className="flex items-center gap-1 px-2 py-0.5 bg-red-500/90 hover:bg-red-600 rounded-lg text-[10px] font-bold transition-all whitespace-nowrap">
@@ -1110,13 +1111,13 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
             )}
 
             {/* Status Bar */}
-            <div className="absolute bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-md px-4 py-2.5 z-[1000] border-t border-slate-800/80 font-sans">
+            <div className="map-status bg-slate-950 px-4 py-2.5 z-[1000] border-t border-slate-800/80 font-sans">
               {points.length < 3 ?
                 <p className="text-slate-200 text-xs text-center font-medium">
                   {points.length === 0 ? '📍 Tap on the map to mark plot corners' : `${points.length} point${points.length > 1 ? 's' : ''} — add more to form polygon`}
                 </p> :
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-300 text-xs font-semibold">{points.length} corners</span>
+                  <span className="text-slate-300 text-xs font-semibold">{points.length} corners · {allLengthUnits.find(u => u.unit_id === lengthDisplayUnit)?.unit_symbol}</span>
                   <span className="text-[#22c55e] text-sm font-extrabold tracking-tight">
                     {displayArea > 0 ? `${formatValue(displayArea)} ${areaOutputUnit?.unit_symbol || ''}` : '—'}
                   </span>
@@ -1129,64 +1130,65 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
 
       {/* ─── Options Bar ─── */}
       {mapLoaded &&
-        <div className="flex items-center gap-1.5 sm:gap-2 bg-white/98 backdrop-blur-md border-t border-slate-200 px-3 py-1.5 sm:py-2 overflow-x-auto flex-nowrap sm:flex-wrap flex-shrink-0 font-sans shadow-sm z-[1001] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <div className="flex items-center gap-1 flex-shrink-0">
+        <div className="map-options">
+          <div className="map-choice flex items-center gap-1">
             <Ruler className="w-3.5 h-3.5 text-slate-500 flex-shrink-0" />
             <UnitDropdown
               units={allLengthUnits}
               value={lengthDisplayUnit}
               onChange={(u) => setLengthDisplayUnit(u.unit_id)}
-              align="right"
-              width="w-56"
+              title="Length unit"
               buttonClassName="flex items-center gap-1 px-2 py-1 bg-slate-100/90 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 hover:border-[#2563eb]/50 transition-colors whitespace-nowrap"
-              renderButton={(sel) => <span>{sel?.unit_symbol || lengthDisplayUnit}</span>} />
+              renderButton={(sel) => <span title={sel?.unit_name}>{sel?.unit_symbol || lengthDisplayUnit}</span>} />
           </div>
-          <div className="flex items-center gap-1 flex-shrink-0">
+          <div className="map-choice flex items-center gap-1">
             <Square className="w-3.5 h-3.5 text-slate-500 flex-shrink-0" />
             <UnitDropdown
               units={allAreaUnits}
               value={areaOutputUnit?.unit_id}
               onChange={(u) => { setInternalAreaUnit(u); onAreaOutputUnitChange?.(u); }}
-              align="right"
-              width="w-56"
+              title="Area unit"
               buttonClassName="flex items-center gap-1 px-2 py-1 bg-slate-100/90 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 hover:border-[#2563eb]/50 transition-colors whitespace-nowrap"
-              renderButton={(sel) => <span>{sel?.unit_symbol || 'sqft'}</span>} />
+              renderButton={(sel) => <span title={sel?.unit_name}>{sel?.unit_symbol || 'sqft'}</span>} />
           </div>
-          {areaSqft > 0 && (
-            <button
-              onClick={() => setShowConversions((v) => !v)}
-              className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all flex-shrink-0 ${showConversions ? 'bg-[#1e3a8a] text-white border-transparent' : 'bg-slate-100/90 text-slate-700 border-slate-200 hover:bg-slate-200/60'}`}
-              title="Toggle All Area Unit Conversions"
-            >
-              Conversions
-            </button>
-          )}
-          <div className="w-px h-5 bg-slate-200 flex-shrink-0" />
-          <button onClick={() => setShowLabels((v) => !v)} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${showLabels ? 'bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'}`} title="Toggle Labels">
-            {showLabels ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-          </button>
           <button onClick={handleUndo} disabled={points.length === 0} className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border border-transparent transition-all flex-shrink-0 bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white hover:opacity-90 active:scale-95 disabled:opacity-40 shadow-sm" title="Undo">
             <Undo2 className="w-3.5 h-3.5" />
           </button>
-          <button onClick={handleReset} disabled={points.length === 0} className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border border-transparent transition-all flex-shrink-0 bg-red-500 text-white hover:bg-red-600 active:scale-95 disabled:opacity-40 shadow-sm" title="Delete All">
-            <Trash2 className="w-3.5 h-3.5" />
+          <button className="map-more" type="button" aria-expanded={moreTools} onClick={() => setMoreTools(!moreTools)}>
+            {moreTools ? 'Less' : 'More'} {moreTools ? <ChevronUp size={14}/> : <ChevronDown size={14}/>}
           </button>
-          <div className="w-px h-5 bg-slate-200 flex-shrink-0" />
-          <button onClick={() => setLocked(v => !v)} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${locked ? 'bg-amber-500 text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'}`} title={locked ? 'Unlock Pointing' : 'Lock Pointing (stop adding points)'}>
-            {locked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-          </button>
-          <button onClick={toggleBaseDiagMode} disabled={points.length < 3} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${baseDiagMode ? 'bg-[#2563eb] text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'} disabled:opacity-40`} title="Diagonal Setup — select base + connected point groups for PDF">
-            <Crosshair className="w-3.5 h-3.5" />
-          </button>
-          <button onClick={() => { setEntranceMode(v => { const next = !v; if (next) setBaseDiagMode(false); return next; }); }} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${entranceMode || entrancePoint ? 'bg-amber-500 text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'}`} title={entrancePoint ? 'Vehicle Entrance Set (click to relocate or clear)' : 'Set Vehicle Entrance / Navigation Point'}>
-            <Navigation className="w-3.5 h-3.5" />
-          </button>
+          <div className={moreTools ? 'map-extra is-open' : 'map-extra'}>
+            {areaSqft > 0 && (
+              <button
+                onClick={() => setShowConversions((v) => !v)}
+                className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all flex-shrink-0 ${showConversions ? 'bg-[#1e3a8a] text-white border-transparent' : 'bg-slate-100/90 text-slate-700 border-slate-200 hover:bg-slate-200/60'}`}
+                title="Toggle All Area Unit Conversions"
+              >
+                <span className="map-convert-label">Conversions</span>
+              </button>
+            )}
+            <button onClick={() => setShowLabels((v) => !v)} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${showLabels ? 'bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'}`} title="Toggle Labels">
+              {showLabels ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+            </button>
+            <button onClick={handleReset} disabled={points.length === 0} className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border border-transparent transition-all flex-shrink-0 bg-red-500 text-white hover:bg-red-600 active:scale-95 disabled:opacity-40 shadow-sm" title="Delete All">
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+            <button onClick={() => setLocked(v => !v)} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${locked ? 'bg-amber-500 text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'}`} title={locked ? 'Unlock Pointing' : 'Lock Pointing (stop adding points)'}>
+              {locked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+            </button>
+            <button onClick={toggleBaseDiagMode} disabled={points.length < 3} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${baseDiagMode ? 'bg-[#2563eb] text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'} disabled:opacity-40`} title="Diagonal Setup — select base + connected point groups for PDF">
+              <Crosshair className="w-3.5 h-3.5" />
+            </button>
+            <button onClick={() => { setEntranceMode(v => { const next = !v; if (next) setBaseDiagMode(false); return next; }); }} className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center border transition-all flex-shrink-0 active:scale-95 ${entranceMode || entrancePoint ? 'bg-amber-500 text-white border-transparent shadow-sm' : 'bg-slate-100/90 text-slate-600 border-slate-200 hover:bg-slate-200/60'}`} title={entrancePoint ? 'Vehicle Entrance Set (click to relocate or clear)' : 'Set Vehicle Entrance / Navigation Point'}>
+              <Navigation className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       }
 
       {/* ─── Action Bar ─── */}
       {mapLoaded && (
-        <div className="grid grid-cols-5 gap-1 bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#1e3a8a] text-white px-2 py-1.5 flex-shrink-0 font-sans shadow-md z-[1001]">
+        <div className="map-actions grid grid-cols-5 gap-1 bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#1e3a8a] text-white px-2 py-1.5 flex-shrink-0 font-sans shadow-md z-[1001]">
           <button onClick={() => openPlotActionModal('save')} disabled={points.length < 3} className="flex flex-col items-center gap-0.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 active:bg-white/30 transition-all disabled:opacity-40">
             <BookMarked className="w-3.5 h-3.5" />
             <span className="text-[10px] font-bold">Save</span>
@@ -1213,13 +1215,13 @@ export default function MapDrawMode({ onAreaChange, onPointsChange, onNavigation
 
       {/* ─── Conversions Floating Drawer Panel ─── */}
       {mapLoaded && areaSqft > 0 && showConversions && (
-        <div className="absolute bottom-24 left-3 right-3 sm:left-auto sm:right-3 sm:w-96 bg-white/98 dark:bg-slate-900/98 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xl max-h-[50vh] overflow-y-auto z-[1002]">
+        <div className="map-conversions absolute bottom-24 left-3 right-3 sm:left-auto sm:right-3 sm:w-96 bg-white dark:bg-slate-900 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xl max-h-[50vh] overflow-y-auto z-[1002]">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
             <span className="font-bold text-xs flex items-center gap-1.5 text-slate-900 dark:text-white">
               <Square className="w-3.5 h-3.5 text-[#2563eb]" />
               All Area Unit Conversions
             </span>
-            <button onClick={() => setShowConversions(false)} className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+            <button aria-label="Close conversions" onClick={() => setShowConversions(false)} className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>

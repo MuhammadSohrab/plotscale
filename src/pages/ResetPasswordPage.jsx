@@ -1,4 +1,4 @@
-import { Check, KeyRound } from "lucide-react";
+import { Check, Circle, KeyRound } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Brand } from "../components/Brand";
@@ -41,7 +41,7 @@ export function ResetPasswordPage() {
         <form className="auth-card" onSubmit={submit}>
           <span className="access-dialog__icon"><KeyRound size={24} /></span>
           <h1>Set a new password</h1>
-          <p>Your reset link securely opened this page.</p>
+          <p>Use the reset link from your email to update your password.</p>
           {error && <div className="form-message form-message--error">{error}</div>}
           <FormField
             id="new-password"
@@ -54,7 +54,7 @@ export function ResetPasswordPage() {
             action={<PasswordToggle visible={visible} onClick={() => setVisible((current) => !current)} />}
           />
           <div className="password-rules">
-            <span className={valid ? "is-valid" : ""}><Check size={13} /> 8+ characters, a letter and number</span>
+            <span className={valid ? "is-valid" : ""}>{valid ? <Check size={13} /> : <Circle size={11} />} 8+ characters, a letter and number</span>
           </div>
           <FormField
             id="confirm-new-password"

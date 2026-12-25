@@ -1,7 +1,7 @@
-import { ArrowLeft, Cloud, RefreshCw, ShieldCheck } from "lucide-react";
+import { AppHeader } from "../components/AppHeader";
+import { Cloud, RefreshCw, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Brand } from "../components/Brand";
 import { useAppStore } from "../store/useAppStore";
 import { unitSyncQueue } from "../services/UnitSyncQueue";
 
@@ -24,15 +24,7 @@ export function CloudProfilePage() {
   };
   return (
     <main className="dashboard cloud-profile">
-      <header className="calculator-header">
-        <Link className="icon-button" to="/dashboard" aria-label="Back to dashboard">
-          <ArrowLeft size={19} />
-        </Link>
-        <Brand compact />
-        <span className="calculator-header__chip">
-          <ShieldCheck size={14} /> Profile
-        </span>
-      </header>
+      <AppHeader />
       <section className="dashboard__hero">
         <span className="status-pill"><Cloud size={15} /> Account protected</span>
         <h1>Cloud profile</h1>

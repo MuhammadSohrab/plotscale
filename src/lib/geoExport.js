@@ -1,3 +1,4 @@
+import { SQM_PER_SQFT } from './unitConversion';
 /**
  * GeoJSON & KML export/import utilities for Map Mode.
  */
@@ -22,7 +23,7 @@ export function getGeoJSONBlob(points, areaSqft) {
       properties: {
         name: "PlotScale Plot",
         area_sqft: +areaSqft.toFixed(2),
-        area_sqm: +(areaSqft * 0.092903).toFixed(2),
+        area_sqm: +(areaSqft * SQM_PER_SQFT).toFixed(2),
         points_count: points.length,
       },
       geometry: { type: "Polygon", coordinates: [ring] },
@@ -40,7 +41,7 @@ export function getKMLBlob(points, areaSqft) {
   <Document>
     <name>PlotScale Plot</name>
     <Placemark>
-      <name>Plot (${(areaSqft * 0.092903).toFixed(2)} m²)</name>
+      <name>Plot (${(areaSqft * SQM_PER_SQFT).toFixed(2)} m²)</name>
       <Style><PolyStyle><color>8010b981</color><fill>1</fill></PolyStyle></Style>
       <Polygon>
         <outerBoundaryIs><LinearRing><coordinates>${closedCoords}</coordinates></LinearRing></outerBoundaryIs>

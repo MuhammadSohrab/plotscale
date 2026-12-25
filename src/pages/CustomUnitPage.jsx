@@ -121,17 +121,13 @@ export function CustomUnitPage() {
   };
 
   return (
-    <UnitScreen
-      title={editId ? "Edit Custom Unit" : "Add Custom Unit"}
-      subtitle="One standard equivalence"
-      backTo="/units"
-    >
+    <UnitScreen backTo="/units">
       <div className="unit-content custom-unit-content">
         <section className="unit-intro">
           <span>{dimension === "length" ? <Ruler size={21} /> : <SquareDashed size={21} />}</span>
           <div>
             <h1>{editId ? "Update your custom unit" : "Add your own unit"}</h1>
-            <p>Only its name, symbol and standard equivalence are stored.</p>
+            <p>Give your unit a name and set its value in a standard unit.</p>
           </div>
         </section>
         <div className="dimension-tabs">
@@ -143,19 +139,21 @@ export function CustomUnitPage() {
         <label className="unit-field"><span>Personal note (optional)</span><input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Source or local explanation" /></label>
         <div className="custom-equation">
           <span>1 {name || "unit"}</span><strong>=</strong>
-          <input type="number" min="0" step="any" value={equivalentValue} onChange={(event) => setEquivalentValue(event.target.value)} />
-          <select value={equivalentUnitId} onChange={(event) => setEquivalentUnitId(event.target.value)}>
+          <input aria-label="Equivalent value" placeholder="e.g. 100" type="number" min="0" step="any" value={equivalentValue} onChange={(event) => setEquivalentValue(event.target.value)} />
+          <select disabled={!referenceUnits.length} aria-label="Equivalent unit" value={equivalentUnitId} onChange={(event) => setEquivalentUnitId(event.target.value)}>
+            {!referenceUnits.length && <option value="">{hydrationAttempted ? "No units" : "Loading…"}</option>}
             {referenceUnits.map((item) => <option key={item.id} value={item.id}>{item.symbol}</option>)}
           </select>
         </div>
         <section className="live-test-card">
-          <small>CANONICAL FACTOR</small>
+          <small>METRIC EQUIVALENT</small>
           <strong>{formatDecimalExact(factor, { maximumFractionDigits: 10 })} {dimension === "length" ? "m" : "sqm"}</strong>
-          <p>Display rounding never changes this Decimal-string factor.</p>
+          <p>Enter the standard measurement for one local unit.</p>
         </section>
+        {hydrationAttempted && !referenceUnits.length && <p role="alert" className="unit-error">No units available. Reopen Unit Setup to try again.</p>}
         {error && <p className="unit-error">{error}</p>}
         <UnitSaveNotice visible={saved}>{editId ? "Custom unit updated" : "Custom unit saved"}</UnitSaveNotice>
-        <button className="unit-primary" type="button" onClick={save}>
+        <button className="unit-primary" type="button" onClick={save} disabled={!referenceUnits.length}>
           <Plus size={18} /> {editId ? "Update Custom Unit" : "Save Custom Unit"}
         </button>
       </div>

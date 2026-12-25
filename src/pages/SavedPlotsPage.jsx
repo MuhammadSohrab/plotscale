@@ -1,7 +1,7 @@
-import { ArrowLeft, Edit3, FolderOpen, MapPinned, Trash2 } from "lucide-react";
+import { AppHeader } from "../components/AppHeader";
+import { Edit3, FolderOpen, MapPinned, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Brand } from "../components/Brand";
 import { localDatabaseService } from "../services/LocalDatabaseService";
 import { useAppStore } from "../store/useAppStore";
 
@@ -45,15 +45,7 @@ export function SavedPlotsPage() {
 
   return (
     <main className="dashboard saved-plots">
-      <header className="calculator-header">
-        <Link className="icon-button" to="/dashboard" aria-label="Back to dashboard">
-          <ArrowLeft size={19} />
-        </Link>
-        <Brand compact />
-        <span className="calculator-header__chip">
-          <FolderOpen size={14} /> My Plots
-        </span>
-      </header>
+      <AppHeader />
       <section className="dashboard__hero saved-plots__hero">
         <span className="status-pill"><FolderOpen size={15} /> Free account feature</span>
         <h1>Your saved plots</h1>

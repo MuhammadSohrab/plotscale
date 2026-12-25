@@ -149,7 +149,8 @@ export function SurveyViewfinder({ dual, installed, ownerKey, siteName, access, 
       </header>
 
       {error ? <div className="survey-error" role="alert">
-        <p>{error}</p><button onClick={() => start()}>Retry</button>
+        <p>{error}</p><button onClick={() => start(front)}>Retry</button>
+        {!dual && <button onClick={() => start(!front)}>Try {front ? "rear" : "front"} camera</button>}
       </div> : !ready && <strong role="status" className="survey-phase">{phase}</strong>}
 
       <footer>

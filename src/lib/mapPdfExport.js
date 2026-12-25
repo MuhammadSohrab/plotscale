@@ -1,3 +1,4 @@
+import { SQM_PER_SQFT } from './unitConversion';
 /**
  * Map Mode PDF Export — Exact match of PlotScale Sample PDF
  * Page 1: Header + Full-width Plot Diagram + Info Table (left) + Satellite Map (right) + Footer
@@ -23,10 +24,6 @@ const GMAP_W = 78.7;     // 7.87cm — Secondary Google Map width
 const GMAP_H = 81.5;     // 8.15cm — Secondary Google Map height
 const MAP_ML = ML;       // left-aligned to 1.5cm margin
 const BOT_ML = ML;       // left-aligned to 1.5cm margin
-
-// ─── Plot diagram visual constants ───
-const BOUNDARY_W = 0.6;         // boundary line stroke width (mm)
-const MARKER_R = BOUNDARY_W / 2; // marker radius — total diameter matches boundary stroke
 
 // ─── Colors ───
 const BLACK  = [0, 0, 0];
@@ -405,7 +402,7 @@ function drawPlotDiagram(pdf, bx, by, bw, bh, points, sideLabels, diagGroups, le
 
 function drawInfoTable(pdf, x, y, w, h, plotInfo, areaSqm, perimM) {
   const labelW = w * 0.30;
-  const areaSqft = areaSqm * 10.7639;
+  const areaSqft = areaSqm / SQM_PER_SQFT;
   const perimFt = perimM * 3.28084;
   const centroid = plotInfo.centroid;
 
@@ -421,7 +418,6 @@ function drawInfoTable(pdf, x, y, w, h, plotInfo, areaSqm, perimM) {
   ];
 
   const rowH = 7;
-  const rowsTotal = rows.length * rowH;
   const remarkBottom = y + h;
 
   let cy = y;
@@ -531,7 +527,7 @@ function drawAreaConversions(pdf, x, y, w, areaSqm, regionalConversions) {
     { label: 'Are',          symbol: 'a',   val: areaSqm / 100 },
     { label: 'Square Meter', symbol: 'm²',  val: areaSqm },
     { label: 'Square Yard',  symbol: 'yd²', val: areaSqm / 0.836127 },
-    { label: 'Square Foot',  symbol: 'ft²', val: areaSqm * 10.7639 },
+    { label: 'Square Foot',  symbol: 'ft²', val: areaSqm / SQM_PER_SQFT },
     { label: 'Hectare',      symbol: 'ha',  val: areaSqm / 10000 },
   ];
 
@@ -608,7 +604,6 @@ function drawDimensionsTable(pdf, x, startY, w, points, sideLabels, boundaryName
 
   const fromW = 16, lenW = showCoords ? 22 : 28;
   const coordW = showCoords ? 50 : 0;
-  const boundW = w - fromW - lenW - coordW;
 
   function drawHdr(yy) {
     pdf.setFillColor(200, 220, 200);
@@ -779,7 +774,7 @@ function drawDiagonalPages(pdf, points, lengthUnitSymbol, lengthFactor, startY) 
 export async function exportMapModePDF({
   points, areaSqm, sideLabels, lengthUnitSymbol, lengthFactor = 0.3048,
   plotName, mapApiKey, regionalConversions = [],
-  areaOutputUnit, config = {},
+  config = {},
 }) {
   const { jsPDF } = await import('jspdf');
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });

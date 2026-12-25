@@ -19,7 +19,7 @@ export async function openLens(video, facing, signal, previousId, strict = true)
     if (["NotAllowedError", "SecurityError"].includes(error.name)) {
       throw new Error("Allow camera access in browser settings, then retry.");
     }
-    throw new Error(`Cannot open the ${label} camera. Check that both cameras are available and close other camera apps.`);
+    throw new Error(`Cannot open the ${label} camera. Check camera access and close other camera apps.`);
   }
   if (signal.aborted) {
     stream.getTracks().forEach(track => track.stop());

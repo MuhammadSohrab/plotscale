@@ -1,26 +1,21 @@
+import { AppHeader } from "../components/AppHeader";
 import {
   AlertTriangle,
-  ArrowLeft,
   Calculator,
   CheckCircle2,
   Download,
-  Grid3X3,
-  Layers,
   Lock,
   MapPinned,
   Plus,
   Save,
   Shapes,
-  Sparkles,
   Square,
   Trash2,
   Triangle,
   Unlock,
-  WifiOff,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { Brand } from "../components/Brand";
+import { useSearchParams } from "react-router-dom";
 import { FeatureCard } from "../components/FeatureCard";
 import { PlotActionDialog } from "../components/calculator/PlotActionDialog";
 import { PlotDiagram } from "../components/calculator/PlotDiagram";
@@ -33,7 +28,7 @@ import {
   calculateTriangleRows,
 } from "../services/GeometryService";
 import {
-  calculateInteriorAngle,
+  interiorAngles,
   solveLinkageDrag,
 } from "../services/imageTrace/sketch-solver";
 import { localDatabaseService } from "../services/LocalDatabaseService";
@@ -277,15 +272,7 @@ function IrregularSingleCanvasCalculator({
   }, [c2, c4, activeScale]);
 
   // Corner interior angles in degrees
-  const cornerAngles = useMemo(() => {
-    return [0, 1, 2, 3].map((idx) => {
-      const pPrev = corners[(idx - 1 + 4) % 4];
-      const pCurr = corners[idx];
-      const pNext = corners[(idx + 1) % 4];
-      const deg = calculateInteriorAngle(pPrev, pCurr, pNext);
-      return Math.round(deg * 10) / 10;
-    });
-  }, [corners]);
+  const cornerAngles = useMemo(() => interiorAngles(corners), [corners]);
 
   const getScreenPos = useCallback((pt) => {
     if (!svgRef.current || !containerRef.current || !pt) return null;
@@ -365,8 +352,8 @@ function IrregularSingleCanvasCalculator({
           )}
         </div>
 
-        <div className="flex items-center gap-3">
-          <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+        <div className="irregular-units">
+          <label>
             <span>Input length:</span>
             <select
               value={lengthUnit.id}
@@ -514,7 +501,7 @@ function IrregularSingleCanvasCalculator({
               strokeDasharray={selectedDiagonalType === "C1_C3" && diagonalValue ? "none" : "6 4"}
             />
             {selectedDiagonalType === "C1_C3" && diagonalValue ? (
-              <g transform={`translate(${(c1.x + c3.x) / 2}, ${(c1.y + c3.y) / 2})`}>
+              <g transform={`translate(${(c1.x + c3.x) / 2}, ${(c1.y + c3.y) / 2 - 18})`}>
                 <rect
                   x="-38" y="-13" width="76" height="26" rx="13"
                   fill="#1d4ed8" stroke="#93c5fd" strokeWidth="1.5"
@@ -525,7 +512,7 @@ function IrregularSingleCanvasCalculator({
                 </text>
               </g>
             ) : (
-              <g transform={`translate(${(c1.x + c3.x) / 2}, ${(c1.y + c3.y) / 2})`}>
+              <g transform={`translate(${(c1.x + c3.x) / 2}, ${(c1.y + c3.y) / 2 - 18})`}>
                 <rect
                   x="-42" y="-10" width="84" height="20" rx="10"
                   fill="#ffffff" stroke="#93c5fd" strokeWidth="1"
@@ -555,7 +542,7 @@ function IrregularSingleCanvasCalculator({
               strokeDasharray={selectedDiagonalType === "C2_C4" && diagonalValue ? "none" : "6 4"}
             />
             {selectedDiagonalType === "C2_C4" && diagonalValue ? (
-              <g transform={`translate(${(c2.x + c4.x) / 2}, ${(c2.y + c4.y) / 2})`}>
+              <g transform={`translate(${(c2.x + c4.x) / 2}, ${(c2.y + c4.y) / 2 + 18})`}>
                 <rect
                   x="-38" y="-13" width="76" height="26" rx="13"
                   fill="#7e22ce" stroke="#d8b4fe" strokeWidth="1.5"
@@ -566,7 +553,7 @@ function IrregularSingleCanvasCalculator({
                 </text>
               </g>
             ) : (
-              <g transform={`translate(${(c2.x + c4.x) / 2}, ${(c2.y + c4.y) / 2})`}>
+              <g transform={`translate(${(c2.x + c4.x) / 2}, ${(c2.y + c4.y) / 2 + 18})`}>
                 <rect
                   x="-42" y="-10" width="84" height="20" rx="10"
                   fill="#ffffff" stroke="#d8b4fe" strokeWidth="1"
@@ -618,7 +605,7 @@ function IrregularSingleCanvasCalculator({
                     if (!isLocked) {
                       setSelectedCornerIndex(idx);
                       dragStartPointRef.current = { ...pt };
-                      try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+                      try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* Pointer was already released. */ }
                     }
                   }}
                   onPointerMove={(e) => {
@@ -641,7 +628,7 @@ function IrregularSingleCanvasCalculator({
                   }}
                   onPointerUp={(e) => {
                     dragStartPointRef.current = null;
-                    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+                    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* Pointer was already released. */ }
                   }}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -833,13 +820,7 @@ function IrregularSingleCanvasCalculator({
 function AreaCalculatorChooser() {
   return (
     <main className="calculator-page calculator-chooser">
-      <header className="calculator-header">
-        <Link to="/dashboard" className="icon-button" aria-label="Back to dashboard">
-          <ArrowLeft size={19} />
-        </Link>
-        <Brand compact />
-        <span className="calculator-header__chip"><Calculator size={14} /> Area Calculator</span>
-      </header>
+      <AppHeader />
       <section className="calculator-chooser__intro">
         <small>AREA CALCULATOR</small>
         <h1>Choose your plot type</h1>
@@ -888,7 +869,6 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
   const [triangles, setTriangles] = useState([newTriangle(1)]);
   const [regularShape, setRegularShape] = useState("square");
   const [regularValues, setRegularValues] = useState([""]);
-  const [customSideCount, setCustomSideCount] = useState(5);
   const [customSides, setCustomSides] = useState(Array(5).fill(""));
   const [customDiagonals, setCustomDiagonals] = useState(Array(2).fill(""));
   const [mapPoints, setMapPoints] = useState([]);
@@ -1002,9 +982,11 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
         );
       }
       setResult(withDisplayLabels(calculated));
+      requestAnimationFrame(() => document.querySelector(".calculator-result")?.scrollIntoView({ block: "start" }));
     } catch (caught) {
       setResult(null);
       setError(caught.message);
+      requestAnimationFrame(() => document.querySelector(".calculator-error")?.scrollIntoView({ block: "center" }));
     }
   };
 
@@ -1030,19 +1012,6 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
       }
     }
   }, [mode, irregularSides, irregularDiagonal, selectedDiagonalType, lengthUnitId, areaUnitId]);
-
-  const updateMapResult = useCallback((nextResult) => {
-    setResult(nextResult);
-  }, []);
-
-  const updateCustomCount = (count) => {
-    const nextCount = Math.max(5, Math.min(10, count));
-    setCustomSideCount(nextCount);
-    setCustomSides((current) => Array.from({ length: nextCount }, (_, index) => current[index] ?? ""));
-    setCustomDiagonals((current) =>
-      Array.from({ length: nextCount - 3 }, (_, index) => current[index] ?? ""));
-    setResult(null);
-  };
 
   const updateTriangleCount = (count) => {
     const nextCount = Math.max(1, Math.min(30, count));
@@ -1096,7 +1065,6 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
         setRegularValues(input.regularValues);
       }
       if (input?.customSides) {
-        setCustomSideCount(input.customSides.length);
         setCustomSides(input.customSides);
         setCustomDiagonals(input.customDiagonals ?? []);
       }
@@ -1207,15 +1175,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
   if (mode === "map_mode" || mode === "map") {
     return (
       <main className="calculator-page calculator-page--map_mode p-0 h-[100dvh] max-h-[100dvh] w-screen flex flex-col font-sans overflow-hidden">
-        <header className="calculator-header px-4 sm:px-6 py-3 z-[1001] shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
-          <Link to="/dashboard" className="icon-button" aria-label="Back to dashboard">
-            <ArrowLeft size={19} />
-          </Link>
-          <Brand compact />
-          <span className="calculator-header__chip">
-            <ModeIcon size={14} /> Map Mode
-          </span>
-        </header>
+        <AppHeader />
         <div className="flex-1 w-full relative overflow-hidden flex flex-col min-h-0">
           <MapDrawMode
             initialPoints={mapPoints}
@@ -1223,11 +1183,10 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
             navigationPoint={mapNavigationPoint}
             onNavigationPointChange={setMapNavigationPoint}
             areaOutputUnit={areaUnit.id}
-            onAreaOutputUnitChange={(uId) => {
+            onAreaOutputUnitChange={({ unit_id: uId }) => {
               const found = areaUnits.find((x) => x.id === uId || x.unit_id === uId);
               if (found) setAreaUnitId(found.id);
             }}
-            onSave={() => setActionDialog("save")}
           />
         </div>
       </main>
@@ -1236,17 +1195,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
 
   return (
     <main className={`calculator-page calculator-page--${mode}`}>
-      <header className="calculator-header">
-        <Link
-          to={backPath}
-          className="icon-button"
-          aria-label={mode === "map" ? "Back to dashboard" : "Back to plot types"}
-        >
-          <ArrowLeft size={19} />
-        </Link>
-        <Brand compact />
-        <span className="calculator-header__chip"><ModeIcon size={14} /> {modeDetails.title}</span>
-      </header>
+      <AppHeader backTo={backPath} backLabel="Back to plot types" />
 
       <section className="calculator-mode-summary">
         <div className="calculator-mode-summary__icon"><ModeIcon size={23} /></div>
@@ -1404,7 +1353,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
                         min="0"
                         step="any"
                         placeholder="0"
-                        value={triangle.values[0]}
+                        aria-label={`Triangle ${index + 1}, side 1`} value={triangle.values[0]}
                         onChange={(e) => setTriangles(curr => curr.map(item => item.id === triangle.id ? { ...item, values: [e.target.value, item.values[1], item.values[2]] } : item))}
                         className="w-full text-center text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-inner"
                       />
@@ -1418,7 +1367,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
                         min="0"
                         step="any"
                         placeholder="0"
-                        value={triangle.values[1]}
+                        aria-label={`Triangle ${index + 1}, side 2`} value={triangle.values[1]}
                         onChange={(e) => setTriangles(curr => curr.map(item => item.id === triangle.id ? { ...item, values: [item.values[0], e.target.value, item.values[2]] } : item))}
                         className="w-full text-center text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-inner"
                       />
@@ -1432,7 +1381,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
                         min="0"
                         step="any"
                         placeholder="0"
-                        value={triangle.values[2]}
+                        aria-label={`Triangle ${index + 1}, side 3`} value={triangle.values[2]}
                         onChange={(e) => setTriangles(curr => curr.map(item => item.id === triangle.id ? { ...item, values: [item.values[0], item.values[1], e.target.value] } : item))}
                         className="w-full text-center text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-inner"
                       />
@@ -1504,28 +1453,13 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
           </section>
         )}
 
-        {(mode === "map" || mode === "map_mode") && (
-          <MapDrawMode
-            initialPoints={mapPoints}
-            onPointsChange={setMapPoints}
-            navigationPoint={mapNavigationPoint}
-            onNavigationPointChange={setMapNavigationPoint}
-            areaOutputUnit={areaUnit.id}
-            onAreaOutputUnitChange={(uId) => {
-              const found = areaUnits.find((x) => x.id === uId || x.unit_id === uId);
-              if (found) setAreaUnitId(found.id);
-            }}
-            onSave={() => setActionDialog("save")}
-          />
-        )}
-
         {mode !== "map" && mode !== "map_mode" && mode !== "irregular" && (
           <button type="button" className="calculator-calculate" onClick={calculate}>
             <Calculator size={19} /> Calculate area
           </button>
         )}
 
-        {error && mode !== "irregular" && <p className="calculator-error"><AlertTriangle size={17} /> {error}</p>}
+        {error && mode !== "irregular" && <p role="alert" className="calculator-error"><AlertTriangle size={17} /> {error}</p>}
 
         {result && mode !== "irregular" && (
           <section className="calculator-result">
@@ -1553,7 +1487,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
               <p>{format(result.areaSqm, 6)} m² · {format(result.areaSqm * 10.7639104167, 6)} ft²</p>
             </div>
             <div className="result-facts">
-              <div><span>Perimeter</span><strong>{format(result.perimeterM)} m</strong></div>
+              <div><span>Perimeter</span><strong>{format(result.perimeterM / lengthFactor)} {lengthUnit.symbol}</strong></div>
               <div><span>Sides</span><strong>{result.sideLengthsMeters.length}</strong></div>
               <div><span>Diagonals</span><strong>{result.diagonalsMeters.length}</strong></div>
             </div>

@@ -1,4 +1,4 @@
-import { Check, LockKeyhole } from "lucide-react";
+import { Check, Circle, LockKeyhole } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Brand } from "../components/Brand";
@@ -114,7 +114,7 @@ export function SignupPage() {
                 ["number", "A number"],
               ].map(([key, label]) => (
                 <span className={checks[key] ? "is-valid" : ""} key={key}>
-                  <Check size={13} /> {label}
+                  {checks[key] ? <Check size={13} /> : <Circle size={11} />} {label}
                 </span>
               ))}
             </div>

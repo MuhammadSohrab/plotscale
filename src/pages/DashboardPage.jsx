@@ -17,7 +17,7 @@ import {
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AccessDialog } from "../components/AccessDialog";
-import { Brand } from "../components/Brand";
+import { AppHeader } from "../components/AppHeader";
 import { InstallApp } from "../components/InstallApp";
 import { FeatureCard } from "../components/FeatureCard";
 import { cloudSyncService } from "../services/CloudSyncService";
@@ -133,34 +133,18 @@ export function DashboardPage() {
 
   return (
     <main className="dashboard">
-      <header className="dashboard__header">
-        <Brand compact />
-        <InstallApp />
-        <button className="icon-button" type="button" onClick={leave} aria-label="Sign out">
-          <LogOut size={19} />
-        </button>
-      </header>
+      <AppHeader
+        leading={<div className="dashboard-install"><InstallApp /></div>}
+        action={<button type="button" onClick={leave} aria-label="Sign out" title="Sign out"><LogOut size={19} /></button>}
+      />
       <section className="dashboard__hero">
         <span className={`status-pill ${isGuest ? "status-pill--guest" : ""}`}>
           {isGuest ? <CloudOff size={15} /> : <Cloud size={15} />}
           {isGuest ? "Guest Mode" : "Cloud connected"}
         </span>
-        <h1>{isGuest ? "Ready to work offline." : `Welcome, ${user?.user_metadata?.name || "Surveyor"}.`}</h1>
-        <p>
-          Choose a PlotScale tool to begin. Your heavy plot data stays on this
-          device{storageReady ? " and offline storage is ready." : "."}
-        </p>
+        {!isGuest && <h1>Welcome, {user?.user_metadata?.name || "Surveyor"}.</h1>}
+        <p>{storageReady ? "Offline storage ready" : "Plots stay on this device"}</p>
       </section>
-      {isGuest && (
-        <aside className="dashboard__prompt">
-          <Cloud size={22} />
-          <span>
-            <strong>Sync your settings</strong>
-            <small>Sign in to back up unit profiles and preferences.</small>
-          </span>
-          <Link to="/signup">Create account</Link>
-        </aside>
-      )}
       <section className="feature-group dashboard-feature-group" aria-labelledby="dashboard-measuring-tools">
         <h2 className="feature-group__title" id="dashboard-measuring-tools">Measuring Tools</h2>
         <div className="dashboard-features">
@@ -173,6 +157,16 @@ export function DashboardPage() {
           {accountSetups.map((feature) => <FeatureCard key={feature.title} {...feature} />)}
         </div>
       </section>
+      {isGuest && (
+        <aside className="dashboard__prompt">
+          <Cloud size={22} />
+          <span>
+            <strong>Sync your settings</strong>
+            <small>Sign in to back up unit profiles and preferences.</small>
+          </span>
+          <Link to="/signup">Create account</Link>
+        </aside>
+      )}
       {dialog && (
         <AccessDialog
           featureName={dialog.featureName}

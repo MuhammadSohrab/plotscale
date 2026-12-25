@@ -54,19 +54,14 @@ export function UnitDefaultsPage() {
   const activeRecipes = compoundRecipes.filter((item) => !item.isArchived);
 
   return (
-    <UnitScreen
-      title="Unit Setup"
-      subtitle="Custom units and compound display only"
-      backTo="/dashboard"
-    >
+    <UnitScreen backTo="/dashboard">
       <div className="unit-content simple-unit-setup">
         <section className="unit-intro">
           <span><ArrowLeftRight size={21} /></span>
           <div>
-            <h1>Simple Unit Setup</h1>
+            <h1>Unit Setup</h1>
             <p>
-              The regional Unit Engine is temporarily on hold. For now, manage only
-              your own custom units and compound output formats.
+              Create a custom unit or combine units. Regional presets are unavailable.
             </p>
           </div>
         </section>

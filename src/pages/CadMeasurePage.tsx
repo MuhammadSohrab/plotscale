@@ -1,3 +1,4 @@
+import { AppHeader } from "../components/AppHeader";
 import "./cadMeasure.css";
 
 import {
@@ -9,9 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type WheelEvent as ReactWheelEvent,
 } from "react";
-import { useNavigate } from "react-router-dom";
 import {
-  ArrowLeft,
   FileCode2,
   FileUp,
   Layers,
@@ -52,7 +51,6 @@ const CONVERSIONS = {
 };
 
 export default function CadMeasurePage() {
-  const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -245,17 +243,9 @@ export default function CadMeasurePage() {
   return (
     <div className="cad-page">
       {/* Header Bar */}
-      <header className="cad-header-bar">
+      <AppHeader />
+      <div className="cad-header-bar">
         <div className="cad-header-left">
-          <button type="button" className="cad-btn-icon" onClick={() => navigate("/dashboard")} title="Back to Dashboard">
-            <ArrowLeft size={18} />
-          </button>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <img src="/assets/plotscale_logo_primary.svg" alt="PlotScale" style={{ width: 26, height: 26 }} />
-            <strong style={{ fontFamily: "Montserrat, sans-serif", fontSize: 16, color: "#1e3a8a" }}>
-              Plot<span style={{ color: "#22c55e" }}>Scale</span>
-            </strong>
-          </div>
           {cad && (
             <div className="cad-file-badge" title={cad.fileName}>
               <FileCode2 size={14} color="#2563eb" />
@@ -270,7 +260,7 @@ export default function CadMeasurePage() {
             <option value="m">Meters (m)</option>
             <option value="yd">Yards / Gaj (yd)</option>
           </select>
-          <button type="button" className={`cad-btn-icon ${layersOpen ? "is-active" : ""}`} onClick={() => setLayersOpen(!layersOpen)} title="CAD Layers">
+          <button type="button" className={`cad-btn-icon ${layersOpen ? "is-active" : ""}`} onClick={() => setLayersOpen(!layersOpen)} disabled={!cad} title="CAD Layers">
             <Layers size={18} />
           </button>
           <button type="button" className="cad-btn-icon" onClick={() => fileInputRef.current?.click()} title="Open DWG / DXF Drawing">
@@ -278,7 +268,7 @@ export default function CadMeasurePage() {
           </button>
           <input ref={fileInputRef} type="file" accept=".dwg,.dxf,application/dxf,application/dwg,application/x-dwg,application/x-autocad" hidden onChange={handleFileUpload} />
         </div>
-      </header>
+      </div>
 
       {/* Main CAD Workspace */}
       <div className="cad-workspace">

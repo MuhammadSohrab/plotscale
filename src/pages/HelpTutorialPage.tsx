@@ -1,47 +1,10 @@
 import "./helpTutorial.css";
-
-import { useState, useMemo } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  Search,
-  PencilRuler,
-  FileCode2,
-  Image,
-  MapPinned,
-  Calculator,
-  Lightbulb,
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  ExternalLink,
-  CheckCircle2,
-  Triangle,
-  Move,
-  FileSpreadsheet,
-  Download,
-  BookOpen,
-  HelpCircle,
-  Undo2,
-  Redo2,
-  Save,
-  Trash2,
-  ZoomIn,
-  ZoomOut,
-  Maximize2,
-  Plus,
-  Minus,
-  Check,
-  Layers,
-  Crosshair,
-  Ruler,
-  Eye,
-  Sliders,
-  Maximize,
-  Compass,
-} from "lucide-react";
+import { AppHeader } from "../components/AppHeader";
+import { ArrowLeftRight, Camera, CircleHelp, CirclePlay, Search, ChevronDown, PencilRuler, FileCode2, Image, MapPinned, Calculator } from "lucide-react";
 
-type ModuleKey = "sketch" | "cad" | "image" | "map" | "calculator";
+type ModuleKey = "sketch" | "cad" | "image" | "map" | "calculator" | "converter" | "camera";
 
 interface ControlItem {
   nameHi: string;
@@ -84,7 +47,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
     icon: PencilRuler,
     titleHi: "Sketch Pad (स्केच पैड CAD इंजन)",
     titleEn: "Sketch Pad CAD Engine",
-    subtitleHi: "बिना ऑटोकैड के खेत का नक्शा बनाना, रोटरी जॉइंट्स से कोनों को मोड़ना, विकर्ण (Diagonals) से 100% सही रकबा निकालना और सरकारी 3-पेज PDF व DXF रिपोर्ट बनाना।",
+    subtitleHi: "बिना ऑटोकैड के खेत का नक्शा बनाना, रोटरी जॉइंट्स से कोनों को मोड़ना, विकर्ण (Diagonals) से रकबा निकालना और सरकारी 3-पेज PDF व DXF रिपोर्ट बनाना।",
     subtitleEn: "Draw complex cadastral parcels, calibrate base line scale, adjust rotary joint angles, enforce Heron's triangulation, and export 3-page official survey reports.",
     route: "/sketch",
     controls: [
@@ -92,8 +55,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         nameHi: "Undo (पूर्ववत करें)",
         nameEn: "Undo Button (Ctrl+Z)",
         iconName: "Undo2",
-        locationHi: "टॉप हेडर बार (बाएं)",
-        locationEn: "Top Header Bar (Left)",
+        locationHi: "ड्रॉइंग टूलबार (बाएं)",
+        locationEn: "Drawing toolbar (Left)",
         whyNeededHi: "गलत कोना लग जाने या गलत नाप दर्ज हो जाने पर बिना पूरा नक्शा मिटाए पिछला कदम वापस लेने के लिए।",
         whyNeededEn: "Reverts accidental node clicks or incorrect dimension inputs without losing the entire plot.",
         howToUseHi: "बटन पर क्लिक करें या कीबोर्ड पर Ctrl+Z दबाएं। पिछला कोना या नाप तुरंत पूर्ववत हो जाएगा।",
@@ -103,8 +66,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         nameHi: "Redo (पुनः करें)",
         nameEn: "Redo Button (Ctrl+Y)",
         iconName: "Redo2",
-        locationHi: "टॉप हेडर बार (बाएं)",
-        locationEn: "Top Header Bar (Left)",
+        locationHi: "ड्रॉइंग टूलबार (बाएं)",
+        locationEn: "Drawing toolbar (Left)",
         whyNeededHi: "यदि गलती से Undo दब गया हो, तो उस बदलाव को दोबारा लागू करने के लिए।",
         whyNeededEn: "Restores actions that were reversed by Undo.",
         howToUseHi: "बटन पर क्लिक करें या कीबोर्ड पर Ctrl+Y दबाएं।",
@@ -114,8 +77,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         nameHi: "Save Plot (प्लॉट सुरक्षित करें)",
         nameEn: "Save Plot (💾)",
         iconName: "Save",
-        locationHi: "टॉप हेडर बार",
-        locationEn: "Top Header Bar",
+        locationHi: "ड्रॉइंग टूलबार",
+        locationEn: "Drawing toolbar",
         whyNeededHi: "खसरा नंबर, किसान/मालिक का नाम, पता व सर्वेक्षक टिप्पणी के साथ प्लॉट को डिवाइस की लोकल मेमोरी (IndexedDB) में सुरक्षित रखने के लिए।",
         whyNeededEn: "Persists plot boundaries, dimensions, Khasra numbers, and surveyor notes to local IndexedDB storage.",
         howToUseHi: "प्लॉट क्लोज़ होने के बाद बटन दबाएं, खसरा नाम लिखें और 'Save' पर क्लिक करें।",
@@ -125,8 +88,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         nameHi: "Export (एक्सपोर्ट मेन्यू)",
         nameEn: "Export Menu (📥)",
         iconName: "Download",
-        locationHi: "टॉप हेडर बार",
-        locationEn: "Top Header Bar",
+        locationHi: "ड्रॉइंग टूलबार",
+        locationEn: "Drawing toolbar",
         whyNeededHi: "सरकारी पैमाइश, रजिस्ट्री या कोर्ट दाखिले हेतु 4 अलग-अलग व्यावसायिक प्रारूपों में डेटा निकालने के लिए।",
         whyNeededEn: "Generates 4 formal cadastral formats: PDF Plot Sheet, AutoCAD (.DXF), SVG Vector, and Excel (.CSV).",
         howToUseHi: "बटन दबाकर 'PDF Plot Sheet' (3-पेज रिपोर्ट) या 'AutoCAD (.DXF)' चुनें। फाइल तुरंत डाउनलोड हो जाएगी।",
@@ -136,8 +99,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         nameHi: "Clear Canvas (कैनवास साफ करें)",
         nameEn: "Clear Canvas (🗑️)",
         iconName: "Trash2",
-        locationHi: "टॉप हेडर बार (लाल बटन)",
-        locationEn: "Top Header Bar (Red Trash)",
+        locationHi: "ड्रॉइंग टूलबार (लाल बटन)",
+        locationEn: "Drawing toolbar (Red Trash)",
         whyNeededHi: "कैनवास को रीसेट करके नया खेत या सर्वे शुरू करने के लिए।",
         whyNeededEn: "Completely resets canvas to start a fresh survey.",
         howToUseHi: "बटन दबाकर कन्फर्म करें। कैनवास के सभी बिंदु व नाप साफ हो जाएंगे।",
@@ -147,8 +110,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         nameHi: "Zoom In, Out & Fit (ज़ूम व फिट)",
         nameEn: "Zoom & Fit Map (ZoomIn/Out/Fit)",
         iconName: "Maximize2",
-        locationHi: "टॉप हेडर बार (दाएं)",
-        locationEn: "Top Header Bar (Right)",
+        locationHi: "ड्रॉइंग टूलबार (दाएं)",
+        locationEn: "Drawing toolbar (Right)",
         whyNeededHi: "छोटे या बहुत बड़े खेतों को स्क्रीन के आकार के अनुसार ज़ूम करने और 1-क्लिक में स्क्रीन के बीचों-बीच फिट करने के लिए।",
         whyNeededEn: "Controls canvas scale and auto-centers irregular plots perfectly to the screen viewport.",
         howToUseHi: "+ या - दबाकर ज़ूम बदलें और Fit (⛶) बटन दबाकर पूरे नक्शे को स्क्रीन पर फिट करें।",
@@ -193,7 +156,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
         iconName: "Triangle",
         locationHi: "स्क्रीन के नीचे फ्लोटिंग बार",
         locationEn: "Bottom Floating Dock",
-        whyNeededHi: "तिरछे खेत में आवश्यक विकर्ण जोड़ने, हटाने और 100% सही त्रिकोण रकबा लॉक करने के लिए।",
+        whyNeededHi: "तिरछे खेत में आवश्यक विकर्ण जोड़ने, हटाने और त्रिकोण रकबा लॉक करने के लिए।",
         whyNeededEn: "Provides full control to add (➕), delete (➖), and lock (✔️) survey diagonals for Heron's Triangulation.",
         howToUseHi: "Diagonals बटन दबाएं, Base V3 चुनें, विकर्ण की नाप डालें और 'Finish' दबाएं।",
         howToUseEn: "Tap Diagonals, select pivot base vertex, type diagonal lengths, and click Finish.",
@@ -256,7 +219,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
         stepNum: 4,
         titleHi: "4. Diagonals डॉक (Add ➕, Less ➖, Finish ✔️) व सही 2D त्रिभुज लॉक",
         titleEn: "4. Diagonals Setup Dock (Add, Less, Finish) & Rigid Triangulation",
-        descHi: "'Diagonals' मोड में जाकर Base V3 से V1 (40ft), V6 (33ft) व V5 (35.5ft) जोड़ें। प्लॉट तुरंत 4 त्रिभुजों में बंटकर 100% सही रकबा (1,864.47 sq.ft) लॉक कर देगा।",
+        descHi: "'Diagonals' मोड में जाकर Base V3 से V1 (40ft), V6 (33ft) व V5 (35.5ft) जोड़ें। प्लॉट तुरंत 4 त्रिभुजों में बंटकर रकबा (1,864.47 sq.ft) लॉक कर देगा।",
         descEn: "In Diagonals mode, select Base V3 and connect to V1 (40 ft), V6 (33 ft), and V5 (35.5 ft). The plot divides into 4 exact triangles with 0% distortion.",
         tipHi: "पटवारी नियम: बिना विकर्ण के तिरछे प्लॉट का सही रकबा निकालना गणितीय रूप से असंभव है।",
         tipEn: "Survey Law: Triangulation via diagonals prevents the dangerous average length x width error.",
@@ -301,19 +264,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         locationEn: "Top Toolbar (Left)",
         whyNeededHi: "आर्किटेक्ट या सरकारी सर्वेयर द्वारा बनाई गई .dwg व .dxf CAD फाइलों को सीधे ब्राउज़र में खोलने के लिए।",
         whyNeededEn: "Loads vector CAD survey drawings directly in the browser via LibreDWG WebAssembly without server upload.",
-        howToUseHi: "'Upload CAD File' दबाएं और अपने कंप्यूटर से फाइल चुनें।",
-        howToUseEn: "Click Upload CAD File and select a .dwg or .dxf file from your device.",
-      },
-      {
-        nameHi: "Sample DWG (सैंपल नक्शा)",
-        nameEn: "Sample DWG Loader",
-        iconName: "Sparkles",
-        locationHi: "टॉप टूलबार",
-        locationEn: "Top Toolbar",
-        whyNeededHi: "बिना किसी फाइल के CAD टूल्स और फीचर्स को तुरंत टेस्ट करने के लिए।",
-        whyNeededEn: "Instantly loads a pre-configured multi-plot cadastral CAD layout for testing.",
-        howToUseHi: "'Sample DWG' पर क्लिक करें। सैंपल लेआउट तुरंत स्क्रीन पर लोड हो जाएगा।",
-        howToUseEn: "Click Sample DWG to load a demo land layout with layers and closed parcels.",
+        howToUseHi: "'Open CAD Drawing' दबाएं और अपने कंप्यूटर से फाइल चुनें।",
+        howToUseEn: "Click Open CAD Drawing and select a .dwg or .dxf file from your device.",
       },
       {
         nameHi: "Layer Manager (लेयर प्रबंधक)",
@@ -354,8 +306,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         stepNum: 1,
         titleHi: "1. AutoCAD (.DWG / .DXF) फाइल अपलोड करना",
         titleEn: "1. Upload AutoCAD (.DWG / .DXF) File",
-        descHi: "अपने कंप्यूटर से कोई भी आर्किटेक्चरल या लेआउट .dwg / .dxf फाइल अपलोड करें या 'Sample DWG' बटन दबाकर तुरंत टेस्ट करें।",
-        descEn: "Upload any AutoCAD .dwg or .dxf vector file from your computer or click 'Sample DWG' to load a demo cadastral drawing.",
+        descHi: "अपने कंप्यूटर से कोई भी आर्किटेक्चरल या लेआउट .dwg / .dxf फाइल अपलोड करें।",
+        descEn: "Upload any AutoCAD .dwg or .dxf vector file from your computer.",
         tipHi: "LibreDWG WebAssembly इंजन सीधे आपके ब्राउज़र में बिना किसी सर्वर के फाइल डिकोड करता है।",
         tipEn: "Our client-side WASM engine decodes binary DWG files locally on your device with 100% privacy.",
         visualType: "cad-upload",
@@ -462,7 +414,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
         titleEn: "3. Scale Calibration via Reference Line",
         descHi: "नक्शे पर किसी भी ज्ञात रेखा (जैसे 100 जरीब या 66 फीट) पर दो बिंदु लगाकर उसकी वास्तविक दूरी दर्ज करें। पूरा नक्शा उस पैमाने पर सेट हो जाएगा।",
         descEn: "Place two markers along a known reference line (e.g. 100 Gunter chain / 66 ft) and enter its ground distance to calibrate the whole sheet.",
-        tipHi: "कैलिब्रेशन के बाद हर खसरे का बीघा और वर्गफुट रकबा 100% सही निकलता है।",
+        tipHi: "कैलिब्रेशन के बाद हर खसरे का बीघा और वर्गफुट रकबा निकलता है।",
         tipEn: "Once calibrated, all traced plots automatically compute exact legal land areas.",
         visualType: "image-scale",
       },
@@ -570,7 +522,7 @@ const MODULE_GUIDES: ModuleGuide[] = [
         iconName: "Triangle",
         locationHi: "कैलकुलेटर मोड स्विचर",
         locationEn: "Top Mode Switcher",
-        whyNeededHi: "तिरछे खेत में विकर्ण (Diagonal) डालकर 100% सही और कानूनी रूप से प्रमाणित रकबा निकालने के लिए।",
+        whyNeededHi: "तिरछे खेत में विकर्ण (Diagonal) डालकर और कानूनी रूप से प्रमाणित रकबा निकालने के लिए।",
         whyNeededEn: "Guarantees 100% mathematically exact area on irregular land using diagonal triangulation.",
         howToUseHi: "4 भुजाओं के साथ 1 विकर्ण दर्ज करें। T1 व T2 का जोड़ तुरंत आ जाएगा।",
         howToUseEn: "Enter 4 boundary sides plus 1 diagonal. Heron's triangles compute exact total.",
@@ -593,8 +545,8 @@ const MODULE_GUIDES: ModuleGuide[] = [
         titleEn: "2. Mathematical Heron's Formula",
         descHi: "त्रिभुज की तीन भुजाएं a, b, c होने पर अर्ध-परिमाप s = (a+b+c)/2 होता है। क्षेत्रफल = √[s(s-a)(s-b)(s-c)]।",
         descEn: "For a triangle with sides a, b, c: Semi-perimeter s = (a+b+c)/2. Area = √[s(s-a)(s-b)(s-c)].",
-        tipHi: "प्लॉट को जितने ज्यादा त्रिभुजों में बांटेंगे, रकबा उतना ही 100% सटीक होगा।",
-        tipEn: "Dividing complex polygons into triangles guarantees zero mathematical deviation.",
+        tipHi: "कुल क्षेत्रफल इस्तेमाल करने से पहले विकर्ण की नाप जाँचें।",
+        tipEn: "Check the diagonal measurements before relying on the total area.",
         visualType: "calc-formula",
       },
       {
@@ -638,380 +590,207 @@ const FAQS = [
   },
 ];
 
-export function HelpTutorialPage() {
-  const [lang, setLang] = useState<"hi" | "en">("hi");
-  const [activeModule, setActiveModule] = useState<ModuleKey>("sketch");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+function Diagram({ step }: { step: StepItem }) {
+  const grid = useId();
+  return <svg viewBox="0 0 400 200">
+    <defs>
+      <pattern id={grid} width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" strokeWidth="1" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill={"url(#"+grid+")"} rx="10" />
 
-  const currentGuide = useMemo(() => {
-    return MODULE_GUIDES.find((m) => m.id === activeModule) || MODULE_GUIDES[0];
-  }, [activeModule]);
+    {/* Step Specific Visuals */}
+    {step.visualType === "sketch-nodes" && (
+      <g>
+        <line x1="80" y1="50" x2="220" y2="40" stroke="#2563eb" strokeWidth="2.5" />
+        <line x1="220" y1="40" x2="230" y2="120" stroke="#2563eb" strokeWidth="2.5" />
+        <line x1="230" y1="120" x2="320" y2="130" stroke="#2563eb" strokeWidth="2.5" />
+        <line x1="320" y1="130" x2="300" y2="180" stroke="#2563eb" strokeWidth="2.5" />
+        <line x1="300" y1="180" x2="90" y2="175" stroke="#2563eb" strokeWidth="2.5" />
+        <line x1="90" y1="175" x2="80" y2="50" stroke="#2563eb" strokeWidth="2.5" />
+        <polygon points="80,50 220,40 230,120 320,130 300,180 90,175" fill="rgba(37, 99, 235, 0.12)" />
+        <circle cx="80" cy="50" r="14" fill="none" stroke="#16a34a" strokeWidth="2" opacity="0.8" />
+        <circle cx="80" cy="50" r="6" fill="#16a34a" />
+        <text x="80" y="32" fill="#15803d" fontSize="10" fontWeight="bold" textAnchor="middle">P1 (Close Ring)</text>
+        <circle cx="220" cy="40" r="5" fill="#2563eb" />
+        <circle cx="230" cy="120" r="5" fill="#2563eb" />
+        <circle cx="320" cy="130" r="5" fill="#2563eb" />
+        <circle cx="300" cy="180" r="5" fill="#2563eb" />
+        <circle cx="90" cy="175" r="5" fill="#2563eb" />
+      </g>
+    )}
 
-  const filteredControls = useMemo(() => {
-    if (!searchQuery.trim()) return currentGuide.controls;
-    const q = searchQuery.toLowerCase();
-    return currentGuide.controls.filter((c) => {
-      return (
-        c.nameHi.toLowerCase().includes(q) ||
-        c.nameEn.toLowerCase().includes(q) ||
-        c.whyNeededHi.toLowerCase().includes(q) ||
-        c.whyNeededEn.toLowerCase().includes(q) ||
-        c.howToUseHi.toLowerCase().includes(q) ||
-        c.howToUseEn.toLowerCase().includes(q)
-      );
-    });
-  }, [currentGuide, searchQuery]);
+    {step.visualType === "sketch-scale" && (
+      <g>
+        <polygon points="80,50 220,40 230,120 320,130 300,180 90,175" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" strokeWidth="2" />
+        <g transform="translate(150, 35)">
+          <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#ffffff" stroke="#16a34a" strokeWidth="2" />
+          <text x="0" y="4" fill="#15803d" fontSize="9" fontWeight="bold" textAnchor="middle">24 ft 🔒 (Base)</text>
+        </g>
+        <g transform="translate(245, 80)">
+          <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.5" />
+          <text x="0" y="4" fill="#b45309" fontSize="9" fontWeight="bold" textAnchor="middle">~ 35 ft (Est.)</text>
+        </g>
+        <g transform="translate(195, 185)">
+          <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.5" />
+          <text x="0" y="4" fill="#b45309" fontSize="9" fontWeight="bold" textAnchor="middle">~ 43 ft (Est.)</text>
+        </g>
+      </g>
+    )}
 
-  const filteredSteps = useMemo(() => {
-    if (!searchQuery.trim()) return currentGuide.steps;
-    const q = searchQuery.toLowerCase();
-    return currentGuide.steps.filter((s) => {
-      return (
-        s.titleHi.toLowerCase().includes(q) ||
-        s.titleEn.toLowerCase().includes(q) ||
-        s.descHi.toLowerCase().includes(q) ||
-        s.descEn.toLowerCase().includes(q) ||
-        s.tipHi.toLowerCase().includes(q) ||
-        s.tipEn.toLowerCase().includes(q)
-      );
-    });
-  }, [currentGuide, searchQuery]);
+    {step.visualType === "sketch-rotary" && (
+      <g>
+        <polygon points="80,50 220,40 230,120 320,130 300,180 90,175" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" strokeWidth="2" />
+        <line x1="230" y1="120" x2="265" y2="90" stroke="#16a34a" strokeWidth="2" strokeDasharray="3 3" />
+        <circle cx="265" cy="90" r="14" fill="#16a34a" stroke="#ffffff" strokeWidth="2" />
+        <text x="265" y="70" fill="#15803d" fontSize="9" fontWeight="bold" textAnchor="middle">Drag Handle</text>
+        <rect x="70" y="55" width="40" height="16" rx="4" fill="#fef3c7" stroke="#d97706" />
+        <text x="90" y="67" fill="#92400e" fontSize="9" fontWeight="bold" textAnchor="middle">256.4°</text>
+      </g>
+    )}
 
-  return (
-    <div className="help-page-container">
-      {/* Header */}
-      <header className="help-header">
-        <div className="help-header-inner">
-          <div className="help-brand-group">
-            <Link to="/dashboard" className="help-back-btn">
-              <ArrowLeft size={16} />
-              <span>{lang === "hi" ? "डैशबोर्ड" : "Dashboard"}</span>
-            </Link>
-            <div className="help-brand-title">
-              <h1>
-                <BookOpen size={20} color="#2563eb" />
-                <span>{lang === "hi" ? "PlotScale हेल्प एवं ट्यूटोरियल सेंटर" : "PlotScale Help & Knowledge Base"}</span>
-              </h1>
-              <p>{lang === "hi" ? "सर्वेक्षण, नक्शा, ऑटोकैड एवं रकबा मापन की सम्पूर्ण गाइड" : "Master land surveying, cadastral maps, CAD & calculations"}</p>
-            </div>
-          </div>
+    {step.visualType === "sketch-diagonals" && (
+      <g>
+        <polygon points="80,50 220,40 230,120" fill="rgba(37, 99, 235, 0.2)" stroke="#3b82f6" strokeWidth="1.5" />
+        <polygon points="80,50 230,120 90,175" fill="rgba(22, 163, 74, 0.2)" stroke="#16a34a" strokeWidth="1.5" />
+        <polygon points="230,120 320,130 300,180" fill="rgba(234, 179, 8, 0.2)" stroke="#eab308" strokeWidth="1.5" />
+        <polygon points="230,120 300,180 90,175" fill="rgba(168, 85, 247, 0.2)" stroke="#a855f7" strokeWidth="1.5" />
+        <line x1="230" y1="120" x2="80" y2="50" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
+        <line x1="230" y1="120" x2="90" y2="175" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
+        <line x1="230" y1="120" x2="300" y2="180" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
+        <circle cx="230" cy="120" r="7" fill="#f59e0b" stroke="#ffffff" strokeWidth="2" />
+        <text x="245" y="125" fill="#d97706" fontSize="9" fontWeight="bold">Pivot V3</text>
+      </g>
+    )}
 
-          <div className="help-header-actions">
-            <div className="help-lang-toggle">
-              <button
-                type="button"
-                className={`help-lang-btn ${lang === "hi" ? "is-active" : ""}`}
-                onClick={() => setLang("hi")}
-              >
-                🇮🇳 हिंदी
-              </button>
-              <button
-                type="button"
-                className={`help-lang-btn ${lang === "en" ? "is-active" : ""}`}
-                onClick={() => setLang("en")}
-              >
-                🌐 English
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+    {step.visualType === "sketch-triangles" && (
+      <g transform="translate(40, 20)">
+        <rect x="0" y="0" width="150" height="150" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+        <rect x="10" y="10" width="130" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+        <text x="20" y="27" fill="#1e40af" fontSize="9" fontWeight="bold">T1: 418.00 sq.ft (22%)</text>
+        <rect x="10" y="44" width="130" height="28" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
+        <text x="20" y="61" fill="#166534" fontSize="9" fontWeight="bold">T2: 656.00 sq.ft (35%)</text>
+        <rect x="10" y="78" width="130" height="28" rx="6" fill="#fefce8" stroke="#fef08a" />
+        <text x="20" y="95" fill="#854d0e" fontSize="9" fontWeight="bold">T3: 221.00 sq.ft (12%)</text>
+        <rect x="10" y="112" width="130" height="28" rx="6" fill="#faf5ff" stroke="#e9d5ff" />
+        <text x="20" y="129" fill="#6b21a8" fontSize="9" fontWeight="bold">T4: 569.00 sq.ft (31%)</text>
 
-      {/* Hero Search Section */}
-      <section className="help-hero-banner">
-        <span className="help-hero-badge">
-          <Sparkles size={14} /> {lang === "hi" ? "ऑफिशियल गाइड एवं ट्यूटोरियल" : "Official Guide & Knowledge Base"}
-        </span>
-        <h2 className="help-hero-title">
-          {lang === "hi" ? "आप क्या सीखना चाहते हैं?" : "What would you like to learn?"}
-        </h2>
-        <p className="help-hero-subtitle">
-          {lang === "hi"
-            ? "PlotScale के सभी 5 टूल्स के हर एक बटन, कंट्रोल, जमीनी आवश्यकता और स्टेप-बाय-स्टेप उपयोग की विस्तृत जानकारी।"
-            : "Exhaustive documentation for every button, control, surveyor necessity, and field workflow across all 5 modules."}
-        </p>
+        <g transform="translate(170, 45)">
+          <rect x="0" y="0" width="140" height="60" rx="10" fill="#16a34a" />
+          <text x="70" y="26" fill="#ffffff" fontSize="12" fontWeight="800" textAnchor="middle">1,864.47 sq.ft</text>
+          <text x="70" y="45" fill="#f0fdf4" fontSize="10" textAnchor="middle">1.34 Bigha / 173.2 m²</text>
+        </g>
+      </g>
+    )}
 
-        <div className="help-search-container">
-          <Search size={18} className="help-search-icon" />
-          <input
-            type="text"
-            className="help-search-input"
-            placeholder={
-              lang === "hi"
-                ? "खोजें: विकर्ण कैसे डालें, CAD फाइल कैसे खोलें, बीघा फॉर्मूला, Undo..."
-                : "Search: how to add diagonals, open DWG files, bigha calculation, Undo..."
-            }
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-      </section>
-
-      {/* Module Selector Tabs */}
-      <nav className="help-module-tabs" aria-label="Help Modules">
-        {MODULE_GUIDES.map((mod) => {
-          const Icon = mod.icon;
-          const isActive = mod.id === activeModule;
-          return (
-            <button
-              key={mod.id}
-              type="button"
-              className={`help-tab-btn ${isActive ? "is-active" : ""}`}
-              onClick={() => {
-                setActiveModule(mod.id);
-                setSearchQuery("");
-              }}
-            >
-              <Icon size={16} />
-              <span>{lang === "hi" ? mod.titleHi : mod.titleEn}</span>
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Main Content Area */}
-      <main className="help-main-content">
-        {/* Module Header Summary Banner */}
-        <div className="help-guide-header">
-          <div className="help-guide-title-box">
-            <h2>
-              <currentGuide.icon size={24} color="#2563eb" />
-              <span>{lang === "hi" ? currentGuide.titleHi : currentGuide.titleEn}</span>
-            </h2>
-            <p>{lang === "hi" ? currentGuide.subtitleHi : currentGuide.subtitleEn}</p>
-          </div>
-          <Link to={currentGuide.route} className="help-btn-try-tool">
-            <span>{lang === "hi" ? "यह टूल खोलें और लाइव टेस्ट करें" : "Open Tool & Try Live"}</span>
-            <ExternalLink size={16} />
-          </Link>
-        </div>
-
-        {/* 1. Complete Controls & Buttons Directory Table */}
-        <section className="help-controls-directory">
-          <h3 className="help-directory-title">
-            <CheckCircle2 size={18} color="#16a34a" />
-            <span>{lang === "hi" ? "कंट्रोल व बटन डायरेक्टरी (सभी टूल्स की विस्तृत जानकारी)" : "Controls & Buttons Directory (Every Tool Explained)"}</span>
-          </h3>
-          <p className="help-directory-subtitle">
-            {lang === "hi"
-              ? "इस मॉड्यूल के हर बटन का स्थान, उसकी कानूनी/सर्वेयर आवश्यकता और काम करने का तरीका:"
-              : "Detailed explanation of every button location, legal/cadastral necessity, and how it functions:"}
-          </p>
-
-          <div className="help-controls-table-wrapper">
-            <table className="help-controls-table">
-              <thead>
-                <tr>
-                  <th>{lang === "hi" ? "बटन / टूल" : "Button / Tool"}</th>
-                  <th>{lang === "hi" ? "कहाँ स्थित है" : "Screen Location"}</th>
-                  <th>{lang === "hi" ? "यह क्यों है? (ज़रूरत व महत्त्व)" : "Why It Exists (Surveyor Need)"}</th>
-                  <th>{lang === "hi" ? "यह कैसे काम करता है? (उपयोग विधि)" : "How It Works (Action & Effect)"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredControls.map((ctrl, idx) => (
-                  <tr key={idx}>
-                    <td>
-                      <div className="help-ctrl-name">
-                        <span className="help-ctrl-badge">{lang === "hi" ? ctrl.nameHi : ctrl.nameEn}</span>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="help-ctrl-location">{lang === "hi" ? ctrl.locationHi : ctrl.locationEn}</span>
-                    </td>
-                    <td>
-                      <span className="help-ctrl-why">{lang === "hi" ? ctrl.whyNeededHi : ctrl.whyNeededEn}</span>
-                    </td>
-                    <td>
-                      <span className="help-ctrl-how">{lang === "hi" ? ctrl.howToUseHi : ctrl.howToUseEn}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* 2. Step-by-Step Practical Field Workflows */}
-        <section>
-          <h3 className="help-steps-title">
-            <Sparkles size={20} color="#2563eb" />
-            <span>{lang === "hi" ? "जमीनी पैमाइश के चरण (Step-by-Step Field Guide)" : "Step-by-Step Practical Field Guide"}</span>
-          </h3>
-
-          <div className="help-steps-grid">
-            {filteredSteps.map((step) => (
-              <article key={step.stepNum} className="help-step-card">
-                <div className="help-step-info">
-                  <span className="help-step-pill">
-                    {lang === "hi" ? `चरण ${step.stepNum}` : `Step ${step.stepNum}`}
-                  </span>
-                  <h3>{lang === "hi" ? step.titleHi : step.titleEn}</h3>
-                  <p>{lang === "hi" ? step.descHi : step.descEn}</p>
-                  <div className="help-step-tip">
-                    <Lightbulb size={16} />
-                    <div>
-                      <strong>{lang === "hi" ? "सर्वेयर गाइड: " : "Surveyor Tip: "}</strong>
-                      {lang === "hi" ? step.tipHi : step.tipEn}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Visual Blueprint Diagram in Light Theme */}
-                <div className="help-step-visual">
-                  <svg viewBox="0 0 400 200">
-                    <defs>
-                      <pattern id="lightGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" strokeWidth="1" />
-                      </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#lightGrid)" rx="10" />
-
-                    {/* Step Specific Visuals */}
-                    {step.visualType === "sketch-nodes" && (
-                      <g>
-                        <line x1="80" y1="50" x2="220" y2="40" stroke="#2563eb" strokeWidth="2.5" />
-                        <line x1="220" y1="40" x2="230" y2="120" stroke="#2563eb" strokeWidth="2.5" />
-                        <line x1="230" y1="120" x2="320" y2="130" stroke="#2563eb" strokeWidth="2.5" />
-                        <line x1="320" y1="130" x2="300" y2="180" stroke="#2563eb" strokeWidth="2.5" />
-                        <line x1="300" y1="180" x2="90" y2="175" stroke="#2563eb" strokeWidth="2.5" />
-                        <line x1="90" y1="175" x2="80" y2="50" stroke="#2563eb" strokeWidth="2.5" />
-                        <polygon points="80,50 220,40 230,120 320,130 300,180 90,175" fill="rgba(37, 99, 235, 0.12)" />
-                        <circle cx="80" cy="50" r="14" fill="none" stroke="#16a34a" strokeWidth="2" opacity="0.8" />
-                        <circle cx="80" cy="50" r="6" fill="#16a34a" />
-                        <text x="80" y="32" fill="#15803d" fontSize="10" fontWeight="bold" textAnchor="middle">P1 (Close Ring)</text>
-                        <circle cx="220" cy="40" r="5" fill="#2563eb" />
-                        <circle cx="230" cy="120" r="5" fill="#2563eb" />
-                        <circle cx="320" cy="130" r="5" fill="#2563eb" />
-                        <circle cx="300" cy="180" r="5" fill="#2563eb" />
-                        <circle cx="90" cy="175" r="5" fill="#2563eb" />
-                      </g>
-                    )}
-
-                    {step.visualType === "sketch-scale" && (
-                      <g>
-                        <polygon points="80,50 220,40 230,120 320,130 300,180 90,175" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" strokeWidth="2" />
-                        <g transform="translate(150, 35)">
-                          <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#ffffff" stroke="#16a34a" strokeWidth="2" />
-                          <text x="0" y="4" fill="#15803d" fontSize="9" fontWeight="bold" textAnchor="middle">24 ft 🔒 (Base)</text>
-                        </g>
-                        <g transform="translate(245, 80)">
-                          <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.5" />
-                          <text x="0" y="4" fill="#b45309" fontSize="9" fontWeight="bold" textAnchor="middle">~ 35 ft (Est.)</text>
-                        </g>
-                        <g transform="translate(195, 185)">
-                          <rect x="-35" y="-10" width="70" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.5" />
-                          <text x="0" y="4" fill="#b45309" fontSize="9" fontWeight="bold" textAnchor="middle">~ 43 ft (Est.)</text>
-                        </g>
-                      </g>
-                    )}
-
-                    {step.visualType === "sketch-rotary" && (
-                      <g>
-                        <polygon points="80,50 220,40 230,120 320,130 300,180 90,175" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" strokeWidth="2" />
-                        <line x1="230" y1="120" x2="265" y2="90" stroke="#16a34a" strokeWidth="2" strokeDasharray="3 3" />
-                        <circle cx="265" cy="90" r="14" fill="#16a34a" stroke="#ffffff" strokeWidth="2" />
-                        <text x="265" y="70" fill="#15803d" fontSize="9" fontWeight="bold" textAnchor="middle">Drag Handle</text>
-                        <rect x="70" y="55" width="40" height="16" rx="4" fill="#fef3c7" stroke="#d97706" />
-                        <text x="90" y="67" fill="#92400e" fontSize="9" fontWeight="bold" textAnchor="middle">256.4°</text>
-                      </g>
-                    )}
-
-                    {step.visualType === "sketch-diagonals" && (
-                      <g>
-                        <polygon points="80,50 220,40 230,120" fill="rgba(37, 99, 235, 0.2)" stroke="#3b82f6" strokeWidth="1.5" />
-                        <polygon points="80,50 230,120 90,175" fill="rgba(22, 163, 74, 0.2)" stroke="#16a34a" strokeWidth="1.5" />
-                        <polygon points="230,120 320,130 300,180" fill="rgba(234, 179, 8, 0.2)" stroke="#eab308" strokeWidth="1.5" />
-                        <polygon points="230,120 300,180 90,175" fill="rgba(168, 85, 247, 0.2)" stroke="#a855f7" strokeWidth="1.5" />
-                        <line x1="230" y1="120" x2="80" y2="50" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
-                        <line x1="230" y1="120" x2="90" y2="175" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
-                        <line x1="230" y1="120" x2="300" y2="180" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 2" />
-                        <circle cx="230" cy="120" r="7" fill="#f59e0b" stroke="#ffffff" strokeWidth="2" />
-                        <text x="245" y="125" fill="#d97706" fontSize="9" fontWeight="bold">Pivot V3</text>
-                      </g>
-                    )}
-
-                    {step.visualType === "sketch-triangles" && (
-                      <g transform="translate(40, 20)">
-                        <rect x="0" y="0" width="150" height="150" rx="10" fill="#ffffff" stroke="#e2e8f0" />
-                        <rect x="10" y="10" width="130" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
-                        <text x="20" y="27" fill="#1e40af" fontSize="9" fontWeight="bold">T1: 418.00 sq.ft (22%)</text>
-                        <rect x="10" y="44" width="130" height="28" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
-                        <text x="20" y="61" fill="#166534" fontSize="9" fontWeight="bold">T2: 656.00 sq.ft (35%)</text>
-                        <rect x="10" y="78" width="130" height="28" rx="6" fill="#fefce8" stroke="#fef08a" />
-                        <text x="20" y="95" fill="#854d0e" fontSize="9" fontWeight="bold">T3: 221.00 sq.ft (12%)</text>
-                        <rect x="10" y="112" width="130" height="28" rx="6" fill="#faf5ff" stroke="#e9d5ff" />
-                        <text x="20" y="129" fill="#6b21a8" fontSize="9" fontWeight="bold">T4: 569.00 sq.ft (31%)</text>
-
-                        <g transform="translate(170, 45)">
-                          <rect x="0" y="0" width="140" height="60" rx="10" fill="#16a34a" />
-                          <text x="70" y="26" fill="#ffffff" fontSize="12" fontWeight="800" textAnchor="middle">1,864.47 sq.ft</text>
-                          <text x="70" y="45" fill="#f0fdf4" fontSize="10" textAnchor="middle">1.34 Bigha / 173.2 m²</text>
-                        </g>
-                      </g>
-                    )}
-
-                    {step.visualType === "sketch-export" && (
-                      <g transform="translate(100, 15)">
-                        <rect x="0" y="0" width="200" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.08))" />
-                        <rect x="15" y="12" width="170" height="20" rx="4" fill="#1e3a8a" />
-                        <text x="100" y="26" fill="#ffffff" fontSize="8" fontWeight="bold" textAnchor="middle">Official Land Survey Report</text>
-                        <polygon points="40,50 160,45 170,95 50,100" fill="rgba(37, 99, 235, 0.1)" stroke="#2563eb" strokeWidth="1" />
-                        <rect x="15" y="110" width="170" height="45" rx="4" fill="#f8fafc" stroke="#e2e8f0" />
-                        <text x="25" y="125" fill="#0f172a" fontSize="7" fontWeight="bold">Plot: Khasra No. 104/2</text>
-                        <text x="25" y="138" fill="#15803d" fontSize="8" fontWeight="bold">Area: 1,864.47 sq.ft (1.34 Bigha)</text>
-                        <circle cx="160" cy="132" r="14" fill="#dcfce7" stroke="#16a34a" />
-                        <text x="160" y="135" fill="#15803d" fontSize="6" fontWeight="bold" textAnchor="middle">VERIFIED</text>
-                      </g>
-                    )}
-
-                    {!["sketch-nodes", "sketch-scale", "sketch-rotary", "sketch-diagonals", "sketch-triangles", "sketch-export"].includes(step.visualType) && (
-                      <g transform="translate(80, 40)">
-                        <rect x="0" y="0" width="240" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
-                        <text x="120" y="55" fill="#1e3a8a" fontSize="13" fontWeight="bold" textAnchor="middle">PlotScale Precision Engine</text>
-                        <text x="120" y="80" fill="#64748b" fontSize="10" textAnchor="middle">1:1 Cadastral Scale & Zero Error</text>
-                      </g>
-                    )}
-                  </svg>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      {/* FAQ Accordion Section */}
-      <section className="help-faq-section">
-        <div className="help-faq-header">
-          <h2>{lang === "hi" ? "अक्सर पूछे जाने वाले सवाल (FAQs)" : "Frequently Asked Questions"}</h2>
-          <p>{lang === "hi" ? "सर्वेक्षण, कानूनी पैमाइश और प्लॉट नापने से जुड़े मुख्य सवाल" : "Key questions regarding cadastral survey accuracy and legal measurements"}</p>
-        </div>
-
-        <div className="help-faq-list">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={idx} className={`help-faq-item ${isOpen ? "is-open" : ""}`}>
-                <button
-                  type="button"
-                  className="help-faq-question"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                >
-                  <span>{lang === "hi" ? faq.qHi : faq.qEn}</span>
-                  {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                </button>
-                {isOpen && (
-                  <div className="help-faq-answer">
-                    <p>{lang === "hi" ? faq.aHi : faq.aEn}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-    </div>
-  );
+    {step.visualType === "sketch-export" && (
+      <g transform="translate(100, 15)">
+        <rect x="0" y="0" width="200" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.08))" />
+        <rect x="15" y="12" width="170" height="20" rx="4" fill="#1e3a8a" />
+        <text x="100" y="26" fill="#ffffff" fontSize="8" fontWeight="bold" textAnchor="middle">Official Land Survey Report</text>
+        <polygon points="40,50 160,45 170,95 50,100" fill="rgba(37, 99, 235, 0.1)" stroke="#2563eb" strokeWidth="1" />
+        <rect x="15" y="110" width="170" height="45" rx="4" fill="#f8fafc" stroke="#e2e8f0" />
+        <text x="25" y="125" fill="#0f172a" fontSize="7" fontWeight="bold">Plot: Khasra No. 104/2</text>
+        <text x="25" y="138" fill="#15803d" fontSize="8" fontWeight="bold">Area: 1,864.47 sq.ft (1.34 Bigha)</text>
+        <circle cx="160" cy="132" r="14" fill="#dcfce7" stroke="#16a34a" />
+        <text x="160" y="135" fill="#15803d" fontSize="6" fontWeight="bold" textAnchor="middle">VERIFIED</text>
+      </g>
+    )}
+  </svg>;
 }
+
+const names: Record<ModuleKey,string> = {
+  sketch: "Sketch Pad", map: "Map Measurement", cad: "CAD Measurement",
+  image: "Image Trace", calculator: "Area Calculator", converter: "Unit Converter", camera: "GPS Survey Camera",
+};
+
+function topic(titleHi: string, titleEn: string, descHi: string, descEn: string): StepItem {
+  return { titleHi, titleEn, descHi, descEn, stepNum: 1, visualType: "", tipHi: "", tipEn: "" };
+}
+
+const unitHelp = topic("नाप की यूनिट कैसे बदलें?", "Change measurement units",
+  "मैप के नीचे लंबाई के लिए ft या क्षेत्रफल के लिए ft² दबाएँ। यूनिट खोजें और नाम व चिह्न देखकर चुनें।",
+  "Tap ft for length or ft² for area below the map. Search for a unit and select its name and symbol.");
+const drawHelp = topic("प्लॉट कैसे बनाएं?", "Draw a plot",
+  "ग्रिड पर हर कोने को छुएँ। प्लॉट बंद करने के लिए पहले कोने की हरी रिंग पर टैप करें। गलत कोना हटाने के लिए Undo दबाएँ।",
+  "Tap each corner on the grid. Tap the green ring at the first corner to close the plot. Undo removes the last point.");
+const guides = [
+  ...MODULE_GUIDES.map(({ id, icon, controls, steps, route }) => ({
+    id, icon, controls, route, steps: id === "map" ? [unitHelp, ...steps] : steps,
+  })),
+  { id: "converter", icon: ArrowLeftRight, route: "/converter", controls: [], steps: [
+    topic("यूनिट कैसे बदलें?", "Convert units", "Length या Area चुनें। From में मान और यूनिट भरें। To में दूसरी यूनिट चुनें। Copy Result से उत्तर कॉपी करें।", "Choose Length or Area. Enter the value and source unit under From, then choose the target unit under To. Use Copy Result to copy the answer."),
+    topic("अपनी यूनिट बनाएं", "Add a custom unit", "डैशबोर्ड में Unit Setup खोलें। Add Custom Unit में नाम, चिह्न और मान भरें।", "Open Unit Setup on the dashboard. Select Add Custom Unit and enter a name, symbol and equivalent value."),
+  ] },
+  { id: "camera", icon: Camera, route: "/survey-camera", controls: [], steps: [
+    topic("फोटो कैसे लें?", "Take a survey photo", "कैमरा और लोकेशन की अनुमति दें। एक फोटो के लिए Single mode चुनें। पुरानी फोटो Gallery में मिलेंगी।", "Allow camera and location access. Choose Single mode for one photo. Open Gallery to find photos stored on this device."),
+  ] },
+].sort((a,b) => Object.keys(names).indexOf(a.id) - Object.keys(names).indexOf(b.id));
+
+type HelpProps = { onBack?: () => void; onVideo?: () => void };
+
+export function HelpTutorialPage({ onBack, onVideo }: HelpProps = {}) {
+  const [en, setEnglish] = useState(false);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const matches = (...fields: string[]) => fields.some(field => field.toLowerCase().includes(q));
+  const text = (hi: string, english: string) => en ? english : hi;
+  const results = guides.map(guide => {
+    const name = names[guide.id as ModuleKey];
+    const full = matches(name, MODULE_GUIDES.find(m => m.id === guide.id)?.titleHi ?? "");
+    return { ...guide, name,
+      controls: guide.controls.filter(c => full || matches(c.nameHi,c.nameEn,c.locationHi,c.locationEn,c.howToUseHi,c.howToUseEn,c.whyNeededHi,c.whyNeededEn)),
+      steps: guide.steps.filter(s => full || matches(s.titleHi,s.titleEn,s.descHi,s.descEn,s.tipHi,s.tipEn)),
+    };
+  }).filter(g => g.steps.length || g.controls.length);
+  const questions = [
+    ...[unitHelp, drawHelp].map(s => ({ qHi: s.titleHi, qEn: s.titleEn, aHi: s.descHi, aEn: s.descEn })),
+    ...FAQS,
+  ].filter(f => matches(f.qHi,f.qEn,f.aHi,f.aEn));
+
+  return <div className="guide-page" lang={en ? "en" : "hi"}>
+    <AppHeader onBack={onBack} backLabel={onBack ? "Close help" : "Back to dashboard"}
+      action={<button type="button" onClick={() => setEnglish(!en)}>{text("English","हिंदी")}</button>} />
+    <div className="guide-content">
+      <h1>{text("सहायता केंद्र","Help & guides")}</h1>
+      <label className="guide-search"><Search size={20} />
+        <input type="search" aria-label="Search guides" value={query} onChange={e => setQuery(e.target.value)}
+          placeholder={text("सभी गाइड में खोजें","Search all guides")} />
+      </label>
+      {onVideo && <button className="guide-video" onClick={onVideo}><CirclePlay size={21}/> Sketch Pad · Video Guide</button>}
+      {results.length > 0 && <>
+        <h2>{q ? text("खोज के नतीजे","Search results") : text("टूल चुनें","Choose a tool")}</h2>
+        <div className="guide-list">
+          {results.map(({id, icon: Icon, name, steps, controls, route}) =>
+            <details key={id + q} open={!!q}>
+              <summary><Icon size={21}/>{name}<ChevronDown size={17}/></summary>
+              {steps.map(step => <details key={step.titleEn}>
+                <summary>{text(step.titleHi,step.titleEn)}<ChevronDown size={16}/></summary>
+                <p>{text(step.descHi,step.descEn)}</p>
+                {step.visualType.startsWith("sketch-") && <Diagram step={step}/>}
+                {step.tipHi && <p className="guide-tip">{text(step.tipHi,step.tipEn)}</p>}
+              </details>)}
+              {controls.length > 0 && <h3>{text("बटन और कंट्रोल","Controls")}</h3>}
+              {controls.map(c => <details key={c.nameEn}>
+                <summary>{text(c.nameHi,c.nameEn)}<ChevronDown size={16}/></summary>
+                <p><strong>{text(c.locationHi,c.locationEn)}</strong></p>
+                <p>{text(c.whyNeededHi,c.whyNeededEn)}</p><p>{text(c.howToUseHi,c.howToUseEn)}</p>
+              </details>)}
+              {!onBack && <Link to={route}>{text("टूल खोलें","Open tool")} →</Link>}
+            </details>)}
+        </div>
+      </>}
+      {questions.length > 0 && <>
+        <h2>{text("आम सवाल","Quick answers")}</h2>
+        <div className="guide-list">{questions.map(f => <details key={f.qEn}>
+          <summary><CircleHelp size={18}/>{text(f.qHi,f.qEn)}<ChevronDown size={16}/></summary>
+          <p>{text(f.aHi,f.aEn)}</p>
+        </details>)}</div>
+      </>}
+      {!questions.length && !results.length && <p role="status">{text("कोई नतीजा नहीं मिला। टूल का नाम खोजें।","No results. Try a tool name.")}</p>}
+    </div>
+  </div>;
+}
+
 export default HelpTutorialPage;

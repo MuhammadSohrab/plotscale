@@ -121,7 +121,7 @@ export function UnitConverterPage() {
       <div className="unit-content converter-content">
         <div className="converter-title">
           <span>Unit Converter</span>
-          <small>Central UnitEngine · exact offline normalization</small>
+          <small>Convert length or area offline</small>
         </div>
 
         <div className="dimension-tabs">
@@ -143,8 +143,8 @@ export function UnitConverterPage() {
         <label className="converter-box">
           <span>FROM</span>
           <div>
-            <input type="number" step="any" value={value} onChange={(event) => setValue(event.target.value)} />
-            <select value={fromUnitId} onChange={(event) => setFromUnitId(event.target.value)}>
+            <input aria-label="Value to convert" type="number" step="any" value={value} onChange={(event) => setValue(event.target.value)} />
+            <select aria-label="From unit" value={fromUnitId} onChange={(event) => setFromUnitId(event.target.value)}>
               {availableUnits.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
           </div>
@@ -154,7 +154,7 @@ export function UnitConverterPage() {
           <span>TO</span>
           <div>
             <output>{display(result.converted)}</output>
-            <select value={toUnitId} onChange={(event) => setToUnitId(event.target.value)}>
+            <select aria-label="To unit" value={toUnitId} onChange={(event) => setToUnitId(event.target.value)}>
               {availableUnits.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
           </div>
@@ -162,7 +162,7 @@ export function UnitConverterPage() {
 
         {result.error ? <p className="unit-error">{result.error}</p> : (
           <section className="converter-breakdown">
-            <small>CANONICAL BASE</small>
+            <small>METRIC EQUIVALENT</small>
             <strong>{display(result.base)} {dimension === "length" ? "m" : "sqm"}</strong>
             {result.composite && <p>{result.composite}</p>}
           </section>

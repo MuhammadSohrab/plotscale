@@ -23,19 +23,16 @@ export function GuestPage() {
         <span className="eyebrow">Offline access</span>
         <h1>You are in Guest Mode</h1>
         <p>
-          Heavy plot data is saved locally on this device. Create an account to
-          back up settings and custom unit profiles to the cloud.
+          Start offline or create an account to back up settings and custom units.
         </p>
         <div className="guest-facts">
-          <span><Database size={18} /><strong>Plots stay local</strong><small>IndexedDB stores device data</small></span>
+          <span><Database size={18} /><strong>Plots stay local</strong><small>Saved on this device</small></span>
           <span><ShieldCheck size={18} /><strong>No account required</strong><small>Start privately and offline</small></span>
         </div>
-        <Link className="primary-button" to="/signup">
-          Create free account <ArrowRight size={18} />
-        </Link>
-        <button className="secondary-button" type="button" onClick={continueOffline}>
-          Continue offline
+        <button className="primary-button" type="button" onClick={continueOffline}>
+          Continue offline <ArrowRight size={18} />
         </button>
+        <Link className="secondary-button" to="/signup">Create free account</Link>
       </section>
       <Link className="back-link" to="/">Back to welcome</Link>
     </ScreenShell>
