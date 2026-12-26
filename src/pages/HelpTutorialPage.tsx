@@ -551,10 +551,10 @@ const MODULE_GUIDES: ModuleGuide[] = [
       },
       {
         stepNum: 3,
-        titleHi: "3. राज्य-वार बीघा मानक (State-Wise Bigha Standards)",
-        titleEn: "3. State-Wise Bigha Conversion Standards",
-        descHi: "उत्तर प्रदेश (27,000 sq.ft पक्का / 9,000 sq.ft कच्चा), राजस्थान (27,225 sq.ft), बिहार (27,220 sq.ft), मध्य प्रदेश (12,000 / 27,225 sq.ft) आदि में बीघा अलग होता है।",
-        descEn: "Bigha varies across regions: UP (27,000 sq.ft Pakka / 9,000 sq.ft Kacha), Rajasthan (27,225 sq.ft), Bihar (27,220 sq.ft), MP (12,000 to 27,225 sq.ft).",
+        titleHi: "3. अपने भूलेख के अनुसार बीघा चुनें",
+        titleEn: "3. Match the Bigha to your survey record",
+        descHi: "राजस्थान में शाहजहानी जरीब का बीघा 27,225 वर्ग फुट और गंतरी जरीब का बीघा 17,424 वर्ग फुट है। केवल राज्य से इकाई तय नहीं होती।",
+        descEn: "In Rajasthan, a Shahjahani Bigha is 27,225 ft² and a Gantari Bigha is 17,424 ft². Check the survey system on your record.",
         tipHi: "PlotScale में आप अपनी स्थानीय तहसील के अनुसार कस्टम बीघा भी सेट कर सकते हैं।",
         tipEn: "You can customize your exact local tehsil Bigha definition in Unit Settings.",
         visualType: "calc-bigha",
@@ -679,7 +679,7 @@ function Diagram({ step }: { step: StepItem }) {
         <g transform="translate(170, 45)">
           <rect x="0" y="0" width="140" height="60" rx="10" fill="#16a34a" />
           <text x="70" y="26" fill="#ffffff" fontSize="12" fontWeight="800" textAnchor="middle">1,864.47 sq.ft</text>
-          <text x="70" y="45" fill="#f0fdf4" fontSize="10" textAnchor="middle">1.34 Bigha / 173.2 m²</text>
+          <text x="70" y="45" fill="#f0fdf4" fontSize="10" textAnchor="middle">1,864.47 ft² / 173.22 m²</text>
         </g>
       </g>
     )}
@@ -692,7 +692,7 @@ function Diagram({ step }: { step: StepItem }) {
         <polygon points="40,50 160,45 170,95 50,100" fill="rgba(37, 99, 235, 0.1)" stroke="#2563eb" strokeWidth="1" />
         <rect x="15" y="110" width="170" height="45" rx="4" fill="#f8fafc" stroke="#e2e8f0" />
         <text x="25" y="125" fill="#0f172a" fontSize="7" fontWeight="bold">Plot: Khasra No. 104/2</text>
-        <text x="25" y="138" fill="#15803d" fontSize="8" fontWeight="bold">Area: 1,864.47 sq.ft (1.34 Bigha)</text>
+        <text x="25" y="138" fill="#15803d" fontSize="8" fontWeight="bold">Area: 1,864.47 sq.ft</text>
         <circle cx="160" cy="132" r="14" fill="#dcfce7" stroke="#16a34a" />
         <text x="160" y="135" fill="#15803d" fontSize="6" fontWeight="bold" textAnchor="middle">VERIFIED</text>
       </g>

@@ -1476,7 +1476,7 @@ function AreaCalculationWorkspace({ requestedMode, editId }) {
               <label>
                 <span>Show as</span>
                 <select value={areaUnit.id} onChange={(event) => setAreaUnitId(event.target.value)}>
-                  {areaUnits.map((unit) => <option value={unit.id} key={unit.id}>{unit.symbol}</option>)}
+                  {areaUnits.map((unit) => <option value={unit.id} key={unit.id}>{unit.sourceId ? unit.name : unit.symbol}</option>)}
                 </select>
               </label>
             </header>

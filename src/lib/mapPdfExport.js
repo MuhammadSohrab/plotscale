@@ -403,7 +403,7 @@ function drawPlotDiagram(pdf, bx, by, bw, bh, points, sideLabels, diagGroups, le
 function drawInfoTable(pdf, x, y, w, h, plotInfo, areaSqm, perimM) {
   const labelW = w * 0.30;
   const areaSqft = areaSqm / SQM_PER_SQFT;
-  const perimFt = perimM * 3.28084;
+  const perimFt = perimM / 0.3048;
   const centroid = plotInfo.centroid;
 
   const rows = [
@@ -413,7 +413,7 @@ function drawInfoTable(pdf, x, y, w, h, plotInfo, areaSqm, perimM) {
     { label: 'Plot Area',     value: `${formatValue(areaSqm, 2)}m² [${formatValue(areaSqft, 2)}ft²]`, bold: true },
     { label: 'Perimeter',     value: `${formatValue(perimM, 2)}m [${formatValue(perimFt, 2)}ft]`, bold: true },
     { label: 'Geo-Location',  value: centroid ? `${centroid.lat.toFixed(5)},${centroid.lng.toFixed(5)}` : '—', italic: true },
-    { label: 'Elevation',     value: plotInfo.elevation ? `${Number(plotInfo.elevation).toFixed(2)} m [${(plotInfo.elevation * 3.28084).toFixed(2)} ft] average` : '—', italic: true },
+    { label: 'Elevation',     value: plotInfo.elevation ? `${Number(plotInfo.elevation).toFixed(2)} m [${(plotInfo.elevation / 0.3048).toFixed(2)} ft] average` : '—', italic: true },
     { label: 'Create Date',   value: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' }).replace(/\//g, '/') },
   ];
 
@@ -523,10 +523,10 @@ function drawAreaConversions(pdf, x, y, w, areaSqm, regionalConversions) {
 
   const stdUnits = [
     { label: 'Hectare',      symbol: 'ha',  val: areaSqm / 10000 },
-    { label: 'Acre',         symbol: 'ac',  val: areaSqm / 4046.856 },
+    { label: 'Acre',         symbol: 'ac',  val: areaSqm / 4046.8564224 },
     { label: 'Are',          symbol: 'a',   val: areaSqm / 100 },
     { label: 'Square Meter', symbol: 'm²',  val: areaSqm },
-    { label: 'Square Yard',  symbol: 'yd²', val: areaSqm / 0.836127 },
+    { label: 'Square Yard',  symbol: 'yd²', val: areaSqm / 0.83612736 },
     { label: 'Square Foot',  symbol: 'ft²', val: areaSqm / SQM_PER_SQFT },
     { label: 'Hectare',      symbol: 'ha',  val: areaSqm / 10000 },
   ];

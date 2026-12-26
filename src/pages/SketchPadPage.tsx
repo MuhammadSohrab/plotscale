@@ -1,3 +1,4 @@
+import { SUMMARY_CONVERSIONS as CONVERSIONS } from "../lib/unitConversion";
 import { AppHeader } from "../components/AppHeader";
 import "./sketchPad.css";
 
@@ -67,16 +68,6 @@ import {
 
 const DEFAULT_SCALE = 20;
 
-const CONVERSIONS = {
-  sqft: 10.7639104,
-  sqm: 1,
-  acre: 0.000247105,
-  hectare: 0.0001,
-  gaj: 1.19599,
-  guntha: 0.0098842,
-  bigha_standard: 0.000395368,
-  katha_standard: 0.00790737,
-};
 
 interface HistorySnapshot {
   points: Point[];
@@ -460,8 +451,8 @@ export default function SketchPadPage() {
       hectare: (sqM * CONVERSIONS.hectare).toFixed(4),
       gaj: (sqM * CONVERSIONS.gaj).toFixed(2),
       guntha: (sqM * CONVERSIONS.guntha).toFixed(3),
-      bigha: (sqM * CONVERSIONS.bigha_standard).toFixed(3),
-      katha: (sqM * CONVERSIONS.katha_standard).toFixed(2),
+      bigha: (sqM * CONVERSIONS.bigha).toFixed(3),
+      katha: (sqM * CONVERSIONS.katha).toFixed(2),
     };
   }, [rawAreaInSqMeters]);
 
@@ -1689,10 +1680,10 @@ export default function SketchPadPage() {
               <div className="sketch-area-grid">
                 <span>Meters: <strong>{areaSummaries.sqm} m²</strong></span>
                 <span>Acres: <strong>{areaSummaries.acre}</strong></span>
-                <span>Gaj: <strong>{areaSummaries.gaj}</strong></span>
-                <span>Guntha: <strong>{areaSummaries.guntha}</strong></span>
-                <span>Bigha: <strong>{areaSummaries.bigha}</strong></span>
-                <span>Katha: <strong>{areaSummaries.katha}</strong></span>
+                <span>Square yd: <strong>{areaSummaries.gaj}</strong></span>
+                <span>Gunta (KA): <strong>{areaSummaries.guntha}</strong></span>
+                <span>Bigha (WB): <strong>{areaSummaries.bigha}</strong></span>
+                <span>Katha (WB): <strong>{areaSummaries.katha}</strong></span>
               </div>
             )}
           </div>

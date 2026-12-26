@@ -392,7 +392,7 @@ export function solveTriangulatedPolygon(
 
       // Accurate Heron's area in square units, converted to square meters
       const areaInUnits = calculateHeronArea(s1, s2, s3);
-      const areaSqM = areaInUnits / 10.7639104;
+      const areaSqM = areaInUnits * 0.09290304;
 
       triangles.push({
         id: `T${i}`,
@@ -667,8 +667,8 @@ export function exportToCsv(
   lines.push(`"Gaj / Square Yards (sq.yd)","${areaSummaries.gaj ?? "—"}"`);
   lines.push(`"Acre","${areaSummaries.acre ?? "—"}"`);
   lines.push(`"Hectare","${areaSummaries.hectare ?? "—"}"`);
-  lines.push(`"Bigha (Standard)","${areaSummaries.bigha_standard ?? "—"}"`);
-  lines.push(`"Guntha","${areaSummaries.guntha ?? "—"}"`);
+  lines.push(`"Bigha (West Bengal)","${areaSummaries.bigha ?? "—"}"`);
+  lines.push(`"Gunta (Karnataka)","${areaSummaries.guntha ?? "—"}"`);
   lines.push(``);
 
   lines.push(`"--- BOUNDARY SIDES ---"`);

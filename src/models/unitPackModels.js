@@ -84,6 +84,8 @@ export function createPackUnitVariant(input, pack) {
     packId: pack.id,
     packVersion: pack.version,
     trustTier: pack.tier,
+    basis: input.basis ?? null,
+    sourceId: input.sourceId ?? null,
     jurisdiction: input.jurisdiction ?? pack.regions,
     validity: input.validity ?? null,
     warnings: input.warnings ?? [],

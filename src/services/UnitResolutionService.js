@@ -6,6 +6,12 @@ const normalizeName = (value) => String(value ?? "")
   .toLocaleLowerCase()
   .replace(/\s+/g, " ");
 
+// Local aliases aid picker search but cannot identify a deed's survey system.
+export function resolutionKeys(unit) {
+  const keys = [unit.id, unit.name, unit.symbol];
+  return unit.packId === "regional_references" ? keys : [...keys, ...(unit.aliases ?? [])];
+}
+
 export class UnitResolutionService {
   constructor(registry = unitPackRegistry) {
     this.registry = registry;
@@ -28,7 +34,7 @@ export class UnitResolutionService {
     ];
     const candidates = units.filter((unit) => {
       if (dimension && unit.dimension !== dimension) return false;
-      const keys = [unit.id, unit.name, unit.symbol, ...(unit.aliases ?? [])].map(normalizeName);
+      const keys = resolutionKeys(unit).map(normalizeName);
       return keys.includes(normalized);
     });
     if (candidates.length === 1) return { status: "resolved", unit: candidates[0], candidates };

@@ -1,0 +1,353 @@
+{
+  "id": "regional_references",
+  "name": "Documented regional definitions",
+  "version": "1.1.0",
+  "tier": "verified",
+  "schemaVersion": "1.0",
+  "minimumAppVersion": "0.1.0",
+  "dimensions": [
+    "area",
+    "length"
+  ],
+  "regions": [
+    {
+      "countryCode": "IN",
+      "admin1Code": "AS"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "WB"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "KA"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "TN"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "KL"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "UT"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "RJ"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "PB"
+    },
+    {
+      "countryCode": "PK",
+      "admin1Code": "PB"
+    },
+    {
+      "countryCode": "PK",
+      "admin1Code": "IS"
+    },
+    {
+      "countryCode": "NP",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "BD",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "LK",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "AF",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "TH",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "CN",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "TW",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "KR",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "JP",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "VN",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "IL",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "PS",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "EG",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "GR",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "NO",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "TR",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "MU",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "PR",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "US",
+      "admin1Code": "TX"
+    },
+    {
+      "countryCode": "US",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "ZA",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "GLOBAL",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "MH"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "GJ"
+    },
+    {
+      "countryCode": "SV",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "SD",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "IQ",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "MO",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "MX",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "CO",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "PY",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "DL"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "HP"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "HR"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "JK"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "BR"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "JH"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "OD"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "TR"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "AP"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "UP"
+    },
+    {
+      "countryCode": "GB",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "CY",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "SE",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "FI",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "DK",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "DE",
+      "admin1Code": null
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": "CH"
+    },
+    {
+      "countryCode": "IN",
+      "admin1Code": null
+    }
+  ],
+  "sourceIds": [
+    "as",
+    "wb",
+    "ka",
+    "ground",
+    "cen",
+    "hp",
+    "tz",
+    "pu",
+    "pk2",
+    "pk",
+    "np",
+    "bd",
+    "lk",
+    "af2",
+    "th2",
+    "ng",
+    "cn",
+    "cn2",
+    "tw",
+    "kr",
+    "jp",
+    "jp2",
+    "vn",
+    "il",
+    "ps",
+    "eg4",
+    "gr",
+    "no",
+    "tr",
+    "ma",
+    "pr",
+    "tex",
+    "us2",
+    "za",
+    "si",
+    "mh",
+    "gj",
+    "up3",
+    "sv2",
+    "sv",
+    "sd",
+    "dun",
+    "mo4",
+    "mx",
+    "co",
+    "py",
+    "china",
+    "dli",
+    "hp1",
+    "hp3",
+    "hr",
+    "pun2",
+    "brai",
+    "jammu2",
+    "bh3",
+    "biharDec",
+    "jhDec",
+    "odisa",
+    "trDec",
+    "tr2",
+    "ap",
+    "ut3",
+    "r57",
+    "rj",
+    "rj4",
+    "pun7",
+    "hath7",
+    "rood2",
+    "cy2",
+    "txlab",
+    "no4",
+    "se3",
+    "fi2",
+    "dk",
+    "pruss",
+    "tr3",
+    "meerut",
+    "benar",
+    "weights",
+    "satara",
+    "nasik",
+    "dms",
+    "mil",
+    "hp66",
+    "hp84",
+    "oldpb",
+    "bh49",
+    "bom60",
+    "finlen",
+    "chplot",
+    "madras",
+    "nsktu"
+  ],
+  "ownerApproval": {
+    "status": "approved",
+    "basis": "Owner requested activation of source-confirmed conversions only. Explicitly selected variants, no automatic jurisdiction defaults."
+  },
+  "dependencies": [
+    "global_si_metric",
+    "global_international_imperial"
+  ],
+  "checksum": "f4c442cfbbfad4b514e3ae27c408daacc28fd85a859b1a1242114dc1d3caf063"
+}

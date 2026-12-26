@@ -108,7 +108,7 @@ export function DashboardPage() {
     },
     {
       icon: BookOpen,
-      title: "Help & Tutorials (गाइड)",
+      title: "Help & Tutorials",
       description: "Visual step-by-step guides, FAQs, CAD lessons & Heron formulas",
       tone: "green",
       badge: "Knowledge Hub",

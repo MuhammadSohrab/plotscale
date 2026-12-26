@@ -14,7 +14,7 @@ import { locationService } from "./LocationService";
 import { unitConversionService } from "./UnitConversionService";
 import { UNIT_ERROR_CODES, unitError } from "./UnitErrors";
 import { unitPackRegistry } from "./UnitPackRegistry";
-import { unitResolutionService } from "./UnitResolutionService";
+import { resolutionKeys, unitResolutionService } from "./UnitResolutionService";
 import { researchSuggestionCatalogRepository } from "./ResearchSuggestionCatalogRepository";
 import { canonicalJson } from "./PackUpdateService";
 
@@ -293,7 +293,7 @@ export class UnitEngine {
     const candidates = this.listAvailableUnits(context);
     const normalized = String(query ?? "").trim().toLowerCase();
     const matches = candidates.filter((unit) =>
-      [unit.id, unit.name, unit.symbol, ...(unit.aliases ?? [])]
+      resolutionKeys(unit)
         .some((value) => String(value).trim().toLowerCase() === normalized));
     if (!matches.length) {
       throw unitError(UNIT_ERROR_CODES.UNIT_NOT_FOUND, `Unknown unit: ${query}.`);

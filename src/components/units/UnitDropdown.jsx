@@ -6,7 +6,7 @@ import { getUnitCategory, UNIT_CATEGORY_ORDER } from '../../lib/unitConversion';
 export default function UnitDropdown({
   units = [], value, onChange,
   open, onOpenChange,
-  label, placeholder = 'Search unit...',
+  label, placeholder = 'Unit, state or district...',
   buttonClassName, renderButton,
   title = 'Select unit',
 }) {
@@ -40,15 +40,12 @@ export default function UnitDropdown({
 
   const filtered = useMemo(() => {
     if (!search) return units;
-    const q = search.toLowerCase();
-    return units.filter(u =>
-      u.unit_name?.toLowerCase().includes(q) ||
-      u.label?.toLowerCase().includes(q) ||
-      u.unit_symbol?.toLowerCase().includes(q) ||
-      u.country_code?.toLowerCase().includes(q) ||
-      u.admin1?.toLowerCase().includes(q) ||
-      u.aliases?.toLowerCase().includes(q)
-    );
+    const terms = search.trim().toLowerCase().split(/\s+/);
+    return units.filter(u => {
+      const index = [u.unit_name, u.label, u.unit_symbol, u.country_code,
+        u.admin1, u.aliases, u.basis].join(" ").toLowerCase();
+      return terms.every(term => index.includes(term));
+    });
   }, [units, search]);
 
   const grouped = useMemo(() => {
@@ -75,6 +72,8 @@ export default function UnitDropdown({
           {grouped[cat].map(u => {
             const key = u.unit_id || u.id;
             const isSelected = key === value;
+              const district = u.districts?.find(d => search.toLowerCase().includes(d.toLowerCase()));
+              const context = u.districtNotes?.[district];
             return (
               <button
                 key={key} type="button" aria-pressed={isSelected}
@@ -83,17 +82,19 @@ export default function UnitDropdown({
               >
                 <p className="text-sm font-semibold">{u.unit_name || u.label}</p>
                 <p className="text-xs text-slate-500">
-                  {u.unit_symbol}
+                  {u.unit_symbol}{u.basis && ` · 1 = ${u.basis}`}
                   {u.country_code && u.country_code !== 'GLOBAL' ? ` · ${u.country_code}` : ''}
                   {u.admin1 ? ` · ${u.admin1}` : ''}
                 </p>
+                {context && <p className="text-xs text-blue-800 mt-1">{district} · {context}</p>}
+                {u.warning && <p className="text-xs text-slate-600 mt-1">{u.warning}</p>}
               </button>
             );
           })}
         </div>
       ))}
       {filtered.length === 0 && (
-        <p className="px-4 py-6 text-center text-xs text-slate-500">No units found</p>
+        <p className="px-4 py-6 text-center text-sm text-slate-600">No match. Try a state or unit name and check the survey system on your land record.</p>
       )}
     </div>
   );

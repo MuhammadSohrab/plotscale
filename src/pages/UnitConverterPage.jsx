@@ -1,3 +1,6 @@
+import UnitDropdown from "../components/units/UnitDropdown";
+import { asPickerUnit } from "../lib/unitConversion";
+import { unitPackRegistry } from "../services/UnitPackRegistry";
 import { ArrowDownUp, Check, Copy } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { UnitScreen } from "../components/UnitScreen";
@@ -100,6 +103,7 @@ export function UnitConverterPage() {
     toUnitId,
     value,
   ]);
+  const choices = useMemo(() => availableUnits.map(asPickerUnit), [availableUnits]);
   const toUnit = availableUnits.find((item) => item.id === toUnitId);
 
   const swap = () => {
@@ -108,7 +112,7 @@ export function UnitConverterPage() {
   };
   const copy = async () => {
     try {
-      await navigator.clipboard?.writeText(`${display(result.converted)} ${toUnit?.symbol ?? ""}`);
+      await navigator.clipboard?.writeText(`${display(result.converted)} ${toUnit?.sourceId ? toUnit.name : toUnit?.symbol ?? ""}`);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -140,26 +144,35 @@ export function UnitConverterPage() {
           </label>
         )}
 
-        <label className="converter-box">
+        <section className="converter-box">
           <span>FROM</span>
           <div>
             <input aria-label="Value to convert" type="number" step="any" value={value} onChange={(event) => setValue(event.target.value)} />
-            <select aria-label="From unit" value={fromUnitId} onChange={(event) => setFromUnitId(event.target.value)}>
-              {availableUnits.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
+            <UnitDropdown title="From unit" units={choices} value={fromUnitId}
+              placeholder="Search units or regions" buttonClassName="converter-picker"
+              onChange={u => setFromUnitId(u.unit_id)}
+              renderButton={u => <span>{u?.unit_name || "Select unit"}</span>} />
           </div>
-        </label>
+        </section>
         <button className="converter-swap" type="button" onClick={swap} aria-label="Swap units"><ArrowDownUp size={19} /></button>
-        <label className="converter-box converter-box--result">
+        <section className="converter-box converter-box--result">
           <span>TO</span>
           <div>
             <output>{display(result.converted)}</output>
-            <select aria-label="To unit" value={toUnitId} onChange={(event) => setToUnitId(event.target.value)}>
-              {availableUnits.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
+            <UnitDropdown title="To unit" units={choices} value={toUnitId}
+              placeholder="Search units or regions" buttonClassName="converter-picker"
+              onChange={u => setToUnitId(u.unit_id)}
+              renderButton={u => <span>{u?.unit_name || "Select unit"}</span>} />
           </div>
-        </label>
+        </section>
 
+        {availableUnits.filter(u => u.sourceId && (u.id === fromUnitId || u.id === toUnitId)).map(u => {
+          const source = unitPackRegistry.getPack(u.packId).data.sources.find(item => item.id === u.sourceId);
+          return <p className="converter-source" key={u.id}>
+            {u.name} · 1 = {u.basis} {source && <a href={source.url} target="_blank" rel="noreferrer">Source ↗</a>}
+            {u.warnings?.[0] && <span className="block">{u.warnings[0]}</span>}
+          </p>;
+        })}
         {result.error ? <p className="unit-error">{result.error}</p> : (
           <section className="converter-breakdown">
             <small>METRIC EQUIVALENT</small>
@@ -170,7 +183,7 @@ export function UnitConverterPage() {
 
         {!capabilities.canUseLocalProfiles && (
           <p className="converter-hint">
-            Standard units are free. Saved local and custom units become available with a subscription.
+            Check the region and survey system on your land record. Saved local and custom units become available with a subscription.
           </p>
         )}
         <button className="unit-secondary" type="button" onClick={copy}>

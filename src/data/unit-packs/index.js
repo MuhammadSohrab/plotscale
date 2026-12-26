@@ -1,3 +1,5 @@
+import referenceManifest from "./verified_unit_packs/regional_references/manifest.json";
+import referenceData from "./verified_unit_packs/regional_references/data.json";
 import globalSiManifest from "./verified_unit_packs/global_si_metric/manifest.json";
 import globalSiData from "./verified_unit_packs/global_si_metric/data.json";
 import imperialManifest from "./verified_unit_packs/global_international_imperial/manifest.json";
@@ -46,6 +48,7 @@ export const VERIFIED_UNIT_PACKS = Object.freeze([
   pack(imperialManifest, imperialData),
   pack(surveyManifest, surveyData),
   pack(usLegacyManifest, usLegacyData),
+  pack(referenceManifest, referenceData),
 ]);
 
 export const SUGGESTED_UNIT_PACKS = Object.freeze([

@@ -2499,3 +2499,12 @@ dialog.unit-picker {
 @media (max-height:680px) {
   .guest-card .guest-icon { display: none; }
 }
+
+.converter-picker {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #cedbef;
+  background: #f8fafc; border-radius: 10px; color: #183864; text-align: left;
+  font-size: 14px; font-weight: 600; overflow-wrap: anywhere;
+}
+.converter-source { margin: 10px 0; color: #435878; font-size: 13px; }
+.converter-source a { color: #174bb3; text-decoration: underline; white-space: nowrap; }

@@ -1,0 +1,9527 @@
+{
+ "WD:Q1019742": [],
+ "WD:Q1027442": [],
+ "WD:Q104787308": [],
+ "WD:Q104830973": [],
+ "WD:Q10496097": [
+  [
+   "P2370",
+   "2672",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1050670": [],
+ "WD:Q105094471": [],
+ "WD:Q105094474": [],
+ "WD:Q105712541": [],
+ "WD:Q105712548": [],
+ "WD:Q105714252": [],
+ "WD:Q105947247": [],
+ "WD:Q10602864": [],
+ "WD:Q106215601": [],
+ "WD:Q106222065": [
+  [
+   "P2370",
+   "1.75955",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q106222284": [
+  [
+   "P2370",
+   "0.02918",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q106222287": [
+  [
+   "P2370",
+   "1681.3",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q10623201": [],
+ "WD:Q106358206": [],
+ "WD:Q106358207": [],
+ "WD:Q10651516": [],
+ "WD:Q10654613": [],
+ "WD:Q106556253": [],
+ "WD:Q10658105": [],
+ "WD:Q106588425": [],
+ "WD:Q10672661": [],
+ "WD:Q10676087": [],
+ "WD:Q10678059": [],
+ "WD:Q1068720": [],
+ "WD:Q1070827": [],
+ "WD:Q10718168": [
+  [
+   "P2370",
+   "5334",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "5010",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q10727532": [],
+ "WD:Q10728619": [],
+ "WD:Q10729104": [],
+ "WD:Q10817186": [],
+ "WD:Q10824778": [],
+ "WD:Q10824902": [],
+ "WD:Q108345527": [],
+ "WD:Q10854252": [],
+ "WD:Q10859588": [],
+ "WD:Q122701063": [],
+ "WD:Q1227271": [],
+ "WD:Q12311491": [],
+ "WD:Q1232103": [],
+ "WD:Q1232215": [],
+ "WD:Q12341431": [],
+ "WD:Q1238265": [],
+ "WD:Q1238613": [],
+ "WD:Q124247010": [],
+ "WD:Q124285538": [],
+ "WD:Q124477536": [],
+ "WD:Q124504714": [],
+ "WD:Q1254479": [],
+ "WD:Q125846878": [],
+ "WD:Q12594710": [],
+ "WD:Q125966047": [],
+ "WD:Q126486508": [],
+ "WD:Q126486593": [],
+ "WD:Q1265146": [
+  [
+   "P2370",
+   "2.376",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12714391": [],
+ "WD:Q12769650": [],
+ "WD:Q1278339": [],
+ "WD:Q12818394": [],
+ "WD:Q1292294": [],
+ "WD:Q130293832": [],
+ "WD:Q130295431": [],
+ "WD:Q130315328": [],
+ "WD:Q130315664": [],
+ "WD:Q130339147": [],
+ "WD:Q1303510": [],
+ "WD:Q130392653": [],
+ "WD:Q130403857": [],
+ "WD:Q130439877": [],
+ "WD:Q130452167": [],
+ "WD:Q130479167": [],
+ "WD:Q130479430": [],
+ "WD:Q130604104": [],
+ "WD:Q131343528": [],
+ "WD:Q131386619": [],
+ "WD:Q131538352": [],
+ "WD:Q1315805": [],
+ "WD:Q131631180": [],
+ "WD:Q131631216": [],
+ "WD:Q1317124": [],
+ "WD:Q1334340": [],
+ "WD:Q133460440": [],
+ "WD:Q133463661": [],
+ "WD:Q1340249": [],
+ "WD:Q1340342": [],
+ "WD:Q134468702": [],
+ "WD:Q135196998": [],
+ "WD:Q135196999": [],
+ "WD:Q135197000": [],
+ "WD:Q135197006": [],
+ "WD:Q1362336": [],
+ "WD:Q136471480": [],
+ "WD:Q136759282": [],
+ "WD:Q137126888": [],
+ "WD:Q1379626": [],
+ "WD:Q13882254": [],
+ "WD:Q1391822": [],
+ "WD:Q1392628": [],
+ "WD:Q1394423": [],
+ "WD:Q1394993": [],
+ "WD:Q1398539": [],
+ "WD:Q140201643": [],
+ "WD:Q1402757": [],
+ "WD:Q1419085": [],
+ "WD:Q1421129": [],
+ "WD:Q1421329": [],
+ "WD:Q1424516": [],
+ "WD:Q1425493": [],
+ "WD:Q1431779": [],
+ "WD:Q1437842": [],
+ "WD:Q1439444": [],
+ "WD:Q1477652": [],
+ "WD:Q148196": [],
+ "WD:Q1489976": [],
+ "WD:Q1491523": [],
+ "WD:Q1492835": [],
+ "WD:Q1500827": [],
+ "WD:Q1501086": [],
+ "WD:Q1519282": [],
+ "WD:Q1520247": [],
+ "WD:Q1526718": [],
+ "WD:Q15269880": [],
+ "WD:Q1540743": [],
+ "WD:Q1543373": [],
+ "WD:Q1544145": [],
+ "WD:Q1549205": [],
+ "WD:Q1551469": [],
+ "WD:Q1552974": [],
+ "WD:Q1566448": [],
+ "WD:Q1571027": [],
+ "WD:Q1575547": [],
+ "WD:Q15781486": [],
+ "WD:Q15781818": [],
+ "WD:Q15782179": [],
+ "WD:Q15782818": [],
+ "WD:Q15785613": [],
+ "WD:Q15785618": [],
+ "WD:Q15787764": [],
+ "WD:Q15788648": [],
+ "WD:Q15789596": [],
+ "WD:Q15789680": [],
+ "WD:Q15792723": [],
+ "WD:Q15792930": [],
+ "WD:Q15793675": [],
+ "WD:Q15794705": [],
+ "WD:Q15804180": [],
+ "WD:Q15804404": [],
+ "WD:Q15805297": [],
+ "WD:Q15806062": [],
+ "WD:Q15807671": [],
+ "WD:Q15808055": [],
+ "WD:Q15808302": [],
+ "WD:Q15809248": [],
+ "WD:Q15809307": [],
+ "WD:Q15809449": [],
+ "WD:Q15810168": [
+  [
+   "P2370",
+   "1.182",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1182",
+   "Q174789",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "2",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "523.97",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "2",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q15811665": [],
+ "WD:Q15812061": [],
+ "WD:Q15812221": [],
+ "WD:Q15814431": [],
+ "WD:Q15815105": [],
+ "WD:Q15815509": [],
+ "WD:Q15815849": [],
+ "WD:Q15815859": [],
+ "WD:Q15816082": [],
+ "WD:Q15820373": [],
+ "WD:Q15820825": [],
+ "WD:Q15820848": [],
+ "WD:Q15821898": [],
+ "WD:Q15822149": [],
+ "WD:Q15822387": [
+  [
+   "P2442",
+   "40",
+   "Q2121863",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15822558": [],
+ "WD:Q15822592": [],
+ "WD:Q15823189": [
+  [
+   "P2370",
+   "0.28491",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15823349": [],
+ "WD:Q15823447": [],
+ "WD:Q15824528": [],
+ "WD:Q15824551": [],
+ "WD:Q15824559": [],
+ "WD:Q15825032": [],
+ "WD:Q15825082": [],
+ "WD:Q15825087": [],
+ "WD:Q15825274": [],
+ "WD:Q15825499": [],
+ "WD:Q15833692": [],
+ "WD:Q15834379": [],
+ "WD:Q15835221": [],
+ "WD:Q15835263": [],
+ "WD:Q15835714": [],
+ "WD:Q15836961": [],
+ "WD:Q15838059": [],
+ "WD:Q15839457": [],
+ "WD:Q15839530": [],
+ "WD:Q15839673": [],
+ "WD:Q15839838": [],
+ "WD:Q15839895": [],
+ "WD:Q15840260": [
+  [
+   "P2370",
+   "2766.3",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15840261": [],
+ "WD:Q15840537": [],
+ "WD:Q15840738": [],
+ "WD:Q15840789": [],
+ "WD:Q15840870": [],
+ "WD:Q15840872": [],
+ "WD:Q15841205": [],
+ "WD:Q15841353": [],
+ "WD:Q15841830": [],
+ "WD:Q15841907": [],
+ "WD:Q15843001": [],
+ "WD:Q15843716": [],
+ "WD:Q15843740": [],
+ "WD:Q15843916": [],
+ "WD:Q15848172": [],
+ "WD:Q15848772": [],
+ "WD:Q15848870": [],
+ "WD:Q15849209": [],
+ "WD:Q15849417": [],
+ "WD:Q15849445": [],
+ "WD:Q15850001": [],
+ "WD:Q15850025": [],
+ "WD:Q15850029": [],
+ "WD:Q15850082": [
+  [
+   "P2370",
+   "68.7",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1585016": [],
+ "WD:Q15850999": [],
+ "WD:Q15853416": [],
+ "WD:Q15855336": [],
+ "WD:Q15855619": [],
+ "WD:Q15855737": [],
+ "WD:Q15858880": [],
+ "WD:Q15859570": [],
+ "WD:Q15867558": [],
+ "WD:Q15867584": [],
+ "WD:Q1591485": [],
+ "WD:Q16007032": [],
+ "WD:Q16007052": [],
+ "WD:Q1601413": [],
+ "WD:Q1618271": [],
+ "WD:Q16218806": [],
+ "WD:Q16269017": [],
+ "WD:Q16269104": [],
+ "WD:Q16293214": [],
+ "WD:Q16295364": [],
+ "WD:Q16318898": [],
+ "WD:Q16319144": [],
+ "WD:Q16320509": [],
+ "WD:Q16320785": [],
+ "WD:Q16321007": [],
+ "WD:Q16423779": [],
+ "WD:Q16830368": [],
+ "WD:Q16830783": [],
+ "WD:Q16830847": [],
+ "WD:Q16831314": [],
+ "WD:Q16831316": [
+  [
+   "P2370",
+   "6.79",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q16831533": [],
+ "WD:Q16831534": [],
+ "WD:Q16831541": [],
+ "WD:Q16832836": [],
+ "WD:Q16854619": [],
+ "WD:Q16855703": [],
+ "WD:Q16856780": [],
+ "WD:Q16857185": [],
+ "WD:Q17041649": [],
+ "WD:Q1708675": [],
+ "WD:Q1710835": [],
+ "WD:Q17124612": [],
+ "WD:Q17124932": [],
+ "WD:Q17127020": [],
+ "WD:Q17127175": [],
+ "WD:Q17127570": [],
+ "WD:Q17127660": [],
+ "WD:Q17127809": [],
+ "WD:Q1722997": [],
+ "WD:Q1729222": [],
+ "WD:Q17310364": [],
+ "WD:Q17310590": [],
+ "WD:Q17310760": [],
+ "WD:Q17322158": [],
+ "WD:Q17322177": [],
+ "WD:Q17322346": [],
+ "WD:Q17322834": [],
+ "WD:Q17325649": [],
+ "WD:Q17326166": [],
+ "WD:Q1734712": [],
+ "WD:Q1738689": [],
+ "WD:Q1745911": [],
+ "WD:Q1750732": [],
+ "WD:Q17521142": [],
+ "WD:Q17540321": [],
+ "WD:Q17540583": [],
+ "WD:Q17540609": [],
+ "WD:Q17540613": [],
+ "WD:Q17540631": [],
+ "WD:Q17540777": [],
+ "WD:Q17575463": [],
+ "WD:Q17576922": [],
+ "WD:Q17577218": [],
+ "WD:Q17577289": [],
+ "WD:Q17577291": [],
+ "WD:Q1777843": [],
+ "WD:Q1779111": [],
+ "WD:Q1785343": [],
+ "WD:Q1795164": [],
+ "WD:Q1799465": [],
+ "WD:Q18018475": [],
+ "WD:Q18018846": [],
+ "WD:Q18018952": [],
+ "WD:Q18019296": [],
+ "WD:Q18019403": [],
+ "WD:Q18020459": [],
+ "WD:Q18020474": [],
+ "WD:Q18020924": [],
+ "WD:Q18022335": [],
+ "WD:Q18024919": [],
+ "WD:Q18025794": [],
+ "WD:Q18026113": [],
+ "WD:Q18028332": [
+  [
+   "P2442",
+   "17.38",
+   "Q185078",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q18028538": [],
+ "WD:Q109559838": [],
+ "WD:Q110111867": [],
+ "WD:Q110199520": [],
+ "WD:Q110217347": [],
+ "WD:Q110271386": [],
+ "WD:Q110291275": [],
+ "WD:Q110410749": [],
+ "WD:Q110424381": [],
+ "WD:Q11049262": [],
+ "WD:Q11054499": [],
+ "WD:Q110550021": [
+  [
+   "P2370",
+   "736",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q110551032": [
+  [
+   "P2370",
+   "3.10",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11061232": [],
+ "WD:Q110614053": [],
+ "WD:Q11062449": [],
+ "WD:Q1106453": [
+  [
+   "P2370",
+   "0.4075",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q110655905": [],
+ "WD:Q110713390": [],
+ "WD:Q110735304": [
+  [
+   "P2370",
+   "5.208",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q110739427": [],
+ "WD:Q110992611": [],
+ "WD:Q111153635": [
+  [
+   "P2370",
+   "3700",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q111530411": [],
+ "WD:Q111530412": [],
+ "WD:Q111535168": [],
+ "WD:Q111538097": [],
+ "WD:Q111544308": [],
+ "WD:Q111550145": [
+  [
+   "P2370",
+   "475.38",
+   "Q11573",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://books.google.de/books/about/Die_M%C3%BCnzen_Masse_und_Gewichte_aller_L%C3%A4.html?id=21i7xoso4R8C&redir_esc=y"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q112231147": [],
+ "WD:Q11226140": [],
+ "WD:Q11243905": [],
+ "WD:Q112624714": [],
+ "WD:Q112663621": [],
+ "WD:Q1132111": [],
+ "WD:Q1132133": [],
+ "WD:Q113309258": [],
+ "WD:Q113572": [
+  [
+   "P2370",
+   "5144",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q113716541": [],
+ "WD:Q11375744": [
+  [
+   "P2442",
+   "6.5",
+   "Q931805",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6.3",
+   "Q931805",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1137695": [],
+ "WD:Q18028596": [],
+ "WD:Q18028599": [],
+ "WD:Q18028781": [],
+ "WD:Q18029314": [],
+ "WD:Q18029317": [],
+ "WD:Q18029926": [],
+ "WD:Q1803646": [],
+ "WD:Q1812984": [],
+ "WD:Q18201432": [],
+ "WD:Q18286799": [],
+ "WD:Q18286982": [],
+ "WD:Q18287108": [],
+ "WD:Q18287625": [],
+ "WD:Q18334345": [],
+ "WD:Q18340136": [],
+ "WD:Q18411258": [],
+ "WD:Q18412391": [],
+ "WD:Q18412392": [],
+ "WD:Q18413251": [],
+ "WD:Q18413320": [],
+ "WD:Q18413337": [],
+ "WD:Q18448454": [],
+ "WD:Q18455022": [],
+ "WD:Q18589471": [],
+ "WD:Q18616675": [],
+ "WD:Q18616676": [],
+ "WD:Q18619892": [],
+ "WD:Q18620380": [],
+ "WD:Q18624041": [],
+ "WD:Q18624425": [],
+ "WD:Q18624688": [],
+ "WD:Q18625030": [],
+ "WD:Q18628796": [],
+ "WD:Q18628797": [],
+ "WD:Q18629056": [],
+ "WD:Q18629995": [],
+ "WD:Q18630037": [],
+ "WD:Q18630177": [],
+ "WD:Q18630625": [],
+ "WD:Q18630626": [],
+ "WD:Q18631245": [],
+ "WD:Q18631426": [],
+ "WD:Q18631672": [],
+ "WD:Q18632308": [],
+ "WD:Q18695775": [],
+ "WD:Q1880467": [],
+ "WD:Q1882993": [],
+ "WD:Q1883885": [],
+ "WD:Q1884875": [],
+ "WD:Q1887832": [],
+ "WD:Q1890917": [],
+ "WD:Q19258560": [],
+ "WD:Q19274587": [],
+ "WD:Q19277023": [],
+ "WD:Q19277042": [],
+ "WD:Q19277247": [],
+ "WD:Q19277822": [],
+ "WD:Q19278409": [],
+ "WD:Q19279165": [],
+ "WD:Q19284355": [],
+ "WD:Q19284660": [],
+ "WD:Q19285682": [],
+ "WD:Q19286344": [],
+ "WD:Q19287496": [],
+ "WD:Q19287890": [],
+ "WD:Q19287895": [],
+ "WD:Q19288585": [],
+ "WD:Q19288760": [],
+ "WD:Q19288891": [],
+ "WD:Q19288930": [],
+ "WD:Q19296020": [],
+ "WD:Q19298231": [],
+ "WD:Q19298784": [],
+ "WD:Q19298830": [],
+ "WD:Q19299323": [],
+ "WD:Q19308363": [],
+ "WD:Q19308984": [],
+ "WD:Q19309042": [],
+ "WD:Q19309666": [],
+ "WD:Q19309830": [],
+ "WD:Q1934728": [],
+ "WD:Q1949663": [],
+ "WD:Q1957237": [],
+ "WD:Q1960029": [],
+ "WD:Q19713298": [],
+ "WD:Q19971636": [],
+ "WD:Q19971709": [],
+ "WD:Q19978981": [],
+ "WD:Q20181943": [],
+ "WD:Q20183917": [],
+ "WD:Q2023433": [],
+ "WD:Q20423595": [
+  [
+   "P2370",
+   "4444",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2048794": [],
+ "WD:Q20551852": [],
+ "WD:Q2056108": [],
+ "WD:Q2065702": [],
+ "WD:Q2070162": [],
+ "WD:Q2070172": [],
+ "WD:Q20827017": [],
+ "WD:Q20827053": [],
+ "WD:Q20827055": [],
+ "WD:Q20827107": [],
+ "WD:Q20827183": [],
+ "WD:Q20827224": [],
+ "WD:Q20827393": [],
+ "WD:Q20828883": [],
+ "WD:Q2084301": [],
+ "WD:Q20850700": [],
+ "WD:Q20850794": [],
+ "WD:Q2096080": [],
+ "WD:Q2101173": [],
+ "WD:Q21043567": [],
+ "WD:Q21045310": [],
+ "WD:Q21050615": [],
+ "WD:Q2106289": [],
+ "WD:Q2107836": [],
+ "WD:Q21087459": [],
+ "WD:Q2115190": [
+  [
+   "P2370",
+   "1",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q42593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q141150486",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q141150449",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0001",
+   "Q2561163",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00001",
+   "Q2301952",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2118596": [],
+ "WD:Q2119528": [],
+ "WD:Q2121829": [],
+ "WD:Q2121863": [],
+ "WD:Q2121865": [],
+ "WD:Q2127383": [],
+ "WD:Q2135263": [],
+ "WD:Q2136633": [],
+ "WD:Q2139930": [],
+ "WD:Q21516823": [],
+ "WD:Q2152228": [],
+ "WD:Q2153478": [
+  [
+   "P2370",
+   "0.20116",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q21597762": [],
+ "WD:Q2161439": [],
+ "WD:Q2162255": [],
+ "WD:Q21741343": [],
+ "WD:Q2204997": [],
+ "WD:Q2231735": [
+  [
+   "P2370",
+   "1200",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2233867": [],
+ "WD:Q22583154": [],
+ "WD:Q22583157": [],
+ "WD:Q22583161": [],
+ "WD:Q22583166": [],
+ "WD:Q22583169": [
+  [
+   "P2442",
+   "0.25",
+   "Q19309889",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q22583175": [],
+ "WD:Q22583176": [],
+ "WD:Q22583177": [],
+ "WD:Q22583179": [],
+ "WD:Q22583180": [],
+ "WD:Q22583182": [],
+ "WD:Q22583185": [],
+ "WD:Q22583186": [],
+ "WD:Q22583187": [],
+ "WD:Q22583191": [],
+ "WD:Q22583198": [],
+ "WD:Q22583200": [],
+ "WD:Q22583202": [],
+ "WD:Q22583206": [],
+ "WD:Q22583207": [],
+ "WD:Q22583208": [],
+ "WD:Q22583209": [],
+ "WD:Q22583211": [],
+ "WD:Q22583214": [],
+ "WD:Q22583215": [],
+ "WD:Q22583217": [],
+ "WD:Q22583218": [],
+ "WD:Q22583222": [],
+ "WD:Q22583223": [],
+ "WD:Q22583226": [
+  [
+   "P2370",
+   "0.001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "0.0003",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q22583228": [],
+ "WD:Q22583230": [],
+ "WD:Q2258351": [],
+ "WD:Q2266705": [],
+ "WD:Q22674477": [],
+ "WD:Q2272873": [],
+ "WD:Q2290977": [],
+ "WD:Q2297168": [],
+ "WD:Q2332930": [],
+ "WD:Q2341620": [],
+ "WD:Q2350195": [],
+ "WD:Q2356087": [],
+ "WD:Q2359799": [],
+ "WD:Q2388021": [],
+ "WD:Q2389040": [],
+ "WD:Q23931071": [],
+ "WD:Q24035713": [],
+ "WD:Q2409193": [],
+ "WD:Q2437471": [],
+ "WD:Q2461783": [],
+ "WD:Q2510950": [],
+ "WD:Q2524678": [],
+ "WD:Q2534826": [],
+ "WD:Q2535970": [],
+ "WD:Q25396951": [],
+ "WD:Q2541890": [],
+ "WD:Q2553474": [],
+ "WD:Q2554329": [],
+ "WD:Q26267935": [
+  [
+   "P2370",
+   "2838596.0",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2638792": [],
+ "WD:Q2667646": [],
+ "WD:Q26928858": [
+  [
+   "P2442",
+   "210",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q273381": [
+  [
+   "P2370",
+   "3300",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q27864022": [],
+ "WD:Q2786511": [],
+ "WD:Q2977803": [
+  [
+   "P2370",
+   "3.91278",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q30060149": [],
+ "WD:Q3025620": [],
+ "WD:Q30579937": [],
+ "WD:Q3099423": [],
+ "WD:Q31892300": [],
+ "WD:Q33506140": [],
+ "WD:Q337587": [],
+ "WD:Q345416": [],
+ "WD:Q355043": [
+  [
+   "P2370",
+   "1.008",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q380109": [
+  [
+   "P2370",
+   "0.26568",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q391554": [],
+ "WD:Q4358205": [],
+ "WD:Q4372884": [],
+ "WD:Q4515006": [
+  [
+   "P2442",
+   "0.5",
+   "Q669931",
+   "normal",
+   [
+    [
+     "ЭСБЕ / Четверть, единица измерения",
+     "",
+     "https://www.wikidata.org/wiki/Q24516810"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1200",
+   "Q26221041",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5411764": [],
+ "WD:Q56292898": [],
+ "WD:Q56293633": [],
+ "WD:Q56293637": [],
+ "WD:Q56293639": [],
+ "WD:Q56293668": [],
+ "WD:Q56294485": [],
+ "WD:Q56294486": [],
+ "WD:Q56294504": [],
+ "WD:Q56294532": [],
+ "WD:Q56294568": [],
+ "WD:Q56294618": [],
+ "WD:Q56295660": [],
+ "WD:Q56295728": [],
+ "WD:Q56295828": [],
+ "WD:Q56296388": [],
+ "WD:Q56298670": [],
+ "WD:Q56408810": [],
+ "WD:Q5691052": [],
+ "WD:Q57366390": [],
+ "WD:Q5831606": [],
+ "WD:Q58825465": [],
+ "WD:Q6008239": [],
+ "WD:Q60609976": [],
+ "WD:Q60823295": [],
+ "WD:Q60846809": [],
+ "WD:Q60846944": [],
+ "WD:Q60847693": [],
+ "WD:Q60995737": [],
+ "WD:Q6159657": [],
+ "WD:Q62470055": [],
+ "WD:Q6509637": [],
+ "WD:Q6509666": [],
+ "WD:Q65234051": [],
+ "WD:Q65393264": [
+  [
+   "P2370",
+   "0.709",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q657540": [
+  [
+   "P2370",
+   "0.972",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q672615": [
+  [
+   "P2370",
+   "25.6027",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q2018709",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6833702": [],
+ "WD:Q70281647": [
+  [
+   "P2370",
+   "0.25",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "110.823984",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "32",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA32"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.25",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "32",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA32"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.796550",
+   "Q70280567",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "32",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA32"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70282466": [
+  [
+   "P2442",
+   "0.6",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "32",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA32"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "265.977562",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "32",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA32"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70283580": [
+  [
+   "P2370",
+   "0.2918592",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "129.38",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ],
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.3503649635036496350364963503649",
+   "Q70283996",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q70284984",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "12",
+   "Q70285704",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.92992",
+   "Q70280567",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "144",
+   "Q115553523",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70283996": [
+  [
+   "P2370",
+   "0.838015",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2.8541666666666666666666666666666666",
+   "Q70283580",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ],
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70284984": [
+  [
+   "P2370",
+   "2.918592",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "10",
+   "Q70283580",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70285704": [
+  [
+   "P2442",
+   "0.08333333333333333333333",
+   "Q70283580",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70288872": [
+  [
+   "P2442",
+   "80",
+   "Q70288299",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "927.53333",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70290383": [
+  [
+   "P2442",
+   "6",
+   "Q70280567",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70290547": [
+  [
+   "P2442",
+   "24000",
+   "Q70280567",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2000",
+   "Q70290763",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70290763": [
+  [
+   "P2442",
+   "12",
+   "Q70280567",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.0005",
+   "Q70290547",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1728",
+   "Q70291320",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70291320": [
+  [
+   "P2442",
+   "0.083333333333333333333",
+   "Q70288299",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70292272": [
+  [
+   "P2442",
+   "144",
+   "Q70292453",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "20736",
+   "Q70292919",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70292453": [
+  [
+   "P2442",
+   "0.006944444444444444444444444",
+   "Q70292272",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "144",
+   "Q70292919",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "20736",
+   "Q70293428",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70292919": [
+  [
+   "P2442",
+   "0.006944444444444444444444444",
+   "Q70292453",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "144",
+   "Q70293428",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70293428": [
+  [
+   "P2442",
+   "0.0069444444444444444",
+   "Q70292919",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70293899": [
+  [
+   "P2442",
+   "180",
+   "Q70292272",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "25920",
+   "Q70292453",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70294173": [
+  [
+   "P2442",
+   "22222.222222222222222222",
+   "Q70293899",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXII",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70420742": [
+  [
+   "P2370",
+   "1.1884461158997255804603932424332",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "526.833333333333333333333333333333",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70421135": [
+  [
+   "P2370",
+   "1.1820545993004546741434597767194",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "524",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70422268": [
+  [
+   "P2370",
+   "0.105520656496862453465423639473599",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "144",
+   "Q70422633",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.1055206",
+   "Q25343",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70422633": [
+  [
+   "P2370",
+   "0.000732782336783767037954330829678",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.006944444444444444444444444444444",
+   "Q70422268",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70423709": [
+  [
+   "P2370",
+   "2",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q12137169",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q70429730": [
+  [
+   "P2370",
+   "0.28461047444988682834815491443275",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "126.16666666666666666666666666",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.8761574",
+   "Q12137169",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "12",
+   "Q70430606",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "144",
+   "Q70430939",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70430606": [
+  [
+   "P2370",
+   "0.02371753953749056902901290953606",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.08333333333333333333333333333333",
+   "Q70429730",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "12",
+   "Q70430939",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70430939": [
+  [
+   "P2370",
+   "0.00197646162812421408575107579467",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.08333333333333333333333333333333",
+   "Q70430606",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.00694444444444444444444444444444",
+   "Q70429730",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70431791": [
+  [
+   "P2370",
+   "0.5473093261112143378639049828772",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "547.3",
+   "Q174789",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "242.62",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70433308": [
+  [
+   "P2370",
+   "0.68781005021440124368746750703239",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "304.9034",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "37",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA37"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.68781",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "88",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA88"
+    ],
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "37",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA37"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70447331": [
+  [
+   "P2370",
+   "0.70065496833248658521426192366334",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.700655",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "37",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA37"
+    ],
+    [
+     "Maß- und Gewichtsbuch",
+     "88",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA88"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "310.5975",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "37",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA37"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70459877": [
+  [
+   "P2370",
+   "0.54379023226596870944469926293124",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.5438",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "342",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA342"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "241.06",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "342",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA342"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q712921": [
+  [
+   "P2370",
+   "0.29287",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q71370174": [
+  [
+   "P2370",
+   "0.69499847614213183312377580650662",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "308.09",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "171",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA171"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.695",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "171",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA171"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q71373934": [
+  [
+   "P2370",
+   "0.66400338035131456743154081159798",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "294.35",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "42",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA42"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.664",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "42",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA42"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q71374883": [
+  [
+   "P2370",
+   "0.57314308426233801520797158853176",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "254.072",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "331",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA331"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.57314",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "331",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA331"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q71788569": [
+  [
+   "P2370",
+   "0.2886897659264803185563153910795",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "127.975",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "2",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.28869",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "2",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q71788932": [
+  [
+   "P2370",
+   "0.2821004882841966771380462193089",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "125.054",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "2",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.2821",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "2",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.8988",
+   "Q70280567",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q71792383": [
+  [
+   "P2370",
+   "4.6190362548236850969010462572721",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "16",
+   "Q71788569",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "2",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q71792864": [
+  [
+   "P2370",
+   "4.5136078125471468342087395089424",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "16",
+   "Q71788932",
+   "normal",
+   [
+    [
+     "Vollständiges Taschenbuch der Münz-, Maass- und Gewichts-Verhältnisse Erste Abtheilung",
+     "2",
+     "https://books.google.com/books?id=gBtRAAAAcAAJ&pg=PA2"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q73146057": [],
+ "WD:Q746336": [
+  [
+   "P2370",
+   "0.456",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q7604389": [],
+ "WD:Q773563": [],
+ "WD:Q806253": [
+  [
+   "P2442",
+   "61",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q809669": [
+  [
+   "P2442",
+   "19.3",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q827084": [],
+ "WD:Q828705": [
+  [
+   "P2370",
+   "10500",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q86300471": [
+  [
+   "P2370",
+   "152",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q896569": [
+  [
+   "P2370",
+   "0.564",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "250.2",
+   "Q1630774",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q901890": [
+  [
+   "P2370",
+   "0.5707174",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "57.07",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "253",
+   "Q1630774",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q93238589": [],
+ "WD:Q9381461": [
+  [
+   "P2370",
+   "14.63",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q9394107": [],
+ "WD:Q97292153": [
+  [
+   "P2370",
+   "4294",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q97341727": [
+  [
+   "P2370",
+   "20.12",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "20.72",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q99228736": [
+  [
+   "P2370",
+   "0.30",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Der Wealden Steinkohlenbergbau in Niedersachsen",
+     "",
+     "https://www.wikidata.org/wiki/Q98703818"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "300",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q99228747": [
+  [
+   "P2370",
+   "2.10",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Der Wealden Steinkohlenbergbau in Niedersachsen",
+     "",
+     "https://www.wikidata.org/wiki/Q98703818"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "7",
+   "Q99228736",
+   "normal",
+   [
+    [
+     "Der Wealden Steinkohlenbergbau in Niedersachsen",
+     "",
+     "https://www.wikidata.org/wiki/Q98703818"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q113773496": [],
+ "WD:Q1138124": [],
+ "WD:Q1142792": [],
+ "WD:Q114803551": [],
+ "WD:Q114809645": [],
+ "WD:Q11481737": [
+  [
+   "P2370",
+   "37.8",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q115018489": [],
+ "WD:Q115041610": [],
+ "WD:Q115042234": [],
+ "WD:Q115553523": [
+  [
+   "P2370",
+   "0.0020268",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2.0268",
+   "Q174789",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q115553606": [
+  [
+   "P2370",
+   "1.751155",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "6",
+   "Q70283580",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q115553732": [
+  [
+   "P2370",
+   "3.70749",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "12703",
+   "Q70283580",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q115553764": [
+  [
+   "P2370",
+   "0.085182",
+   "Q25343",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "144",
+   "Q115557591",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q115557591": [
+  [
+   "P2370",
+   "5.9154",
+   "Q2489298",
+   "normal",
+   [
+    [
+     "Reductions-Tabellen zur Vergleichung der bayerischen Maße und Gewichte mit den metrischen Maßen und Gewichten",
+     "IV",
+     "https://books.google.com/books?id=HUtTAAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q116945406": [],
+ "WD:Q116948528": [],
+ "WD:Q11706463": [],
+ "WD:Q117088271": [],
+ "WD:Q1172956": [],
+ "WD:Q11795232": [],
+ "WD:Q11812517": [],
+ "WD:Q118686194": [],
+ "WD:Q11877478": [],
+ "WD:Q118847666": [
+  [
+   "P2370",
+   "0.3248406",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1191887": [],
+ "WD:Q1199900": [],
+ "WD:Q12020076": [],
+ "WD:Q12033566": [],
+ "WD:Q12039224": [],
+ "WD:Q12043489": [],
+ "WD:Q12046489": [],
+ "WD:Q12047273": [],
+ "WD:Q12047574": [],
+ "WD:Q12047615": [],
+ "WD:Q12047852": [],
+ "WD:Q12049979": [],
+ "WD:Q12058621": [],
+ "WD:Q122149455": [],
+ "WD:Q122167621": [],
+ "WD:Q122459695": [
+  [
+   "P2370",
+   "0.4",
+   "Q35852",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100039658": [
+  [
+   "P2370",
+   "0.0000254",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q61771670",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100054009": [
+  [
+   "P2370",
+   "201.1684023",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "40",
+   "Q12145303",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100055982": [
+  [
+   "P2370",
+   "4046.872610",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100059432": [
+  [
+   "P2370",
+   "93239571.97",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100060248": [
+  [
+   "P2370",
+   "0.00002540005080",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100063122": [
+  [
+   "P2370",
+   "0.02539998",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100064794": [
+  [
+   "P2370",
+   "0.3047997",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q100063122",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100158369": [
+  [
+   "P2370",
+   "5.0292",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "16.5",
+   "Q100064794",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100158510": [
+  [
+   "P2370",
+   "1.8288",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q100064794",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100158590": [
+  [
+   "P2370",
+   "0.914399",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3",
+   "Q100064794",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100335456": [
+  [
+   "P2370",
+   "30.48",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q61749573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q105828564",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q100371665": [
+  [
+   "P2370",
+   "20.117",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "4",
+   "Q100158369",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1005349": [
+  [
+   "P2370",
+   "10000",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1",
+   "Q35852",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2.471054",
+   "Q81292",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "107639.1",
+   "Q857027",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q712226",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.003861022",
+   "Q232291",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "11959.9",
+   "Q1550511",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "15500031",
+   "Q1063786",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2197",
+   "Q26221041",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1",
+   "Q101463679",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.915298",
+   "Q669931",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q185078",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101463141": [
+  [
+   "P2370",
+   "0.000000000000000000000000000000000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101463237": [
+  [
+   "P2370",
+   "0.000000000000000000000000000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101463321": [
+  [
+   "P2370",
+   "0.000000000000000000000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101463409": [
+  [
+   "P2370",
+   "0.000000000000000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101463496": [
+  [
+   "P2370",
+   "0.000000000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101463679": [
+  [
+   "P2370",
+   "10000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464050": [
+  [
+   "P2370",
+   "1000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464215": [
+  [
+   "P2370",
+   "1000000000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464369": [
+  [
+   "P2370",
+   "1000000000000000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464499": [
+  [
+   "P2370",
+   "1000000000000000000000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464624": [
+  [
+   "P2370",
+   "1000000000000000000000000000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464753": [
+  [
+   "P2370",
+   "1000000000000000000000000000000000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q101464875": [
+  [
+   "P2370",
+   "1000000000000000000000000000000000000000000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1024700": [],
+ "WD:Q1025779": [
+  [
+   "P2370",
+   "3593.824",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1027947": [],
+ "WD:Q1033020": [],
+ "WD:Q1033357": [],
+ "WD:Q10422214": [
+  [
+   "P2370",
+   "6",
+   "Q35852",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q104290637": [],
+ "WD:Q1044698": [],
+ "WD:Q1044890": [
+  [
+   "P2370",
+   "12900",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "129",
+   "Q185078",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1045905": [],
+ "WD:Q1048266": [],
+ "WD:Q104881790": [],
+ "WD:Q1051790": [],
+ "WD:Q1051882": [],
+ "WD:Q1051913": [],
+ "WD:Q105206223": [
+  [
+   "P2370",
+   "185.3",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1054140": [
+  [
+   "P2370",
+   "1000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621.3711922373339",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q10543042": [
+  [
+   "P2370",
+   "1000000000000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192237333900000",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q3277915",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q115359910",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000001",
+   "Q115533776",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q105795633": [
+  [
+   "P2370",
+   "0.00211667",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0833333",
+   "Q61771670",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1230524": [],
+ "WD:Q12307600": [
+  [
+   "P2370",
+   "313.854",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12307606": [
+  [
+   "P2370",
+   "7532.48",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1242518": [],
+ "WD:Q12450671": [
+  [
+   "P2442",
+   "508.74",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q124837145": [
+  [
+   "P2370",
+   "3.714750",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q124837737",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q124837737": [
+  [
+   "P2370",
+   "0.371475",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q124838060": [
+  [
+   "P2370",
+   "0.0371475",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q124837737",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q124838359": [
+  [
+   "P2370",
+   "0.00371475",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q124837737",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1250769": [
+  [
+   "P2370",
+   "9.290304",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q857027",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12548588": [
+  [
+   "P2370",
+   "71.12",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12564523": [
+  [
+   "P2370",
+   "0.166",
+   "Q35852",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12590926": [],
+ "WD:Q12713942": [],
+ "WD:Q1276645": [],
+ "WD:Q12803163": [
+  [
+   "P2370",
+   "2.134",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12818657": [
+  [
+   "P2370",
+   "39.9",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12955596": [
+  [
+   "P2370",
+   "3.086",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q130392599": [],
+ "WD:Q130558088": [
+  [
+   "P2370",
+   "503650",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q3785200",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q13137533": [],
+ "WD:Q131447757": [],
+ "WD:Q13168504": [
+  [
+   "P2370",
+   "560",
+   "Q35852",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q13174002": [],
+ "WD:Q131966422": [
+  [
+   "P2370",
+   "0.00025",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q13196898": [
+  [
+   "P2370",
+   "437",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1328525": [
+  [
+   "P2370",
+   "17987547480",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "60",
+   "Q909315",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q133566010": [],
+ "WD:Q1351785": [
+  [
+   "P2442",
+   "49",
+   "Q112231147",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q13530508": [
+  [
+   "P2370",
+   "4444.4",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "5555.5",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "3898",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q135455520": [],
+ "WD:Q135619219": [],
+ "WD:Q13645695": [],
+ "WD:Q1368097": [
+  [
+   "P2370",
+   "0.00508",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1369001": [],
+ "WD:Q1371848": [],
+ "WD:Q1380510": [
+  [
+   "P2370",
+   "1000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1380703": [],
+ "WD:Q1382477": [],
+ "WD:Q1398343": [],
+ "WD:Q1398853": [],
+ "WD:Q1399533": [
+  [
+   "P2370",
+   "0.019",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1399890": [
+  [
+   "P2370",
+   "4200",
+   "Q25343",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://documents1.worldbank.org/curated/en/582351468770335332/pdf/multi0page.pdf"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "24",
+   "Q12233980",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q140381348": [],
+ "WD:Q14158377": [
+  [
+   "P2370",
+   "0.0000000000000000000000000000000000000000000000000000000000000000000002612",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q14285348": [
+  [
+   "P2442",
+   "12960",
+   "Q931805",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1439962": [],
+ "WD:Q147448": [
+  [
+   "P2370",
+   "381.33",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1498811": [],
+ "WD:Q1499888": [],
+ "WD:Q1511830": [],
+ "WD:Q15179422": [
+  [
+   "P2370",
+   "1000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15211533": [],
+ "WD:Q1523859": [
+  [
+   "P2370",
+   "0.024",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1525630": [],
+ "WD:Q1534310": [],
+ "WD:Q1539628": [],
+ "WD:Q1542309": [
+  [
+   "P2370",
+   "0.00000000000010021",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1552740": [
+  [
+   "P2370",
+   "0.1016",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "4",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15579483": [],
+ "WD:Q1559627": [],
+ "WD:Q1567261": [],
+ "WD:Q15781414": [],
+ "WD:Q15784079": [],
+ "WD:Q15789478": [],
+ "WD:Q15790780": [],
+ "WD:Q15792861": [],
+ "WD:Q15804074": [],
+ "WD:Q15804470": [],
+ "WD:Q15805669": [
+  [
+   "P2442",
+   "8",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15824586": [],
+ "WD:Q15836922": [],
+ "WD:Q15837449": [],
+ "WD:Q15838121": [
+  [
+   "P2370",
+   "0.077",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "4",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15848073": [],
+ "WD:Q15850852": [
+  [
+   "P2442",
+   "1.5",
+   "Q482798",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q15867452": [],
+ "WD:Q1592769": [],
+ "WD:Q1619048": [],
+ "WD:Q1630774": [
+  [
+   "P2370",
+   "0.00225582938797796693538828201664",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "320",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA320"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2.25582938797796693538828201664",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0833333333333333333333333333",
+   "Q7137383",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00694444444444444444444444444",
+   "Q12137169",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q2407803",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0011574074074074",
+   "Q2784622",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q16320489": [],
+ "WD:Q16327556": [],
+ "WD:Q1645564": [
+  [
+   "P2370",
+   "0.0246",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1.33",
+   "Q25907674",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1645966": [
+  [
+   "P2370",
+   "185",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "600",
+   "Q7235735",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ],
+    [
+     "Q24479068",
+     "",
+     "https://www.wikidata.org/wiki/Q24479068"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "6",
+   "Q2099374",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ],
+    [
+     "Q24479068",
+     "",
+     "https://www.wikidata.org/wiki/Q24479068"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "400",
+   "Q25915550",
+   "normal",
+   [
+    [
+     "Q24479068",
+     "",
+     "https://www.wikidata.org/wiki/Q24479068"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "100",
+   "Q3356258",
+   "normal",
+   [
+    [
+     "Q24479068",
+     "",
+     "https://www.wikidata.org/wiki/Q24479068"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "60",
+   "Q4059455",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1649050": [],
+ "WD:Q16511984": [
+  [
+   "P2370",
+   "0.762",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q15241057",
+     "",
+     "https://www.wikidata.org/wiki/Q15241057"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q1652485": [],
+ "WD:Q1660299": [],
+ "WD:Q16832338": [],
+ "WD:Q16833081": [],
+ "WD:Q16878358": [
+  [
+   "P2370",
+   "0.836",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1692725": [],
+ "WD:Q16928104": [
+  [
+   "P2370",
+   "10000000000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1702856": [],
+ "WD:Q17052931": [],
+ "WD:Q17094697": [],
+ "WD:Q1710801": [],
+ "WD:Q17122248": [
+  [
+   "P2370",
+   "0.01905",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q17122392": [],
+ "WD:Q17126836": [],
+ "WD:Q1713187": [],
+ "WD:Q17301401": [],
+ "WD:Q17301921": [
+  [
+   "P2370",
+   "2.796",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q17301922": [
+  [
+   "P2370",
+   "4986",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1735176": [],
+ "WD:Q1742381": [],
+ "WD:Q17521961": [],
+ "WD:Q17540080": [],
+ "WD:Q1755350": [
+  [
+   "P2442",
+   "30",
+   "Q1645966",
+   "normal",
+   [
+    [
+     "Q24474299",
+     "",
+     "https://www.wikidata.org/wiki/Q24474299"
+    ],
+    [
+     "Q24479068",
+     "",
+     "https://www.wikidata.org/wiki/Q24479068"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q17574976": [],
+ "WD:Q175821": [
+  [
+   "P2370",
+   "0.000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000003280840",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00003937008",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0001000000",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1770545": [
+  [
+   "P2370",
+   "0.49364",
+   "Q35852",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1774323": [
+  [
+   "P2370",
+   "1000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1777293": [
+  [
+   "P2370",
+   "0.53",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q131452354",
+     "138",
+     "https://www.wikidata.org/wiki/Q131452354"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q178674": [
+  [
+   "P2370",
+   "0.000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q192274",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q175821",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1798893": [
+  [
+   "P2370",
+   "80937.1",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "20",
+   "Q81292",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1799735": [
+  [
+   "P2370",
+   "2.0",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q18018446": [],
+ "WD:Q18018937": [],
+ "WD:Q18019134": [],
+ "WD:Q18028708": [
+  [
+   "P2442",
+   "36",
+   "Q7444568",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1807432": [
+  [
+   "P2370",
+   "1",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1810373": [],
+ "WD:Q18410485": [
+  [
+   "P2370",
+   "0.052244",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q18411357": [],
+ "WD:Q1854685": [],
+ "WD:Q185759": [
+  [
+   "P2370",
+   "0.2286",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q18620187": [],
+ "WD:Q18631556": [],
+ "WD:Q19017495": [
+  [
+   "P2370",
+   "0.000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1909123": [],
+ "WD:Q1917076": [
+  [
+   "P2370",
+   "0.83",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q192274": [
+  [
+   "P2370",
+   "0.000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q208788",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q178674",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q19283876": [],
+ "WD:Q19284661": [],
+ "WD:Q19285006": [
+  [
+   "P2370",
+   "0.45719",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "24",
+   "Q17122248",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q19287458": [],
+ "WD:Q19309889": [
+  [
+   "P2442",
+   "4",
+   "Q22583169",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1931844": [],
+ "WD:Q1932396": [],
+ "WD:Q1935526": [
+  [
+   "P2442",
+   "1",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1936270": [
+  [
+   "P2370",
+   "0.000017638",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.05",
+   "Q21673990",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q19401339": [],
+ "WD:Q1970718": [
+  [
+   "P2370",
+   "10000",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q19721277": [],
+ "WD:Q19910723": [
+  [
+   "P2370",
+   "1.778",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2.5",
+   "Q1172583",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q19952987": [
+  [
+   "P2370",
+   "0.00000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q81454",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q200323": [
+  [
+   "P2370",
+   "0.1",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0001",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.3280840",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3.937008",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1093613",
+   "Q482798",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000000000003240779",
+   "Q12129",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000000000000001057001",
+   "Q531",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3937008",
+   "Q39362962",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100000",
+   "Q175821",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q20074446": [],
+ "WD:Q20091162": [],
+ "WD:Q20103024": [
+  [
+   "P2370",
+   "7103.1",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q20105026": [],
+ "WD:Q2018709": [
+  [
+   "P2370",
+   "2.1336",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3",
+   "Q1172583",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "48",
+   "Q2121867",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "84",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.002",
+   "Q207733",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "7",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q4514998",
+   "normal",
+   [
+    [
+     "Q26268318",
+     "",
+     "https://www.wikidata.org/wiki/Q26268318"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q2031126": [],
+ "WD:Q203794": [
+  [
+   "P2370",
+   "1.896484",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q20417984": [
+  [
+   "P2370",
+   "44.44",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2042147": [],
+ "WD:Q204759": [
+  [
+   "P2370",
+   "2.48",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2048279": [
+  [
+   "P2370",
+   "0.0762",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2049758": [],
+ "WD:Q2052406": [],
+ "WD:Q2055990": [],
+ "WD:Q20578045": [],
+ "WD:Q20706220": [
+  [
+   "P2370",
+   "0.00001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000000",
+   "Q192274",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000",
+   "Q178674",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q175821",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0001",
+   "Q200323",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000001",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q20706221": [
+  [
+   "P2370",
+   "0.0001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100000000",
+   "Q192274",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100000",
+   "Q178674",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q175821",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q200323",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000001",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q207733": [
+  [
+   "P2370",
+   "1066.781",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q24360062",
+     "",
+     "https://www.wikidata.org/wiki/Q24360062"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "500",
+   "Q2018709",
+   "normal",
+   [
+    [
+     "Q24360062",
+     "",
+     "https://www.wikidata.org/wiki/Q24360062"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1500",
+   "Q1172583",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.5",
+   "Q12122300",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3500",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "42000",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6000",
+   "Q4514998",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "24000",
+   "Q2121867",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q20827189": [],
+ "WD:Q20827190": [],
+ "WD:Q208788": [
+  [
+   "P2370",
+   "0.000000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q209351": [
+  [
+   "P2370",
+   "0.0000000000000000000000000001",
+   "Q25343",
+   "normal",
+   [
+    [
+     "",
+     "140",
+     "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0#page=30"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q2095762": [
+  [
+   "P2370",
+   "1.7018",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q20988326": [],
+ "WD:Q2099374": [
+  [
+   "P2370",
+   "29.55",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q7235735",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "160",
+   "Q25906460",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q4059455",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2100536": [],
+ "WD:Q21074767": [
+  [
+   "P2370",
+   "1138100",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "250000",
+   "Q26221041",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2250000",
+   "Q26250779",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q21087069": [],
+ "WD:Q2119533": [
+  [
+   "P2442",
+   "20",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2121867": [
+  [
+   "P2370",
+   "0.04445",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0625",
+   "Q1172583",
+   "normal",
+   [
+    [
+     "Q24360772",
+     "",
+     "https://www.wikidata.org/wiki/Q24360772"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.75",
+   "Q218593",
+   "normal",
+   [
+    [
+     "Q24360772",
+     "",
+     "https://www.wikidata.org/wiki/Q24360772"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.25",
+   "Q4514998",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2125770": [],
+ "WD:Q214377": [
+  [
+   "P2442",
+   "2",
+   "Q4443074",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q21673990": [
+  [
+   "P2370",
+   "0.00035277777777",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.013888888888888888",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2171489": [
+  [
+   "P2370",
+   "747859.06685952",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q21866821": [
+  [
+   "P2370",
+   "1948.8",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2208377": [
+  [
+   "P2370",
+   "0.0005067075",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q22350885": [
+  [
+   "P2370",
+   "10",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q185078",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2257641": [
+  [
+   "P2442",
+   "7",
+   "Q2738821",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q22583188": [],
+ "WD:Q22583194": [
+  [
+   "P2370",
+   "1.895",
+   "Q11573",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://islamansiklopedisi.org.tr/kulac"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "60",
+   "Q335320",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://islamansiklopedisi.org.tr/kulac"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "5",
+   "Q16832338",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://islamansiklopedisi.org.tr/kulac"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2.5",
+   "Q6016362",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://islamansiklopedisi.org.tr/kulac"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q22583210": [
+  [
+   "P2370",
+   "0.777",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2278878": [],
+ "WD:Q2278977": [],
+ "WD:Q2296171": [
+  [
+   "P2370",
+   "1609.34",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1760",
+   "Q482798",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "5280",
+   "Q100064794",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2301952": [
+  [
+   "P2370",
+   "1",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q2561163",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q141150449",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000",
+   "Q141150486",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100000",
+   "Q42593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000",
+   "Q2115190",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2311363": [
+  [
+   "P2370",
+   "0.23",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q25906460",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "3",
+   "Q15838121",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.125",
+   "Q3356258",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.75",
+   "Q7235735",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2317268": [],
+ "WD:Q2329176": [],
+ "WD:Q2350531": [],
+ "WD:Q2351839": [],
+ "WD:Q2361875": [
+  [
+   "P2370",
+   "1419",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q2561163",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2388670": [],
+ "WD:Q23931040": [
+  [
+   "P2370",
+   "100",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q23931109": [
+  [
+   "P2370",
+   "1000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q23931116": [
+  [
+   "P2370",
+   "1300",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q23931127": [
+  [
+   "P2370",
+   "2500",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q23931129": [
+  [
+   "P2370",
+   "920",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q23931147": [
+  [
+   "P2370",
+   "3.306",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q23931245": [
+  [
+   "P2370",
+   "3930",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2397915": [
+  [
+   "P2370",
+   "0.000254",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q649848",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2404074": [],
+ "WD:Q2416457": [],
+ "WD:Q2444232": [],
+ "WD:Q2450815": [],
+ "WD:Q25098784": [],
+ "WD:Q251545": [
+  [
+   "P2370",
+   "2518",
+   "Q25343",
+   "normal",
+   [
+    [
+     "Q87326560",
+     "",
+     "https://www.wikidata.org/wiki/Q87326560"
+    ]
+   ]
+  ],
+  [
+   "P2370",
+   "2518.2",
+   "Q25343",
+   "deprecated",
+   [
+    [
+     "Q24512336",
+     "",
+     "https://www.wikidata.org/wiki/Q24512336"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "28800",
+   "Q25909396",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2",
+   "Q25915415",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.2518",
+   "Q35852",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2516030": [],
+ "WD:Q2518469": [
+  [
+   "P2370",
+   "12.345",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25203121": [
+  [
+   "P2370",
+   "109.728",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "360",
+   "Q3710",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25207808": [
+  [
+   "P2370",
+   "181.8",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2534149": [],
+ "WD:Q2535045": [],
+ "WD:Q25388071": [
+  [
+   "P2370",
+   "795.3964",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25448199": [
+  [
+   "P2370",
+   "0.299792",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000001",
+   "Q909315",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25511288": [
+  [
+   "P2370",
+   "0.0000000000000000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2558893": [],
+ "WD:Q2559685": [],
+ "WD:Q2561163": [
+  [
+   "P2370",
+   "1",
+   "Q848856",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q141150449",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q141150486",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q42593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000",
+   "Q2115190",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q256422": [
+  [
+   "P2370",
+   "149597870000000000",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25683225": [
+  [
+   "P2370",
+   "10",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25906460": [
+  [
+   "P2370",
+   "0.01847",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25909370": [
+  [
+   "P2370",
+   "185",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "125",
+   "Q108898959",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "625",
+   "Q3774493",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.125",
+   "Q2118176",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25909383": [
+  [
+   "P2370",
+   "950",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000",
+   "Q25909387",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25909387": [
+  [
+   "P2370",
+   "0.095",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0001",
+   "Q25909383",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25909396": [],
+ "WD:Q25915409": [
+  [
+   "P2442",
+   "480",
+   "Q25909396",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915412": [
+  [
+   "P2442",
+   "28800",
+   "Q25909396",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915415": [
+  [
+   "P2370",
+   "1259",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "14400",
+   "Q25909396",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.5",
+   "Q251545",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915550": [
+  [
+   "P2370",
+   "0.4436",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "0.4808",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "24",
+   "Q25906460",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q15838121",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2",
+   "Q2311363",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.5",
+   "Q7235735",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915553": [
+  [
+   "P2442",
+   "28",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915555": [
+  [
+   "P2442",
+   "32",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915562": [
+  [
+   "P2442",
+   "34",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25915564": [
+  [
+   "P2442",
+   "2",
+   "Q25906460",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25918336": [
+  [
+   "P2442",
+   "72",
+   "Q25906460",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "4.5",
+   "Q7235735",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25918986": [
+  [
+   "P2370",
+   "370",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2",
+   "Q1645966",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25919263": [
+  [
+   "P2370",
+   "2220",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q25918986",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q25932175": [
+  [
+   "P2370",
+   "0.209032",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2613198": [],
+ "WD:Q2621997": [],
+ "WD:Q26221041": [
+  [
+   "P2370",
+   "4.55225",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "9",
+   "Q26250779",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000004",
+   "Q21074767",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "7056",
+   "Q1063786",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "49",
+   "Q857027",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26250779": [
+  [
+   "P2370",
+   "0.5058",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "784",
+   "Q1063786",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26267938": [],
+ "WD:Q26267944": [
+  [
+   "P2370",
+   "0.48513",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26267949": [
+  [
+   "P2370",
+   "225",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26267965": [
+  [
+   "P2370",
+   "66",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26267967": [
+  [
+   "P2370",
+   "4883.2",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26267974": [
+  [
+   "P2370",
+   "0.13",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26267980": [
+  [
+   "P2370",
+   "16187425.6896",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26268013": [
+  [
+   "P2370",
+   "315",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26268018": [
+  [
+   "P2370",
+   "1.917",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26268030": [
+  [
+   "P2370",
+   "0.03634",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26268034": [
+  [
+   "P2370",
+   "8515.72",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26268047": [
+  [
+   "P2370",
+   "28390",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q26484625": [],
+ "WD:Q2666092": [],
+ "WD:Q268847": [],
+ "WD:Q2718629": [
+  [
+   "P2370",
+   "0.0042333",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2738821": [
+  [
+   "P2370",
+   "25902068371200",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "24",
+   "Q1194852",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00273785078",
+   "Q531",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2780050": [],
+ "WD:Q2784622": [
+  [
+   "P2370",
+   "1.949036",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "864",
+   "Q1630774",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q12137169",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.949036",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.9745",
+   "Q70423709",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "5.8471",
+   "Q12137169",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "239",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA239"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q27861986": [
+  [
+   "P2370",
+   "299792.458",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q909315",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q27861987": [
+  [
+   "P2442",
+   "0.000001",
+   "Q909315",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q27897671": [],
+ "WD:Q27903055": [],
+ "WD:Q27926203": [
+  [
+   "P2370",
+   "229.8",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q27973293": [],
+ "WD:Q2800364": [],
+ "WD:Q280164": [
+  [
+   "P2370",
+   "1.8288",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q28171715": [
+  [
+   "P2370",
+   "1.8288",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q28477831": [
+  [
+   "P2370",
+   "3500",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q28700933": [],
+ "WD:Q28752248": [],
+ "WD:Q2880682": [
+  [
+   "P2370",
+   "0.278635",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2936398": [
+  [
+   "P2370",
+   "1.555",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2963205": [
+  [
+   "P2370",
+   "0.333333333333333333",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q2976558": [],
+ "WD:Q30093538": [],
+ "WD:Q30093561": [],
+ "WD:Q30093568": [],
+ "WD:Q30093580": [],
+ "WD:Q30093584": [
+  [
+   "P2370",
+   "3600",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q30093587": [],
+ "WD:Q30095434": [],
+ "WD:Q30095464": [],
+ "WD:Q30102982": [],
+ "WD:Q30325502": [
+  [
+   "P2442",
+   "2000",
+   "Q6502030",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q30331625": [],
+ "WD:Q30332150": [],
+ "WD:Q3055316": [],
+ "WD:Q31842363": [
+  [
+   "P2370",
+   "17400",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3195007": [
+  [
+   "P2370",
+   "1.818181818181818",
+   "Q11573",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://www.convertunits.com/info/ken"
+    ],
+    [
+     "",
+     "",
+     "https://art-design-glossary.musabi.ac.jp/ken/"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "6",
+   "Q931805",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3199750": [],
+ "WD:Q3221356": [
+  [
+   "P2370",
+   "0.000000000000000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q3270676",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q115533751",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q32318020": [],
+ "WD:Q32318684": [],
+ "WD:Q3267417": [
+  [
+   "P2370",
+   "1000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192.2373339",
+   "1",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3270676": [
+  [
+   "P2370",
+   "0.000000000000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q6003257",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q3221356",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3277907": [
+  [
+   "P2370",
+   "1000000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192237333.9",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3277915": [
+  [
+   "P2370",
+   "1000000000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192237333900",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3277919": [
+  [
+   "P2370",
+   "1000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192237.3339",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q32947770": [],
+ "WD:Q3331719": [
+  [
+   "P2370",
+   "0.01",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000001",
+   "Q35852",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100",
+   "Q2489298",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1076",
+   "Q857027",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q335320": [
+  [
+   "P2370",
+   "0.022225",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3356258": [
+  [
+   "P2370",
+   "1.851",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q7235735",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "4",
+   "Q25915550",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "8",
+   "Q2311363",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "24",
+   "Q15838121",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "96",
+   "Q25906460",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q1645966",
+   "normal",
+   [
+    [
+     "Q24498516",
+     "",
+     "https://www.wikidata.org/wiki/Q24498516"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q3376227": [],
+ "WD:Q3421309": [
+  [
+   "P2370",
+   "69911000",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3428388": [],
+ "WD:Q105795634": [
+  [
+   "P2370",
+   "0.00035146",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.013837",
+   "Q61771670",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q105795636": [
+  [
+   "P2442",
+   "12",
+   "Q105795634",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q10581094": [],
+ "WD:Q105828311": [
+  [
+   "P2370",
+   "25.29295",
+   "Q25343",
+   "normal",
+   [
+    [
+     "Q105816031",
+     "",
+     "https://www.wikidata.org/wiki/Q105816031"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.000009765625",
+   "Q232291",
+   "normal",
+   [
+    [
+     "Q105816031",
+     "",
+     "https://www.wikidata.org/wiki/Q105816031"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q105828431": [
+  [
+   "P2370",
+   "0.762",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2.5",
+   "Q100064794",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2.5",
+   "Q3710",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q105828564": [
+  [
+   "P2370",
+   "0.3048",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1",
+   "Q61749573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q100335456",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1067722": [
+  [
+   "P2370",
+   "0.000333",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q10688342": [],
+ "WD:Q10723978": [],
+ "WD:Q107710342": [
+  [
+   "P2370",
+   "5.029",
+   "Q178674",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000001",
+   "Q1165588",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q108129205": [],
+ "WD:Q108167414": [],
+ "WD:Q10829190": [],
+ "WD:Q10839915": [],
+ "WD:Q10861742": [],
+ "WD:Q108898959": [
+  [
+   "P2370",
+   "1.48",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "5",
+   "Q3774493",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q108901138": [
+  [
+   "P2370",
+   "0.030303",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q931805",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q108901181": [
+  [
+   "P2370",
+   "0.03715",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3.715",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q108901203": [
+  [
+   "P2370",
+   "0.0333333",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q10929095": [],
+ "WD:Q110065072": [
+  [
+   "P2370",
+   "54",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q110070623": [],
+ "WD:Q110547": [
+  [
+   "P2370",
+   "1.705",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2",
+   "Q16878358",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11061003": [
+  [
+   "P2370",
+   "0.000000000001",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000002471054",
+   "Q81292",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000000001076391",
+   "Q857027",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000001000000",
+   "Q2489298",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000001",
+   "Q2737347",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000001195990",
+   "Q1550511",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000015500",
+   "Q1063786",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1550.031",
+   "Q39462789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11061005": [
+  [
+   "P2370",
+   "0.000000000000000001",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11061305": [],
+ "WD:Q111235886": [
+  [
+   "P2370",
+   "135",
+   "Q25343",
+   "normal",
+   [
+    [
+     "Q642074",
+     "",
+     "https://www.wikidata.org/wiki/Q642074"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q111235955": [
+  [
+   "P2370",
+   "106",
+   "Q25343",
+   "normal",
+   [
+    [
+     "Q642074",
+     "",
+     "https://www.wikidata.org/wiki/Q642074"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q11137119": [],
+ "WD:Q11138808": [],
+ "WD:Q11152881": [],
+ "WD:Q11152918": [],
+ "WD:Q111675397": [],
+ "WD:Q111793445": [],
+ "WD:Q1132125": [],
+ "WD:Q11356846": [],
+ "WD:Q113613200": [
+  [
+   "P2370",
+   "6172.84",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q113613331": [
+  [
+   "P2370",
+   "4444.44",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1136666": [],
+ "WD:Q114002440": [],
+ "WD:Q114002534": [],
+ "WD:Q114002568": [
+  [
+   "P2370",
+   "60",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q114002639": [],
+ "WD:Q114002688": [],
+ "WD:Q114002734": [],
+ "WD:Q3434106": [],
+ "WD:Q3499947": [
+  [
+   "P2370",
+   "777070000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.08213552361",
+   "Q531",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3511220": [],
+ "WD:Q3654600": [],
+ "WD:Q3774493": [
+  [
+   "P2370",
+   "0.2957",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q1645564",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "16",
+   "Q25907674",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.0002",
+   "Q2118176",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0016",
+   "Q25909370",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.2",
+   "Q108898959",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.96",
+   "Q7235735",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "4",
+   "Q51885434",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q3774562": [
+  [
+   "P2370",
+   "647497.027584",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "160",
+   "Q81292",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3785200": [
+  [
+   "P2370",
+   "5036",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2",
+   "Q251545",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3809228": [],
+ "WD:Q3814202": [],
+ "WD:Q39362962": [
+  [
+   "P2370",
+   "0.00000002540000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000000002540000",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000002540000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000000001578283",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000002540000",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00002540000",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000008333333",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000001000000",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000002777778",
+   "Q482798",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000000008231579",
+   "Q12129",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000000000000000002684782",
+   "Q531",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000002540000",
+   "Q200323",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.02540000",
+   "Q175821",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39462789": [
+  [
+   "P2370",
+   "0.0000000000000006451484",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000006451484",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000001594225",
+   "Q81292",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00000000000000000006451484",
+   "Q35852",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000000006944444",
+   "Q857027",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000006451484",
+   "Q712226",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000002490977",
+   "Q232291",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000006451484",
+   "Q2489298",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000006451484",
+   "Q2737347",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0006451484",
+   "Q11061003",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000007716049",
+   "Q1550511",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000010",
+   "Q1063786",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3951542": [],
+ "WD:Q3951942": [],
+ "WD:Q39706616": [
+  [
+   "P2370",
+   "185.2",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39706694": [
+  [
+   "P2370",
+   "219.456",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39708248": [
+  [
+   "P2370",
+   "1000000000000",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39708821": [
+  [
+   "P2370",
+   "0.2286",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39709980": [
+  [
+   "P2370",
+   "0.00774192",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39710113": [
+  [
+   "P2370",
+   "12.958174",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q39710583": [
+  [
+   "P2370",
+   "1.48644864",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q3981603": [],
+ "WD:Q3992934": [],
+ "WD:Q4059455": [
+  [
+   "P2442",
+   "10",
+   "Q7235735",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4112014": [
+  [
+   "P2442",
+   "0.25",
+   "Q521994",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4154554": [],
+ "WD:Q421719": [],
+ "WD:Q42593": [
+  [
+   "P2370",
+   "1",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q2115190",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q141150486",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q141150449",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q2561163",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00001",
+   "Q2301952",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q42764": [
+  [
+   "P2370",
+   "10000",
+   "Q11573",
+   "normal",
+   [
+    [
+     "",
+     "18",
+     "https://www.doria.fi/bitstream/handle/10024/132346/tie755.pdf?sequence=1#page=23"
+    ],
+    [
+     "",
+     "",
+     "https://jkorpela.fi/yksikot/6.1.html"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q4329200": [],
+ "WD:Q4347344": [
+  [
+   "P2370",
+   "2",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4347407": [
+  [
+   "P2370",
+   "4",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4389960": [
+  [
+   "P2370",
+   "3.0303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q931805",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4430129": [],
+ "WD:Q4443074": [
+  [
+   "P2370",
+   "0.325",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4445752": [
+  [
+   "P2442",
+   "220",
+   "Q81292",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4514998": [
+  [
+   "P2370",
+   "0.1778",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "4",
+   "Q2121867",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.25",
+   "Q1172583",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "7",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q467321": [],
+ "WD:Q4675073": [
+  [
+   "P2442",
+   "10240",
+   "Q1550511",
+   "normal",
+   [
+    [
+     "",
+     "",
+     "https://archive.org/details/glossaryofwordsu16holluoft/page/2/mode/2up"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q4713406": [
+  [
+   "P2370",
+   "1.60",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q471978": [],
+ "WD:Q4833554": [],
+ "WD:Q48440": [
+  [
+   "P2370",
+   "695700000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "695700",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.00465047",
+   "Q1811",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "432288",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000735355",
+   "Q531",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000225461",
+   "Q12129",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "109",
+   "Q1155470",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4861171": [
+  [
+   "P2370",
+   "0.0085",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.333",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q4940098": [
+  [
+   "P2370",
+   "35",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q495983": [
+  [
+   "P2370",
+   "2756.25",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q498279": [],
+ "WD:Q4992215": [],
+ "WD:Q5019825": [],
+ "WD:Q5035182": [],
+ "WD:Q5121670": [
+  [
+   "P2370",
+   "0.0000000005067075",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5150194": [
+  [
+   "P2370",
+   "0.0011684",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5195294": [],
+ "WD:Q521994": [
+  [
+   "P2442",
+   "4",
+   "Q4112014",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5242756": [],
+ "WD:Q5249167": [
+  [
+   "P2370",
+   "40.5057",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q535394": [],
+ "WD:Q5477816": [
+  [
+   "P2370",
+   "9",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5494093": [],
+ "WD:Q552299": [
+  [
+   "P2370",
+   "20.11684",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "22",
+   "Q482798",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.02011684",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "20.11684",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.012500",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2011.684",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "20116.84",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "66",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "792",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000006519424",
+   "Q12129",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.000000000000002126352",
+   "Q531",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "201.1684",
+   "Q200323",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01085528",
+   "Q39359957",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.1",
+   "Q494083",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0041667",
+   "Q39360235",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0036207",
+   "Q39360471",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01086222",
+   "Q39380159",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0041642",
+   "Q39363132",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.003618428",
+   "Q39363209",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "4",
+   "Q1165588",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5564114": [
+  [
+   "P2370",
+   "5715",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5592098": [],
+ "WD:Q5610850": [
+  [
+   "P2370",
+   "203",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5619428": [
+  [
+   "P2370",
+   "101.171",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q56277910": [
+  [
+   "P2370",
+   "0.0003333333333333333333333",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q56294502": [
+  [
+   "P2370",
+   "1358.37",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q56296868": [],
+ "WD:Q5696515": [
+  [
+   "P2370",
+   "100",
+   "Q712226",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5726364": [],
+ "WD:Q5790214": [
+  [
+   "P2370",
+   "0.104365",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5835793": [
+  [
+   "P2370",
+   "898.4560",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.25",
+   "Q1025779",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.5",
+   "Q251545",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1458",
+   "Q70103189",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5974056": [
+  [
+   "P2370",
+   "2200",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2.2",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q5999460": [
+  [
+   "P2370",
+   "528.42",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6003257": [
+  [
+   "P2370",
+   "0.000000000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q208788",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q3270676",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6016362": [],
+ "WD:Q6034654": [
+  [
+   "P2370",
+   "65",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q60760152": [
+  [
+   "P2370",
+   "40075017",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "40075.017",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q60847677": [],
+ "WD:Q61356727": [],
+ "WD:Q6144634": [
+  [
+   "P2370",
+   "0.05715",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q61749562": [
+  [
+   "P2370",
+   "1609.347",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "5280",
+   "Q61749573",
+   "preferred",
+   [
+    [
+     "Q61750231",
+     "C-20",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.609",
+   "Q828224",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-20",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "8",
+   "Q100054009",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q61749573": [
+  [
+   "P2370",
+   "0.3048006",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-9",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ],
+    [
+     "Q26711932",
+     "17",
+     "https://www.wikidata.org/wiki/Q26711932"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q61750260": [
+  [
+   "P2370",
+   "1609.344",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1760",
+   "Q61756607",
+   "normal",
+   [
+    [
+     "Q26711932",
+     "",
+     "https://www.wikidata.org/wiki/Q26711932"
+    ],
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "5280",
+   "Q61771602",
+   "normal",
+   [
+    [
+     "Q26711932",
+     "",
+     "https://www.wikidata.org/wiki/Q26711932"
+    ],
+    [
+     "Q61750231",
+     "C-20",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "63360",
+   "Q61771670",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "160934.4",
+   "Q174728",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.609344",
+   "Q828224",
+   "normal",
+   [
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q61756607": [
+  [
+   "P2370",
+   "0.9144",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q26711932",
+     "",
+     "https://www.wikidata.org/wiki/Q26711932"
+    ],
+    [
+     "Q61750231",
+     "C-20",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ],
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "3",
+   "Q61771602",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "36",
+   "Q61771670",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q61769985": [
+  [
+   "P2370",
+   "0.914402",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61770527",
+     "169",
+     "https://www.wikidata.org/wiki/Q61770527"
+    ]
+   ]
+  ],
+  [
+   "P2370",
+   "0.91440183",
+   "Q11573",
+   "preferred",
+   [
+    [
+     "Q61750160",
+     "",
+     "https://www.wikidata.org/wiki/Q61750160"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "3",
+   "Q61749573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q61771602": [
+  [
+   "P2370",
+   "0.3048",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-20",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ],
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "12",
+   "Q61771670",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.3333333",
+   "Q61756607",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.0001893939",
+   "Q61750260",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "30.48",
+   "Q174728",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.3048",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q61771670": [
+  [
+   "P2370",
+   "0.0254",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750160",
+     "",
+     "https://www.wikidata.org/wiki/Q61750160"
+    ],
+    [
+     "Q61771739",
+     "",
+     "https://www.wikidata.org/wiki/Q61771739"
+    ],
+    [
+     "Q61750231",
+     "C-20",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2.54",
+   "Q174728",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-8",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ],
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q61792336": [
+  [
+   "P2370",
+   "0.2011684",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-9",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.66",
+   "Q61749573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-9",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q61793679": [
+  [
+   "P2370",
+   "20.1168",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q61794388": [
+  [
+   "P2370",
+   "1.8288",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "6",
+   "Q61771602",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q61794766": [
+  [
+   "P2370",
+   "20.11684",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-9",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "66",
+   "Q61749573",
+   "normal",
+   [
+    [
+     "Q61750231",
+     "C-9",
+     "https://www.wikidata.org/wiki/Q61750231"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "4",
+   "Q12145303",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q61794946": [
+  [
+   "P2370",
+   "201.168",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.201168",
+   "Q828224",
+   "normal",
+   [
+    [
+     "Q61793743",
+     "",
+     "https://www.wikidata.org/wiki/Q61793743"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q6182109": [
+  [
+   "P2370",
+   "2000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6360474": [],
+ "WD:Q640811": [],
+ "WD:Q6432930": [],
+ "WD:Q64831044": [
+  [
+   "P2370",
+   "0.025",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "25",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.9843",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q649848": [
+  [
+   "P2442",
+   "10",
+   "Q2397915",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.01",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6502030": [
+  [
+   "P2370",
+   "0.5",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6502423": [
+  [
+   "P2370",
+   "1.828803658",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "6",
+   "Q61749573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q65245705": [],
+ "WD:Q654875": [
+  [
+   "P2370",
+   "500",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "216",
+   "Q25207808",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.42",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q660818": [
+  [
+   "P2370",
+   "5150",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "24",
+   "Q494083",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6667379": [
+  [
+   "P2370",
+   "6.096",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q669931": [
+  [
+   "P2370",
+   "10926.512",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2400",
+   "Q26221041",
+   "normal",
+   [
+    [
+     "Q24397194",
+     "",
+     "https://www.wikidata.org/wiki/Q24397194"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "21600",
+   "Q26250779",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "117600",
+   "Q857027",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2",
+   "Q4515006",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1.092540",
+   "Q35852",
+   "normal",
+   [
+    [
+     "Q104908195",
+     "",
+     "https://www.wikidata.org/wiki/Q104908195"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q6754534": [],
+ "WD:Q6824322": [
+  [
+   "P2370",
+   "0.3",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6824325": [
+  [
+   "P2370",
+   "1500",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.9320568",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q6961037": [
+  [
+   "P2370",
+   "180",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q70103189": [
+  [
+   "P2370",
+   "0.6987",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q70277049": [
+  [
+   "P2370",
+   "0.32483943186882723869591261039616",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q7137383",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "144",
+   "Q1630774",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "324.83943186882723869591261039616",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.32483943186882723869591261039616",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "32.483943186882723869591261039616",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1.141347",
+   "Q70429730",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "1",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA1"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "147.765",
+   "Q1630774",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q70280567": [
+  [
+   "P2370",
+   "0.31385354274937454",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Maß- und Gewichtsbuch",
+     "320",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA320"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.3138534975",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q70280112",
+     "77",
+     "https://www.wikidata.org/wiki/Q70280112"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.255414",
+   "Q70281647",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "32",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA32"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "1.07536",
+   "Q70283580",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "12",
+     "https://books.google.com/books?id=4p07AAAAcAAJ&pg=PA12"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "139.13",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXX",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ],
+    [
+     "Maß- und Gewichtsbuch",
+     "320",
+     "https://books.google.com/books?id=1Eo7AAAAcAAJ&pg=PA320"
+    ],
+    [
+     "Q70280112",
+     "77",
+     "https://www.wikidata.org/wiki/Q70280112"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "144",
+   "Q70291320",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70287725": [
+  [
+   "P2442",
+   "295.65125",
+   "Q1630774",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "25.5",
+   "Q70288299",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q70288299": [
+  [
+   "P2442",
+   "0.08333333333333333333333333",
+   "Q70280567",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "0.0392156862745098",
+   "Q70287725",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "12",
+   "Q70291320",
+   "normal",
+   [
+    [
+     "Taschenbuch der Maass- und Gewichtskunde",
+     "XXXI",
+     "https://books.google.com/books?id=4p07AAAAcAAJ"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q7061741": [
+  [
+   "P2370",
+   "2.4",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q706688": [
+  [
+   "P2370",
+   "3.3057851239669",
+   "Q25343",
+   "preferred",
+   [
+    [
+     "",
+     "",
+     "https://www.convertunits.com/info/pyeong"
+    ],
+    [
+     "",
+     "",
+     "https://www.convertunits.com/info/tsubo"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "2",
+   "Q11578854",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q7137383": [
+  [
+   "P2370",
+   "0.027",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q1630774",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "27.06995265573560322465938419968",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0833333333333333333",
+   "Q12137169",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q717310": [
+  [
+   "P2370",
+   "5754.64",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q717727": [
+  [
+   "P2370",
+   "400",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q7235735": [
+  [
+   "P2370",
+   "0.3083",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "16",
+   "Q25906460",
+   "normal",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "4",
+   "Q15838121",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "5",
+   "Q15838121",
+   "deprecated",
+   [
+    [
+     "Q45277064",
+     "",
+     "https://www.wikidata.org/wiki/Q45277064"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q7263286": [],
+ "WD:Q72732005": [],
+ "WD:Q7286255": [],
+ "WD:Q7565877": [],
+ "WD:Q757634": [
+  [
+   "P2370",
+   "0.0003",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.3",
+   "Q174789",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q7616207": [
+  [
+   "P2370",
+   "0.0508",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q7629136": [],
+ "WD:Q7647102": [],
+ "WD:Q7688036": [],
+ "WD:Q769996": [
+  [
+   "P2370",
+   "0.00451165812456",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q2407803",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q7706296": [],
+ "WD:Q811079": [
+  [
+   "P2370",
+   "5163",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "40",
+   "Q1710835",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q816343": [
+  [
+   "P2442",
+   "40",
+   "Q25906460",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2.5",
+   "Q7235735",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q8207839": [],
+ "WD:Q836651": [
+  [
+   "P2370",
+   "666.66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q844338": [
+  [
+   "P2370",
+   "100",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.06213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q848856": [
+  [
+   "P2370",
+   "10",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10.936129599999999",
+   "Q482798",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "32.808388799999995911",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "393.70066560000003619",
+   "Q218593",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q854546": [
+  [
+   "P2370",
+   "1000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371.1922373339",
+   "Q253276",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q859603": [
+  [
+   "P2370",
+   "1358",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "20",
+   "Q1136666",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q863542": [],
+ "WD:Q903028": [],
+ "WD:Q903313": [],
+ "WD:Q903327": [
+  [
+   "P2370",
+   "0.595",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q909315": [
+  [
+   "P2370",
+   "299792458",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q92189276": [],
+ "WD:Q931805": [
+  [
+   "P2370",
+   "0.30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q935614": [
+  [
+   "P2370",
+   "1600",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q9377718": [],
+ "WD:Q9391048": [],
+ "WD:Q94921": [
+  [
+   "P2370",
+   "384399000",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q96028062": [],
+ "WD:Q964852": [],
+ "WD:Q973336": [
+  [
+   "P2370",
+   "100000",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q97958628": [
+  [
+   "P2370",
+   "0.3048006",
+   "Q1807432",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.3048000",
+   "Q1807432",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q98436329": [],
+ "WD:Q989907": [],
+ "WD:Q997297": [
+  [
+   "P2370",
+   "1.67",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q114002897": [],
+ "WD:Q114002930": [],
+ "WD:Q114002955": [],
+ "WD:Q114002974": [
+  [
+   "P2370",
+   "3600",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q114002998": [],
+ "WD:Q11410513": [
+  [
+   "P2370",
+   "991.736",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "300",
+   "Q23931147",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11418252": [],
+ "WD:Q11449431": [],
+ "WD:Q11458676": [
+  [
+   "P2370",
+   "1.818",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2370",
+   "1.515",
+   "Q11573",
+   "deprecated",
+   []
+  ]
+ ],
+ "WD:Q11491445": [
+  [
+   "P2370",
+   "10",
+   "Q175821",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11524325": [
+  [
+   "P2370",
+   "46755",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q115359910": [
+  [
+   "P2370",
+   "1000000000000000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192237333900000000",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q10543042",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q115533776",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000",
+   "Q3277915",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q115533751": [
+  [
+   "P2370",
+   "0.000000000000000000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q3221356",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q115533764",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q115533764": [
+  [
+   "P2370",
+   "0.000000000000000000000000000001",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0000000000000000000000000000000006213711922373339",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q115533751",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q115533776": [
+  [
+   "P2370",
+   "1000000000000000000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q115359910",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000",
+   "Q10543042",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000",
+   "Q3277915",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000",
+   "Q3277907",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000",
+   "Q3277919",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000",
+   "Q3267417",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000",
+   "Q854546",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000",
+   "Q1054140",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000",
+   "Q828224",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100000000000000000000000000000",
+   "Q848856",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000000000000000000000000000",
+   "Q844338",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "10000000000000000000000000000000",
+   "Q200323",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "100000000000000000000000000000000",
+   "Q174728",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000",
+   "Q174789",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000",
+   "Q175821",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000",
+   "Q178674",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000",
+   "Q192274",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000000",
+   "Q208788",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000000000",
+   "Q6003257",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000000000000",
+   "Q3270676",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000000000000000",
+   "Q3221356",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000000000000000000",
+   "Q115533751",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000000000000000000000000000000000000000000000000000000000000",
+   "Q115533764",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "621371192237333900000000000",
+   "Q253276",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1093613298337707664000000000000",
+   "Q482798",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3280839895013122992000000000000",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "39370078740157475904000000000000",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11578854": [
+  [
+   "P2370",
+   "1.62",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1164368": [],
+ "WD:Q1164756": [
+  [
+   "P2370",
+   "2",
+   "Q25343",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1165799": [
+  [
+   "P2370",
+   "0.0000254",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.001",
+   "Q218593",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11664412": [
+  [
+   "P2442",
+   "100",
+   "Q836651",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q116890003": [],
+ "WD:Q116940467": [],
+ "WD:Q1170886": [
+  [
+   "P2370",
+   "9062.08",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1172583": [
+  [
+   "P2370",
+   "0.7112",
+   "Q11573",
+   "normal",
+   [
+    [
+     "Q43414082",
+     "",
+     "https://www.wikidata.org/wiki/Q43414082"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "16",
+   "Q2121867",
+   "normal",
+   [
+    [
+     "Q24334918",
+     "",
+     "https://www.wikidata.org/wiki/Q24334918"
+    ],
+    [
+     "Q26268318",
+     "",
+     "https://www.wikidata.org/wiki/Q26268318"
+    ],
+    [
+     "Q43414082",
+     "",
+     "https://www.wikidata.org/wiki/Q43414082"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "28",
+   "Q218593",
+   "normal",
+   [
+    [
+     "Q24334918",
+     "",
+     "https://www.wikidata.org/wiki/Q24334918"
+    ],
+    [
+     "Q26268318",
+     "",
+     "https://www.wikidata.org/wiki/Q26268318"
+    ],
+    [
+     "Q43414082",
+     "",
+     "https://www.wikidata.org/wiki/Q43414082"
+    ]
+   ]
+  ],
+  [
+   "P2442",
+   "4",
+   "Q4514998",
+   "normal",
+   [
+    [
+     "Q26268318",
+     "",
+     "https://www.wikidata.org/wiki/Q26268318"
+    ]
+   ]
+  ]
+ ],
+ "WD:Q11774510": [],
+ "WD:Q11777874": [
+  [
+   "P2370",
+   "1.01646",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1182218": [
+  [
+   "P2370",
+   "0.01741458",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q118246494": [
+  [
+   "P2370",
+   "0.3",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "12",
+   "Q64831044",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.9843",
+   "Q3710",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "30",
+   "Q174728",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1185752": [
+  [
+   "P2370",
+   "109.09091",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "360",
+   "Q931805",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11888727": [
+  [
+   "P2442",
+   "7.5",
+   "Q828224",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11905096": [],
+ "WD:Q11906933": [
+  [
+   "P2370",
+   "23325",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1194852": [
+  [
+   "P2370",
+   "1079252848800",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "60",
+   "Q1328525",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q11998167": [],
+ "WD:Q12031561": [],
+ "WD:Q12033191": [],
+ "WD:Q12045246": [],
+ "WD:Q12047459": [
+  [
+   "P2370",
+   "12756000",
+   "Q192624",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1207363": [],
+ "WD:Q12096774": [],
+ "WD:Q12122300": [
+  [
+   "P2370",
+   "2133.6",
+   "Q11573",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "1000",
+   "Q2018709",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "3000",
+   "Q1172583",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "2",
+   "Q207733",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q12170198": [
+  [
+   "P2370",
+   "3.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "Q11573",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1220750": [],
+ "WD:Q12233980": [
+  [
+   "P2370",
+   "175",
+   "Q25343",
+   "normal",
+   []
+  ],
+  [
+   "P2442",
+   "0.0416666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+   "Q1399890",
+   "normal",
+   []
+  ]
+ ],
+ "WD:Q1229410": []
+}

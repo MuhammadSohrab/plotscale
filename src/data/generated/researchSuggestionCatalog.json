@@ -654,7 +654,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:7",
         "unitConcept": "bigha Bengal/Bangladesh",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Bangladesh/West Bengal",
         "hasConflict": false,
@@ -670,7 +670,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:8",
         "unitConcept": "katha Bengal/Bangladesh",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Bangladesh/West Bengal/Kolkata",
         "hasConflict": false,
@@ -768,8 +768,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:23",
         "unitConcept": "bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Bangladesh",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!23",
@@ -780,8 +780,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:24",
         "unitConcept": "katha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Bangladesh",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!24",
@@ -817,11 +817,10 @@
     "name": "Additional researched unit candidates — BD",
     "candidateCount": 38,
     "roleCounts": {
-      "family_member_candidate": 20,
+      "family_member_candidate": 22,
       "alias_candidate": 4,
       "ambiguous_reference_only": 1,
-      "relationship_candidate": 11,
-      "standalone_local_unit_candidate": 2
+      "relationship_candidate": 11
     },
     "hasConflicts": true,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -1314,7 +1313,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:41",
         "unitConcept": "bu Chinese pace",
-        "dimension": "area",
+        "dimension": "length",
         "role": "family_member_candidate",
         "locationLabel": "China",
         "hasConflict": false,
@@ -2066,7 +2065,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:47",
         "unitConcept": "skæppe Denmark",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Denmark",
         "hasConflict": false,
@@ -2350,8 +2349,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:74",
         "unitConcept": "square rode Denmark",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Denmark",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!74",
@@ -2364,10 +2363,9 @@
     "candidateCount": 44,
     "roleCounts": {
       "historical_geometric_candidate": 29,
-      "family_member_candidate": 6,
+      "family_member_candidate": 7,
       "non_geometric_reference_only": 5,
-      "relationship_candidate": 3,
-      "measuring_tool_candidate": 1
+      "relationship_candidate": 3
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -2450,8 +2448,8 @@
       {
         "sourceRecordId": "land_unit_presets:units:102",
         "unitConcept": "feddan",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "alias_candidate",
         "locationLabel": "EG",
         "hasConflict": false,
         "sourceLocator": "land_unit_presets.xlsx#units!102",
@@ -2464,8 +2462,8 @@
       {
         "sourceRecordId": "land_unit_presets:units:103",
         "unitConcept": "qirat",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "alias_candidate",
         "locationLabel": "EG",
         "hasConflict": false,
         "sourceLocator": "land_unit_presets.xlsx#units!103",
@@ -2478,8 +2476,8 @@
       {
         "sourceRecordId": "land_unit_presets:units:104",
         "unitConcept": "sahm",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "EG",
         "hasConflict": false,
         "sourceLocator": "land_unit_presets.xlsx#units!104",
@@ -2604,7 +2602,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:96",
         "unitConcept": "khet",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "Ancient Egypt",
         "hasConflict": false,
@@ -2628,7 +2626,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:98",
         "unitConcept": "dira length",
-        "dimension": "area",
+        "dimension": "length",
         "role": "family_member_candidate",
         "locationLabel": "Egypt/Arabic contexts",
         "hasConflict": false,
@@ -2642,8 +2640,8 @@
     "candidateCount": 19,
     "roleCounts": {
       "historical_geometric_candidate": 6,
-      "family_member_candidate": 7,
-      "measuring_tool_candidate": 3,
+      "family_member_candidate": 8,
+      "alias_candidate": 2,
       "relationship_candidate": 3
     },
     "hasConflicts": false,
@@ -3017,8 +3015,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:65",
         "unitConcept": "gasha",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Ethiopia",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!65",
@@ -3030,9 +3028,8 @@
     "name": "Additional researched unit candidates — ET",
     "candidateCount": 6,
     "roleCounts": {
-      "family_member_candidate": 2,
-      "historical_geometric_candidate": 3,
-      "measuring_tool_candidate": 1
+      "family_member_candidate": 3,
+      "historical_geometric_candidate": 3
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -3458,7 +3455,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:unit_master:94",
         "unitConcept": "perche",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France",
         "hasConflict": false,
@@ -3486,7 +3483,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:sizescom_extracts:23",
         "unitConcept": "perche",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France",
         "hasConflict": false,
@@ -3526,7 +3523,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:country_locality:30",
         "unitConcept": "perche",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France",
         "hasConflict": false,
@@ -3540,7 +3537,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:length_units:23",
         "unitConcept": "perche",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France",
         "hasConflict": false,
@@ -3606,7 +3603,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:europe_historical:23",
         "unitConcept": "perche",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France",
         "hasConflict": false,
@@ -3621,7 +3618,7 @@
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:68",
         "unitConcept": "perche",
         "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "role": "family_member_candidate",
         "locationLabel": "France",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!68",
@@ -3644,7 +3641,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:location_estimates:24",
         "unitConcept": "arpent length Paris",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France",
         "hasConflict": false,
@@ -3669,9 +3666,8 @@
     "name": "Additional researched unit candidates — FR",
     "candidateCount": 25,
     "roleCounts": {
-      "family_member_candidate": 4,
-      "historical_geometric_candidate": 20,
-      "measuring_tool_candidate": 1
+      "family_member_candidate": 5,
+      "historical_geometric_candidate": 20
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -3971,7 +3967,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:unit_master:17",
         "unitConcept": "rod / pole / perch",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -3987,7 +3983,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:unit_master:18",
         "unitConcept": "furlong",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4109,7 +4105,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:sizescom_extracts:3",
         "unitConcept": "furlong",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4323,7 +4319,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:country_locality:135",
         "unitConcept": "furlong",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4337,7 +4333,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:country_locality:136",
         "unitConcept": "rod / pole / perch",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4481,7 +4477,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:length_units:12",
         "unitConcept": "rod / pole / perch",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4497,7 +4493,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:length_units:13",
         "unitConcept": "furlong",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4665,7 +4661,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:europe_historical:8",
         "unitConcept": "rod / pole / perch",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4681,7 +4677,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:europe_historical:9",
         "unitConcept": "furlong",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "UK/US",
         "hasConflict": false,
@@ -4803,8 +4799,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:8",
         "unitConcept": "biswa",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Haryana/Punjab/Rajasthan/UK/HP",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!8",
@@ -4815,8 +4811,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:9",
         "unitConcept": "8 biswa bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Haryana/Punjab/Rajasthan/UK/HP",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!9",
@@ -4827,8 +4823,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:10",
         "unitConcept": "16 biswa bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Haryana/Punjab/Rajasthan/UK/HP",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!10",
@@ -4839,8 +4835,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:11",
         "unitConcept": "20 biswa bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Haryana/Punjab/Rajasthan/UK/HP",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!11",
@@ -5020,11 +5016,10 @@
     "name": "Additional researched unit candidates — GB",
     "candidateCount": 94,
     "roleCounts": {
-      "family_member_candidate": 15,
+      "family_member_candidate": 19,
       "historical_geometric_candidate": 57,
       "alias_candidate": 12,
       "relationship_candidate": 2,
-      "standalone_local_unit_candidate": 4,
       "measuring_tool_candidate": 4
     },
     "hasConflicts": false,
@@ -6618,7 +6613,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:unit_master:39",
         "unitConcept": "dhur from 8.25 ft laggi",
-        "dimension": "length",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -6897,7 +6892,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:country_locality:46",
         "unitConcept": "dhur from 8.25 ft laggi",
-        "dimension": "length",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -6931,7 +6926,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:9",
         "unitConcept": "chittauk",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -6947,7 +6942,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:10",
         "unitConcept": "cawnee",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -6963,7 +6958,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:13",
         "unitConcept": "bigha UP/Bihar/Jharkhand 20 biswa",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -6979,7 +6974,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:14",
         "unitConcept": "katha/biswa UP",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -6995,7 +6990,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:15",
         "unitConcept": "dhur from 8.25 ft laggi",
-        "dimension": "length",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -7011,7 +7006,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:27",
         "unitConcept": "bigha Assam",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -7027,7 +7022,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:28",
         "unitConcept": "katha Assam",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -7043,7 +7038,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:29",
         "unitConcept": "lecha/lessa",
-        "dimension": "length",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -7169,7 +7164,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:area_units:24",
         "unitConcept": "dhur from 8.25 ft laggi",
-        "dimension": "length",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -7346,7 +7341,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:southasia_detail:17",
         "unitConcept": "dhur from 8.25 ft laggi",
-        "dimension": "length",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India",
         "hasConflict": false,
@@ -7545,8 +7540,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:location_estimates:6",
         "unitConcept": "bigha UP/Bihar/Jharkhand 20 biswa",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "India",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Location_Estimates!6",
@@ -7569,8 +7564,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:location_estimates:8",
         "unitConcept": "dhur from 8.25 ft laggi",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "India",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Location_Estimates!8",
@@ -7606,13 +7601,12 @@
     "name": "Additional researched unit candidates — IN",
     "candidateCount": 153,
     "roleCounts": {
-      "family_member_candidate": 74,
+      "family_member_candidate": 76,
       "historical_geometric_candidate": 27,
       "alias_candidate": 15,
       "relationship_candidate": 33,
       "ambiguous_reference_only": 1,
-      "standalone_local_unit_candidate": 1,
-      "measuring_tool_candidate": 2
+      "standalone_local_unit_candidate": 1
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -8086,7 +8080,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:unit_master:64",
         "unitConcept": "shaku",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Japan",
         "hasConflict": false,
@@ -8112,7 +8106,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:sizescom_extracts:18",
         "unitConcept": "shaku",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Japan",
         "hasConflict": false,
@@ -8224,7 +8218,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:country_locality:72",
         "unitConcept": "shaku",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Japan",
         "hasConflict": false,
@@ -8254,7 +8248,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:length_units:18",
         "unitConcept": "shaku",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Japan",
         "hasConflict": false,
@@ -8402,7 +8396,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:47",
         "unitConcept": "shaku",
-        "dimension": "area",
+        "dimension": "length",
         "role": "family_member_candidate",
         "locationLabel": "Japan",
         "hasConflict": false,
@@ -9028,7 +9022,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:research_advanced:3",
         "unitConcept": "toise",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "France/Switzerland/Portugal",
         "hasConflict": false,
@@ -9722,7 +9716,7 @@
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:24",
         "unitConcept": "hath",
         "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "role": "family_member_candidate",
         "locationLabel": "India/Nepal",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!24",
@@ -9735,7 +9729,7 @@
     "candidateCount": 5,
     "roleCounts": {
       "alias_candidate": 4,
-      "measuring_tool_candidate": 1
+      "family_member_candidate": 1
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -9770,8 +9764,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:converter_index:590",
         "unitConcept": "sarsai / square karam — India / Pakistan Punjab and Haryana canal-colony standard",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "India / Pakistan",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Converter_Index!590",
@@ -9902,7 +9896,7 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:converter_index:601",
         "unitConcept": "bigha — India / Pakistan 60-inch karam standard",
-        "dimension": "length",
+        "dimension": "area",
         "role": "historical_geometric_candidate",
         "locationLabel": "India / Pakistan",
         "hasConflict": false,
@@ -9914,7 +9908,7 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:converter_index:602",
         "unitConcept": "katcha bigha — India / Pakistan 57.157-inch karam standard",
-        "dimension": "length",
+        "dimension": "area",
         "role": "historical_geometric_candidate",
         "locationLabel": "India / Pakistan",
         "hasConflict": false,
@@ -9926,7 +9920,7 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:converter_index:603",
         "unitConcept": "kanal — India / Pakistan 57.5-inch karam standard",
-        "dimension": "length",
+        "dimension": "area",
         "role": "historical_geometric_candidate",
         "locationLabel": "India / Pakistan",
         "hasConflict": false,
@@ -10134,7 +10128,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:16",
         "unitConcept": "bigha Punjab/Haryana",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India/Pakistan",
         "hasConflict": false,
@@ -10150,7 +10144,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:17",
         "unitConcept": "biswa Punjab/Haryana",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India/Pakistan",
         "hasConflict": false,
@@ -10166,7 +10160,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:18",
         "unitConcept": "biswansi",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India/Pakistan",
         "hasConflict": false,
@@ -10182,7 +10176,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:19",
         "unitConcept": "kanal",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India/Pakistan",
         "hasConflict": false,
@@ -10198,7 +10192,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:20",
         "unitConcept": "marla",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "India/Pakistan",
         "hasConflict": false,
@@ -10435,8 +10429,8 @@
     "name": "Additional researched multi-region unit candidates",
     "candidateCount": 48,
     "roleCounts": {
-      "measuring_tool_candidate": 2,
-      "family_member_candidate": 11,
+      "measuring_tool_candidate": 1,
+      "family_member_candidate": 12,
       "historical_geometric_candidate": 10,
       "relationship_candidate": 25
     },
@@ -12438,7 +12432,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:21",
         "unitConcept": "bigha Nepal Terai",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Nepal",
         "hasConflict": false,
@@ -12454,7 +12448,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:22",
         "unitConcept": "katha Nepal",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Nepal",
         "hasConflict": false,
@@ -12470,7 +12464,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:23",
         "unitConcept": "dhur Nepal",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Nepal",
         "hasConflict": false,
@@ -12486,7 +12480,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:24",
         "unitConcept": "ropani",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Nepal",
         "hasConflict": false,
@@ -12502,7 +12496,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:25",
         "unitConcept": "aana",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Nepal",
         "hasConflict": false,
@@ -12518,7 +12512,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:26",
         "unitConcept": "paisa",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Nepal",
         "hasConflict": false,
@@ -12836,8 +12830,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:26",
         "unitConcept": "kattha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Nepal Terai",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!26",
@@ -12993,10 +12987,9 @@
     "name": "Additional researched unit candidates — NP",
     "candidateCount": 69,
     "roleCounts": {
-      "family_member_candidate": 29,
+      "family_member_candidate": 30,
       "alias_candidate": 7,
-      "relationship_candidate": 32,
-      "standalone_local_unit_candidate": 1
+      "relationship_candidate": 32
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -13912,7 +13905,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:research_advanced:6",
         "unitConcept": "stânjen",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "Romania",
         "hasConflict": false,
@@ -13924,7 +13917,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:research_advanced:7",
         "unitConcept": "cot Moldavia",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "Romania",
         "hasConflict": false,
@@ -13936,7 +13929,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:research_advanced:8",
         "unitConcept": "cot Wallachia",
-        "dimension": "area",
+        "dimension": "length",
         "role": "historical_geometric_candidate",
         "locationLabel": "Romania",
         "hasConflict": false,
@@ -14351,7 +14344,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:53",
         "unitConcept": "kappland",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Sweden",
         "hasConflict": false,
@@ -14367,7 +14360,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:54",
         "unitConcept": "kannland",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Sweden",
         "hasConflict": false,
@@ -14383,7 +14376,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:55",
         "unitConcept": "markland",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Sweden",
         "hasConflict": false,
@@ -14399,7 +14392,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:56",
         "unitConcept": "öresland",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Sweden",
         "hasConflict": false,
@@ -14415,7 +14408,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:57",
         "unitConcept": "örtugland",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Sweden",
         "hasConflict": false,
@@ -14431,7 +14424,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:58",
         "unitConcept": "penningland",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Sweden",
         "hasConflict": false,
@@ -14991,7 +14984,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:unit_master:69",
         "unitConcept": "wa",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
@@ -15060,7 +15053,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:country_locality:123",
         "unitConcept": "wa",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
@@ -15074,7 +15067,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:36",
         "unitConcept": "rai",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
@@ -15090,7 +15083,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:hierarchies:37",
         "unitConcept": "ngan",
-        "dimension": "unknown",
+        "dimension": "area",
         "role": "relationship_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
@@ -15122,7 +15115,7 @@
       {
         "sourceRecordId": "plotscale_global_units_research:length_units:19",
         "unitConcept": "wa",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
@@ -15191,8 +15184,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:49",
         "unitConcept": "rai",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!49",
@@ -15203,8 +15196,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:50",
         "unitConcept": "ngan",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!50",
@@ -15215,8 +15208,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:51",
         "unitConcept": "tarang wa",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!51",
@@ -15227,7 +15220,7 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:52",
         "unitConcept": "wa",
-        "dimension": "area",
+        "dimension": "length",
         "role": "family_member_candidate",
         "locationLabel": "Thailand",
         "hasConflict": false,
@@ -15240,10 +15233,9 @@
     "name": "Additional researched unit candidates — TH",
     "candidateCount": 23,
     "roleCounts": {
-      "family_member_candidate": 2,
+      "family_member_candidate": 5,
       "alias_candidate": 6,
-      "relationship_candidate": 12,
-      "measuring_tool_candidate": 3
+      "relationship_candidate": 12
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -18645,8 +18637,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:sizes_snippets:137",
         "unitConcept": "sarsai / square karam",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Sizes_Snippets!137",
@@ -18657,8 +18649,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:sizes_snippets:138",
         "unitConcept": "marla",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Sizes_Snippets!138",
@@ -18669,8 +18661,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:sizes_snippets:139",
         "unitConcept": "kanal",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Sizes_Snippets!139",
@@ -18681,8 +18673,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:sizes_snippets:140",
         "unitConcept": "acre / ghumao / killa",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Sizes_Snippets!140",
@@ -18693,8 +18685,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:sizes_snippets:141",
         "unitConcept": "marabba",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Sizes_Snippets!141",
@@ -20209,7 +20201,7 @@
         "sourceRecordId": "worldwide_land_measurement_database:master_units:76",
         "unitConcept": "cicero",
         "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Master_Units!76",
@@ -35002,8 +34994,8 @@
       {
         "sourceRecordId": "worldwide_land_measurement_database:master_units:1370",
         "unitConcept": "gross living area",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "alias_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "Worldwide_Land_Measurement_Database.xlsx#Master_Units!1370",
@@ -35020,7 +35012,7 @@
       {
         "sourceRecordId": "land_unit_presets:units:2",
         "unitConcept": "meter",
-        "dimension": "area",
+        "dimension": "length",
         "role": "alias_candidate",
         "locationLabel": "GLOBAL",
         "hasConflict": false,
@@ -37180,8 +37172,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:4",
         "unitConcept": "biswa/katha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "UP/Bihar/Jharkhand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!4",
@@ -37192,8 +37184,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:5",
         "unitConcept": "dhur/biswansi",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "UP/Bihar/Jharkhand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!5",
@@ -37204,8 +37196,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:6",
         "unitConcept": "5 biswa bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "UP/Bihar/Jharkhand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!6",
@@ -37216,8 +37208,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:7",
         "unitConcept": "6.6667 biswa bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "UP/Bihar/Jharkhand",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!7",
@@ -37228,8 +37220,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:12",
         "unitConcept": "sarsahi",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Punjab/Haryana/J&K/HP",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!12",
@@ -37240,8 +37232,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:13",
         "unitConcept": "marla",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Punjab/Haryana/J&K/HP",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!13",
@@ -37264,8 +37256,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:15",
         "unitConcept": "bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Punjab",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!15",
@@ -37276,8 +37268,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:16",
         "unitConcept": "bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "West Bengal",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!16",
@@ -37324,8 +37316,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:20",
         "unitConcept": "bigha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Assam",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!20",
@@ -37336,8 +37328,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:21",
         "unitConcept": "katha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Assam",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!21",
@@ -37348,8 +37340,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:22",
         "unitConcept": "lecha/locha",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Assam",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!22",
@@ -37456,8 +37448,8 @@
       {
         "sourceRecordId": "plotscale_land_units_research:regional_area_units:41",
         "unitConcept": "kranta",
-        "dimension": "unknown",
-        "role": "standalone_local_unit_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "Tripura",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Land_Units_Research.xlsx#Regional_Area_Units!41",
@@ -37601,7 +37593,7 @@
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:25",
         "unitConcept": "jareeb",
         "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "role": "family_member_candidate",
         "locationLabel": "South Asia/Middle East",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!25",
@@ -37612,8 +37604,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:fixed_units:26",
         "unitConcept": "jareeb area",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "South Asia/Middle East",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#Fixed_Units!26",
@@ -37660,8 +37652,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:multisize_ratios:2",
         "unitConcept": "Square Laggi",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#MultiSize_Ratios!2",
@@ -37672,8 +37664,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:multisize_ratios:3",
         "unitConcept": "Dhur",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#MultiSize_Ratios!3",
@@ -37684,8 +37676,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:multisize_ratios:4",
         "unitConcept": "Katha/Kattha",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#MultiSize_Ratios!4",
@@ -37696,8 +37688,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:multisize_ratios:5",
         "unitConcept": "Biswa",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#MultiSize_Ratios!5",
@@ -37708,8 +37700,8 @@
       {
         "sourceRecordId": "plotscale_units_family_structure_review:multisize_ratios:6",
         "unitConcept": "Bigha",
-        "dimension": "length",
-        "role": "measuring_tool_candidate",
+        "dimension": "area",
+        "role": "family_member_candidate",
         "locationLabel": "",
         "hasConflict": false,
         "sourceLocator": "PlotScale_Units_Family_Structure_Review.xlsx#MultiSize_Ratios!6",
@@ -37901,14 +37893,14 @@
     "name": "Unscoped historical and ambiguous unit references",
     "candidateCount": 1773,
     "roleCounts": {
-      "family_member_candidate": 1231,
-      "measuring_tool_candidate": 31,
+      "family_member_candidate": 1256,
+      "measuring_tool_candidate": 15,
       "historical_geometric_candidate": 248,
       "non_geometric_reference_only": 5,
       "ambiguous_reference_only": 7,
-      "alias_candidate": 188,
+      "alias_candidate": 189,
       "relationship_candidate": 51,
-      "standalone_local_unit_candidate": 12
+      "standalone_local_unit_candidate": 2
     },
     "hasConflicts": true,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."

@@ -1,16 +1,29 @@
 {
   "id": "np_terai_bigha_kaththa_dhur",
   "name": "Nepal Terai Bigha–Kaththa–Dhur",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tier": "suggested",
   "schemaVersion": "1.0",
   "minimumAppVersion": "0.1.0",
-  "dimensions": ["area"],
-  "regions": [{ "countryCode": "NP", "admin1Code": "TERAI" }],
+  "dimensions": [
+    "area"
+  ],
+  "regions": [
+    {
+      "countryCode": "NP",
+      "admin1Code": "TERAI"
+    }
+  ],
   "evidenceGrade": "official_statistics_pending_owner_review",
-  "sourceIds": ["NEPAL_NSO"],
-  "ownerApproval": { "status": "pending" },
-  "checksum": "caa4ff8a56ac8aed48f22c4576e4b10fc74e66f6e0485735bf82aa328d5ef87e",
-  "dependencies": ["global_si_metric"],
+  "sourceIds": [
+    "np"
+  ],
+  "ownerApproval": {
+    "status": "pending"
+  },
+  "checksum": "4c6756abc7e1aeeb9f614a0ebac2236c2438e50aac615799f4289e8e2d51fb38",
+  "dependencies": [
+    "global_si_metric"
+  ],
   "supersedes": null
 }

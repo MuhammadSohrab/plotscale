@@ -1,3 +1,4 @@
+import { SUMMARY_CONVERSIONS as CONVERSIONS } from "../lib/unitConversion";
 import { AppHeader } from "../components/AppHeader";
 import "./cadMeasure.css";
 
@@ -41,14 +42,6 @@ import {
   type CadParcel,
 } from "../services/cad/cadService";
 
-const CONVERSIONS = {
-  sqft: 10.7639,
-  gaj: 1.19599,
-  acre: 0.000247105,
-  bigha: 0.0003953686, // Standard 2500 sq.m bigha reference
-  katha: 0.00790737,
-  guntha: 0.00988421,
-};
 
 export default function CadMeasurePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -481,10 +474,10 @@ export default function CadMeasurePage() {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, fontSize: 11, padding: "4px 8px" }}>
                   <div>Sq.Ft: <strong>{areaSummaries.sqft}</strong></div>
                   <div>Sq.M: <strong>{areaSummaries.sqm}</strong></div>
-                  <div>Gaj: <strong>{areaSummaries.gaj}</strong></div>
-                  <div>Bigha: <strong>{areaSummaries.bigha}</strong></div>
+                  <div>Square yd: <strong>{areaSummaries.gaj}</strong></div>
+                  <div>Bigha (WB): <strong>{areaSummaries.bigha}</strong></div>
                   <div>Acre: <strong>{areaSummaries.acre}</strong></div>
-                  <div>Guntha: <strong>{areaSummaries.guntha}</strong></div>
+                  <div>Gunta (KA): <strong>{areaSummaries.guntha}</strong></div>
                 </div>
               </div>
             </div>

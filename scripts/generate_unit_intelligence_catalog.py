@@ -87,6 +87,8 @@ def infer_dimension(record):
         "dimension",
         "unit_dimension",
         "measure_dimension",
+        "quantity_type",
+        "unit_type",
         "quantity_kind",
         "measurement_type",
     ).lower()
@@ -95,6 +97,11 @@ def infer_dimension(record):
             return "area"
         if any(term in explicit for term in ("length", "distance", "linear", "tool")):
             return "length"
+    metric = first(record, "metric_unit", "base_unit", "si_unit").lower()
+    if metric in {"sqm", "m²", "m2", "square metre"} or clean(record.get("sqm")) or clean(record.get("sqft")):
+        return "area"
+    if metric in {"m", "meter", "metre"}:
+        return "length"
     unit_name = first(
         record,
         "unit_name",
@@ -131,7 +138,7 @@ def classify_role(record):
     if any(key in record for key in ("parent_unit", "hierarchy_parent", "from_unit_id", "to_unit_id")):
         if first(record, "hierarchy_parent", "parent_unit", "from_unit_id", "to_unit_id"):
             return "relationship_candidate"
-    if "tool" in text or "rope" in text or "laggi" in text or "karam" in text or "chain" in text:
+    if infer_dimension(record) != "area" and re.search(r"\b(tool|rope|laggi|karam|chain)\b", text):
         return "measuring_tool_candidate"
     if first(record, "aliases", "aliases_en", "native_or_alias"):
         return "alias_candidate"

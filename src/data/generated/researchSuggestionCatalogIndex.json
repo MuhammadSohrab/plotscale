@@ -78,11 +78,10 @@
     "name": "Additional researched unit candidates — BD",
     "candidateCount": 38,
     "roleCounts": {
-      "family_member_candidate": 20,
+      "family_member_candidate": 22,
       "alias_candidate": 4,
       "ambiguous_reference_only": 1,
-      "relationship_candidate": 11,
-      "standalone_local_unit_candidate": 2
+      "relationship_candidate": 11
     },
     "hasConflicts": true,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -262,10 +261,9 @@
     "candidateCount": 44,
     "roleCounts": {
       "historical_geometric_candidate": 29,
-      "family_member_candidate": 6,
+      "family_member_candidate": 7,
       "non_geometric_reference_only": 5,
-      "relationship_candidate": 3,
-      "measuring_tool_candidate": 1
+      "relationship_candidate": 3
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -288,8 +286,8 @@
     "candidateCount": 19,
     "roleCounts": {
       "historical_geometric_candidate": 6,
-      "family_member_candidate": 7,
-      "measuring_tool_candidate": 3,
+      "family_member_candidate": 8,
+      "alias_candidate": 2,
       "relationship_candidate": 3
     },
     "hasConflicts": false,
@@ -330,9 +328,8 @@
     "name": "Additional researched unit candidates — ET",
     "candidateCount": 6,
     "roleCounts": {
-      "family_member_candidate": 2,
-      "historical_geometric_candidate": 3,
-      "measuring_tool_candidate": 1
+      "family_member_candidate": 3,
+      "historical_geometric_candidate": 3
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -391,9 +388,8 @@
     "name": "Additional researched unit candidates — FR",
     "candidateCount": 25,
     "roleCounts": {
-      "family_member_candidate": 4,
-      "historical_geometric_candidate": 20,
-      "measuring_tool_candidate": 1
+      "family_member_candidate": 5,
+      "historical_geometric_candidate": 20
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -418,11 +414,10 @@
     "name": "Additional researched unit candidates — GB",
     "candidateCount": 94,
     "roleCounts": {
-      "family_member_candidate": 15,
+      "family_member_candidate": 19,
       "historical_geometric_candidate": 57,
       "alias_candidate": 12,
       "relationship_candidate": 2,
-      "standalone_local_unit_candidate": 4,
       "measuring_tool_candidate": 4
     },
     "hasConflicts": false,
@@ -550,13 +545,12 @@
     "name": "Additional researched unit candidates — IN",
     "candidateCount": 153,
     "roleCounts": {
-      "family_member_candidate": 74,
+      "family_member_candidate": 76,
       "historical_geometric_candidate": 27,
       "alias_candidate": 15,
       "relationship_candidate": 33,
       "ambiguous_reference_only": 1,
-      "standalone_local_unit_candidate": 1,
-      "measuring_tool_candidate": 2
+      "standalone_local_unit_candidate": 1
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -987,7 +981,7 @@
     "candidateCount": 5,
     "roleCounts": {
       "alias_candidate": 4,
-      "measuring_tool_candidate": 1
+      "family_member_candidate": 1
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -1009,8 +1003,8 @@
     "name": "Additional researched multi-region unit candidates",
     "candidateCount": 48,
     "roleCounts": {
-      "measuring_tool_candidate": 2,
-      "family_member_candidate": 11,
+      "measuring_tool_candidate": 1,
+      "family_member_candidate": 12,
       "historical_geometric_candidate": 10,
       "relationship_candidate": 25
     },
@@ -1367,10 +1361,9 @@
     "name": "Additional researched unit candidates — NP",
     "candidateCount": 69,
     "roleCounts": {
-      "family_member_candidate": 29,
+      "family_member_candidate": 30,
       "alias_candidate": 7,
-      "relationship_candidate": 32,
-      "standalone_local_unit_candidate": 1
+      "relationship_candidate": 32
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -1630,10 +1623,9 @@
     "name": "Additional researched unit candidates — TH",
     "candidateCount": 23,
     "roleCounts": {
-      "family_member_candidate": 2,
+      "family_member_candidate": 5,
       "alias_candidate": 6,
-      "relationship_candidate": 12,
-      "measuring_tool_candidate": 3
+      "relationship_candidate": 12
     },
     "hasConflicts": false,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."
@@ -1770,14 +1762,14 @@
     "name": "Unscoped historical and ambiguous unit references",
     "candidateCount": 1773,
     "roleCounts": {
-      "family_member_candidate": 1231,
-      "measuring_tool_candidate": 31,
+      "family_member_candidate": 1256,
+      "measuring_tool_candidate": 15,
       "historical_geometric_candidate": 248,
       "non_geometric_reference_only": 5,
       "ambiguous_reference_only": 7,
-      "alias_candidate": 188,
+      "alias_candidate": 189,
       "relationship_candidate": 51,
-      "standalone_local_unit_candidate": 12
+      "standalone_local_unit_candidate": 2
     },
     "hasConflicts": true,
     "warning": "Names and possible relationships only. Research factors are not available to the conversion engine."

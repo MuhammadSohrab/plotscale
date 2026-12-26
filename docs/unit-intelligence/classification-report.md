@@ -10,13 +10,13 @@ Generated audit metadata only. No research factor is enabled for conversion.
 
 ## Roles
 
-- `alias_candidate`: 273
+- `alias_candidate`: 276
 - `ambiguous_reference_only`: 16
-- `family_member_candidate`: 1601
+- `family_member_candidate`: 1644
 - `historical_geometric_candidate`: 606
-- `measuring_tool_candidate`: 51
+- `measuring_tool_candidate`: 22
 - `non_geometric_reference_only`: 10
 - `relationship_candidate`: 227
-- `standalone_local_unit_candidate`: 20
+- `standalone_local_unit_candidate`: 3
 
 See generated JSON files for record-level source locators and classifications.
