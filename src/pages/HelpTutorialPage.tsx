@@ -1,5 +1,5 @@
 import "./helpTutorial.css";
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppHeader } from "../components/AppHeader";
 import { ArrowLeftRight, Camera, CircleHelp, CirclePlay, Search, ChevronDown, PencilRuler, FileCode2, Image, MapPinned, Calculator } from "lucide-react";
@@ -731,8 +731,13 @@ const guides = [
 type HelpProps = { onBack?: () => void; onVideo?: () => void };
 
 export function HelpTutorialPage({ onBack, onVideo }: HelpProps = {}) {
-  const [en, setEnglish] = useState(false);
+  const [en, setEnglish] = useState(true);
   const [query, setQuery] = useState("");
+  useLayoutEffect(() => {
+    // The embedded guide scrolls inside its dialog, leaving the tool underneath in place.
+    if (!onBack) window.scrollTo(0, 0);
+  }, [onBack]);
+
   const q = query.trim().toLowerCase();
   const matches = (...fields: string[]) => fields.some(field => field.toLowerCase().includes(q));
   const text = (hi: string, english: string) => en ? english : hi;

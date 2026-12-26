@@ -3,7 +3,8 @@ const cacheName = prefix + "__VERSION__";
 const files = [
   ...["__ASSETS__"],
   "/assets/plotscale_logo_primary.svg",
-  "/assets/plotscale-512.png",
+  "/assets/plotscale-192.png",
+  "/assets/plotscale-launch-512.png",
   "/manifest.webmanifest",
 ];
 
